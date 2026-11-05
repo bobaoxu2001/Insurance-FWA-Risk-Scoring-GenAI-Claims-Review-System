@@ -1,0 +1,477 @@
+{
+  "manifest_type": "experiment_2_model_selection_lock",
+  "created_utc": "2026-08-16T08:28:57Z",
+  "validation_cohort": "C2022",
+  "validation_metric": "AUPRC",
+  "r1_C_selected_on": "C2019",
+  "selected_C_R1": {
+    "M2": 10.0,
+    "M3": 0.01,
+    "M4": 10.0,
+    "M6": 10.0
+  },
+  "selected_C_VALIDATION": {
+    "M2": 10.0,
+    "M3": 0.01,
+    "M4": 0.1,
+    "M6": 0.1
+  },
+  "C_used_for_R3_and_FINAL": {
+    "M2": 10.0,
+    "M3": 0.01,
+    "M4": 0.1,
+    "M6": 0.1
+  },
+  "r1_selection_detail": {
+    "M2": {
+      "C": 10.0,
+      "auprc": 8.478992088413977e-05,
+      "grid": [
+        {
+          "C": 0.01,
+          "validation_auprc": 4.2533828379918135e-05,
+          "n_iter": 37
+        },
+        {
+          "C": 0.1,
+          "validation_auprc": 6.744058422722952e-05,
+          "n_iter": 51
+        },
+        {
+          "C": 1.0,
+          "validation_auprc": 8.257953333528251e-05,
+          "n_iter": 51
+        },
+        {
+          "C": 10.0,
+          "validation_auprc": 8.478992088413977e-05,
+          "n_iter": 54
+        }
+      ]
+    },
+    "M3": {
+      "C": 0.01,
+      "auprc": 5.3161226044292206e-05,
+      "grid": [
+        {
+          "C": 0.01,
+          "validation_auprc": 5.3161226044292206e-05,
+          "n_iter": 29
+        },
+        {
+          "C": 0.1,
+          "validation_auprc": 5.25377679877321e-05,
+          "n_iter": 32
+        },
+        {
+          "C": 1.0,
+          "validation_auprc": 5.221778693219755e-05,
+          "n_iter": 33
+        },
+        {
+          "C": 10.0,
+          "validation_auprc": 5.217317542016037e-05,
+          "n_iter": 33
+        }
+      ]
+    },
+    "M4": {
+      "C": 10.0,
+      "auprc": 6.708731888873461e-05,
+      "grid": [
+        {
+          "C": 0.01,
+          "validation_auprc": 5.1333309916154146e-05,
+          "n_iter": 56
+        },
+        {
+          "C": 0.1,
+          "validation_auprc": 5.667194006207015e-05,
+          "n_iter": 126
+        },
+        {
+          "C": 1.0,
+          "validation_auprc": 6.471395671649803e-05,
+          "n_iter": 203
+        },
+        {
+          "C": 10.0,
+          "validation_auprc": 6.708731888873461e-05,
+          "n_iter": 180
+        }
+      ]
+    },
+    "M6": {
+      "C": 10.0,
+      "auprc": 6.708731888873461e-05,
+      "grid": [
+        {
+          "C": 0.01,
+          "validation_auprc": 5.1333309916154146e-05,
+          "n_iter": 56
+        },
+        {
+          "C": 0.1,
+          "validation_auprc": 5.667194006207015e-05,
+          "n_iter": 126
+        },
+        {
+          "C": 1.0,
+          "validation_auprc": 6.471395671649803e-05,
+          "n_iter": 203
+        },
+        {
+          "C": 10.0,
+          "validation_auprc": 6.708731888873461e-05,
+          "n_iter": 180
+        }
+      ]
+    }
+  },
+  "validation_selection_detail": {
+    "M2": {
+      "C": 10.0,
+      "auprc": 9.010167991026856e-05,
+      "grid": [
+        {
+          "C": 0.01,
+          "validation_auprc": 7.744464228407301e-05,
+          "n_iter": 43
+        },
+        {
+          "C": 0.1,
+          "validation_auprc": 8.891417585573898e-05,
+          "n_iter": 45
+        },
+        {
+          "C": 1.0,
+          "validation_auprc": 9.006514601909106e-05,
+          "n_iter": 54
+        },
+        {
+          "C": 10.0,
+          "validation_auprc": 9.010167991026856e-05,
+          "n_iter": 53
+        }
+      ]
+    },
+    "M3": {
+      "C": 0.01,
+      "auprc": 0.00010291286645405569,
+      "grid": [
+        {
+          "C": 0.01,
+          "validation_auprc": 0.00010291286645405569,
+          "n_iter": 24
+        },
+        {
+          "C": 0.1,
+          "validation_auprc": 0.00010264561839197777,
+          "n_iter": 25
+        },
+        {
+          "C": 1.0,
+          "validation_auprc": 0.00010262895255057995,
+          "n_iter": 25
+        },
+        {
+          "C": 10.0,
+          "validation_auprc": 0.0001026264368775144,
+          "n_iter": 25
+        }
+      ]
+    },
+    "M4": {
+      "C": 0.1,
+      "auprc": 0.00012420310952747414,
+      "grid": [
+        {
+          "C": 0.01,
+          "validation_auprc": 0.0001229814321568999,
+          "n_iter": 153
+        },
+        {
+          "C": 0.1,
+          "validation_auprc": 0.00012420310952747414,
+          "n_iter": 223
+        },
+        {
+          "C": 1.0,
+          "validation_auprc": 0.00012163687088317747,
+          "n_iter": 221
+        },
+        {
+          "C": 10.0,
+          "validation_auprc": 0.00012130072822112898,
+          "n_iter": 201
+        }
+      ]
+    },
+    "M6": {
+      "C": 0.1,
+      "auprc": 0.00012420310952747414,
+      "grid": [
+        {
+          "C": 0.01,
+          "validation_auprc": 0.0001229814321568999,
+          "n_iter": 153
+        },
+        {
+          "C": 0.1,
+          "validation_auprc": 0.00012420310952747414,
+          "n_iter": 223
+        },
+        {
+          "C": 1.0,
+          "validation_auprc": 0.00012163687088317747,
+          "n_iter": 221
+        },
+        {
+          "C": 10.0,
+          "validation_auprc": 0.00012130072822112898,
+          "n_iter": 201
+        }
+      ]
+    }
+  },
+  "models": {
+    "M0": {
+      "name": "trivial_prevalence",
+      "fit": false,
+      "features": []
+    },
+    "M1": {
+      "name": "Tot_Mdcr_Pymt_Amt_ranker",
+      "fit": false,
+      "features": [
+        "Tot_Mdcr_Pymt_Amt"
+      ],
+      "orientation": "higher_equals_higher_risk"
+    },
+    "M2": {
+      "name": "volume_family_logistic",
+      "class": "M6",
+      "features": [
+        "Tot_HCPCS_Cds",
+        "Tot_Benes",
+        "Tot_Srvcs",
+        "Tot_Sbmtd_Chrg",
+        "Tot_Mdcr_Alowd_Amt",
+        "Tot_Mdcr_Pymt_Amt",
+        "Tot_Mdcr_Stdzd_Amt"
+      ]
+    },
+    "M3": {
+      "name": "safe_non_volume_logistic",
+      "class": "M6",
+      "features": [
+        "pymt_per_bene",
+        "svcs_per_bene",
+        "hcpcs_per_bene",
+        "alwd_to_sbmtd",
+        "pymt_per_srvc",
+        "drug_pymt_share",
+        "dual_share",
+        "Bene_Avg_Age",
+        "Bene_Avg_Risk_Scre",
+        "avg_cc_pct",
+        "entity_individual"
+      ]
+    },
+    "M4": {
+      "name": "leak_free_combined_logistic",
+      "class": "M6",
+      "features": [
+        "Tot_HCPCS_Cds",
+        "Tot_Benes",
+        "Tot_Srvcs",
+        "Tot_Sbmtd_Chrg",
+        "Tot_Mdcr_Alowd_Amt",
+        "Tot_Mdcr_Pymt_Amt",
+        "Tot_Mdcr_Stdzd_Amt",
+        "pymt_per_bene",
+        "svcs_per_bene",
+        "hcpcs_per_bene",
+        "alwd_to_sbmtd",
+        "pymt_per_srvc",
+        "drug_pymt_share",
+        "dual_share",
+        "Bene_Avg_Age",
+        "Bene_Avg_Risk_Scre",
+        "avg_cc_pct",
+        "entity_individual"
+      ]
+    },
+    "M5": {
+      "name": "rf_experiment_0_1_class",
+      "class": "RandomForestClassifier",
+      "features": [
+        "Tot_HCPCS_Cds",
+        "Tot_Benes",
+        "Tot_Srvcs",
+        "Tot_Sbmtd_Chrg",
+        "Tot_Mdcr_Alowd_Amt",
+        "Tot_Mdcr_Pymt_Amt",
+        "Tot_Mdcr_Stdzd_Amt",
+        "pymt_per_bene",
+        "svcs_per_bene",
+        "hcpcs_per_bene",
+        "alwd_to_sbmtd",
+        "pymt_per_srvc",
+        "drug_pymt_share",
+        "dual_share",
+        "Bene_Avg_Age",
+        "Bene_Avg_Risk_Scre",
+        "avg_cc_pct",
+        "entity_individual"
+      ],
+      "n_estimators": 200,
+      "max_depth": 12,
+      "class_weight": "balanced",
+      "random_state": 42,
+      "n_jobs": -1,
+      "criterion": "gini",
+      "min_samples_split": 2,
+      "min_samples_leaf": 1,
+      "max_features": "sqrt",
+      "bootstrap": true,
+      "calibration": "none"
+    },
+    "M6": {
+      "name": "l2_logistic",
+      "class": "LogisticRegression",
+      "features": [
+        "Tot_HCPCS_Cds",
+        "Tot_Benes",
+        "Tot_Srvcs",
+        "Tot_Sbmtd_Chrg",
+        "Tot_Mdcr_Alowd_Amt",
+        "Tot_Mdcr_Pymt_Amt",
+        "Tot_Mdcr_Stdzd_Amt",
+        "pymt_per_bene",
+        "svcs_per_bene",
+        "hcpcs_per_bene",
+        "alwd_to_sbmtd",
+        "pymt_per_srvc",
+        "drug_pymt_share",
+        "dual_share",
+        "Bene_Avg_Age",
+        "Bene_Avg_Risk_Scre",
+        "avg_cc_pct",
+        "entity_individual"
+      ],
+      "penalty": "l2",
+      "class_weight": "balanced",
+      "max_iter": 1000,
+      "solver": "lbfgs",
+      "random_state": 42,
+      "fit_intercept": true,
+      "C_grid": [
+        0.01,
+        0.1,
+        1.0,
+        10.0
+      ],
+      "calibration": "none"
+    }
+  },
+  "features": {
+    "F0": [
+      "Tot_HCPCS_Cds",
+      "Tot_Benes",
+      "Tot_Srvcs",
+      "Tot_Sbmtd_Chrg",
+      "Tot_Mdcr_Alowd_Amt",
+      "Tot_Mdcr_Pymt_Amt",
+      "Tot_Mdcr_Stdzd_Amt"
+    ],
+    "F1": [
+      "pymt_per_bene",
+      "svcs_per_bene",
+      "hcpcs_per_bene",
+      "alwd_to_sbmtd",
+      "pymt_per_srvc",
+      "drug_pymt_share",
+      "dual_share",
+      "Bene_Avg_Age",
+      "Bene_Avg_Risk_Scre",
+      "avg_cc_pct",
+      "entity_individual"
+    ],
+    "F2": [
+      "Tot_HCPCS_Cds",
+      "Tot_Benes",
+      "Tot_Srvcs",
+      "Tot_Sbmtd_Chrg",
+      "Tot_Mdcr_Alowd_Amt",
+      "Tot_Mdcr_Pymt_Amt",
+      "Tot_Mdcr_Stdzd_Amt",
+      "pymt_per_bene",
+      "svcs_per_bene",
+      "hcpcs_per_bene",
+      "alwd_to_sbmtd",
+      "pymt_per_srvc",
+      "drug_pymt_share",
+      "dual_share",
+      "Bene_Avg_Age",
+      "Bene_Avg_Risk_Scre",
+      "avg_cc_pct",
+      "entity_individual"
+    ]
+  },
+  "feature_dictionary_sha256": "8294c7ed7e3c6cd39bfcdcae7ab9974599da0b6e27cdfc5369e535378e72c00c",
+  "preprocessing": "train_year_median_then_train_mean_std",
+  "random_seed": 42,
+  "c2024_used": false,
+  "c2024_metrics_inspected": false,
+  "code_hashes": {
+    "run_experiment_2.py": {
+      "path": "research/experiment_2/run_experiment_2.py",
+      "exists": true,
+      "sha256": "9de72dfe03c3e3fb788d03e2b48d6a7afcc3aec3dfa64c6662e98e20f3c65276",
+      "bytes": 23504
+    },
+    "models.py": {
+      "path": "research/experiment_2/models.py",
+      "exists": true,
+      "sha256": "14e8027355996ad82420e84f4756e204c1aac3601dfd18ea4db77e0939da0d43",
+      "bytes": 2528
+    },
+    "features.py": {
+      "path": "research/experiment_2/features.py",
+      "exists": true,
+      "sha256": "1189a9a6d491025da4edd3bf02d8d47ccba4bdac937714c31a589d1d6a0d972a",
+      "bytes": 6511
+    },
+    "preprocess.py": {
+      "path": "research/experiment_2/preprocess.py",
+      "exists": true,
+      "sha256": "d1b0371e924e87fb24b4210befc3f80e504bf5c9beb96ce39f690660ae794d02",
+      "bytes": 2247
+    },
+    "metrics.py": {
+      "path": "research/experiment_2/metrics.py",
+      "exists": true,
+      "sha256": "11530fc46b7d7f27848ec68d26c52bef0026c0f7c016b95aee67964cab3eaec2",
+      "bytes": 1935
+    },
+    "bootstrap.py": {
+      "path": "research/experiment_2/bootstrap.py",
+      "exists": true,
+      "sha256": "69a6874b00c4176477b156027b56767f168df1845fd4c9b162f2049e76e60639",
+      "bytes": 2571
+    },
+    "cohorts.py": {
+      "path": "research/experiment_2/cohorts.py",
+      "exists": true,
+      "sha256": "a37113079a3a17dbd104b34a1b3b33c44017b878a6db5a36823319d0564427c8",
+      "bytes": 6823
+    },
+    "gate.py": {
+      "path": "research/experiment_2/gate.py",
+      "exists": true,
+      "sha256": "f1b5421d726cfe301c957457fad59c5c406e3ffe12479be9372af8fee2ade43a",
+      "bytes": 3475
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "experiment": "experiment_1",
+  "started_at_utc": "2026-08-16T05:11:20.194655+00:00",
+  "finished_at_utc": "2026-08-16T05:11:24.982308+00:00",
+  "git": {
+    "branch": "master",
+    "head": "c96da72445e126ff714b973cd16455b00de6de10",
+    "status": "?? docs/\n?? research/",
+    "log_1": "c96da72 Final scope freeze: consistent counts across README, Makefile, app, tests"
+  },
+  "python": {
+    "executable": "/Users/xuao/Documents/2025 \u627e\u5de5\u4f5c/AI Projects/Insurance-FWA-Risk-Scoring-GenAI-Claims-Review-System/research/experiment_0/.venv/bin/python",
+    "version": "3.12.13 (main, Mar  3 2026, 12:39:30) [Clang 16.0.0 (clang-1600.0.26.6)]",
+    "platform": "macOS-26.5.2-x86_64-i386-64bit",
+    "machine": "x86_64"
+  },
+  "packages": {
+    "numpy": "1.26.4",
+    "pandas": "3.0.5",
+    "sklearn": "1.9.0"
+  },
+  "split": {
+    "train_provider_sha256": "df1818c87f493e585aaca7026450e53c469b83f821964ab75618ac2eb3283908",
+    "test_provider_sha256": "fd4c069686ea05cdf6ec70bdd49c4c42966aa4c12721dfa735f6aa4728abcc30",
+    "matched_experiment_0": true
+  },
+  "gate_b1": "PARTIAL",
+  "h1": {
+    "H1A": "PASS",
+    "H1B": "FAIL",
+    "H1C": "FAIL",
+    "H1D": "PASS",
+    "H1E": "PASS"
+  },
+  "label_construction_gate": "UNRESOLVED"
+}

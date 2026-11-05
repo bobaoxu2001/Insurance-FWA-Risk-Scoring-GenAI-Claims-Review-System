@@ -1,0 +1,72 @@
+{
+  "modeling_table": {
+    "path": "data/processed/provider_modeling_table.csv",
+    "exists": true,
+    "sha256": "302c9bad44399391fee3058cb307ff6a8d766b0440ea1f8bf68b96d84ea887dd",
+    "bytes": 1590320
+  },
+  "raw_files": [
+    {
+      "path": "data/raw/Train-1542865627584.csv",
+      "exists": true,
+      "sha256": "09315a0e0c262ddfb91df15df76b196a80de2ff1001fad46b362b562df2e7e43",
+      "bytes": 87094
+    },
+    {
+      "path": "data/raw/Train_Beneficiarydata-1542865627584.csv",
+      "exists": true,
+      "sha256": "1fb7fb14efeaae04b970bfeb3176cdf938c755748217377109081d6dae01ecfd",
+      "bytes": 11444821
+    },
+    {
+      "path": "data/raw/Train_Inpatientdata-1542865627584.csv",
+      "exists": true,
+      "sha256": "395bc2d01a102bf44a26ba4b36c63e7086943eaf2d5d1489c776bf47d1613ac0",
+      "bytes": 8572555
+    },
+    {
+      "path": "data/raw/Train_Outpatientdata-1542865627584.csv",
+      "exists": true,
+      "sha256": "f532ed7e25f50d6abf3ba89ceeb2a23e2a352792f90d086b13999a561fd23889",
+      "bytes": 77391090
+    }
+  ],
+  "protocol_files": [
+    {
+      "path": "docs/EXPERIMENT_1_SCOPE.md",
+      "exists": true,
+      "sha256": "ddbce705610c75ca1027f0eaf699b2905fd611e9cc971b88e6a7e952d8769a21",
+      "bytes": 31569
+    },
+    {
+      "path": "docs/EXPERIMENT_1_PROTOCOL.yaml",
+      "exists": true,
+      "sha256": "19d6fac40e568d33bb2c274bd6fa8e7dd5185994c4eed0d1f6c802bfd37a8110",
+      "bytes": 5411
+    },
+    {
+      "path": "docs/EXPERIMENT_0_RESULT.md",
+      "exists": true,
+      "sha256": "2c1928cf3eae1ae5db4acd69feeea84f2d221e8b20f9fdcfaecc9442ecd762c1",
+      "bytes": 8970
+    }
+  ],
+  "experiment_0_runner": {
+    "path": "research/experiment_0/run_experiment_0.py",
+    "exists": true,
+    "sha256": "d771e9e55f4626b510a605183388bf76770996e5362da90800d0aacdf4620a7f",
+    "bytes": 18819
+  },
+  "experiment_0_results": {
+    "path": "research/experiment_0/results/experiment_0_results.json",
+    "exists": true,
+    "sha256": "3ad8c8e2e00eb5ef81b958ecfb1eab3d1c2b0a169c3c993aceb00b516b493e48",
+    "bytes": 4668
+  },
+  "src_modeling": {
+    "path": "src/modeling.py",
+    "exists": true,
+    "sha256": "aeed886d11e22aac3d16d10e50336d432d9886af5e1337a4fdefff450b29136b",
+    "bytes": 23996
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "captured_at_utc": "2026-08-16T01:47:59.879469+00:00",
+  "modeling_table": {
+    "path": "data/processed/provider_modeling_table.csv",
+    "exists": true,
+    "sha256": "302c9bad44399391fee3058cb307ff6a8d766b0440ea1f8bf68b96d84ea887dd",
+    "bytes": 1590320
+  },
+  "historical_metrics_json": {
+    "path": "outputs/reports/model_metrics.json",
+    "exists": true,
+    "sha256": "f0ef7a594d3f0edd476a4639e7c9421c53cd02536779cf21e76e441a169de516",
+    "bytes": 1367
+  },
+  "raw_files": [
+    {
+      "path": "data/raw/Train-1542865627584.csv",
+      "exists": true,
+      "sha256": "09315a0e0c262ddfb91df15df76b196a80de2ff1001fad46b362b562df2e7e43",
+      "bytes": 87094
+    },
+    {
+      "path": "data/raw/Train_Beneficiarydata-1542865627584.csv",
+      "exists": true,
+      "sha256": "1fb7fb14efeaae04b970bfeb3176cdf938c755748217377109081d6dae01ecfd",
+      "bytes": 11444821
+    },
+    {
+      "path": "data/raw/Train_Inpatientdata-1542865627584.csv",
+      "exists": true,
+      "sha256": "395bc2d01a102bf44a26ba4b36c63e7086943eaf2d5d1489c776bf47d1613ac0",
+      "bytes": 8572555
+    },
+    {
+      "path": "data/raw/Train_Outpatientdata-1542865627584.csv",
+      "exists": true,
+      "sha256": "f532ed7e25f50d6abf3ba89ceeb2a23e2a352792f90d086b13999a561fd23889",
+      "bytes": 77391090
+    }
+  ],
+  "source_files": [
+    {
+      "path": "src/modeling.py",
+      "exists": true,
+      "sha256": "aeed886d11e22aac3d16d10e50336d432d9886af5e1337a4fdefff450b29136b",
+      "bytes": 23996
+    },
+    {
+      "path": "config.py",
+      "exists": true,
+      "sha256": "1f79ac8d0d1b88099a88f4815092eb9e85c529af470e47dec294f3b3dc639b20",
+      "bytes": 576
+    }
+  ]
+}

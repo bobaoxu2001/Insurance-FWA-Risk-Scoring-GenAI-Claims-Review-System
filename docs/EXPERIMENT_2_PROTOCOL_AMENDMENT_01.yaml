@@ -1,0 +1,112 @@
+# Experiment 2 Protocol Amendment 01
+# Binding label-construction correction. Does not delete EXPERIMENT_2_PROTOCOL.yaml.
+
+amendment_id: E2-A01
+date: 2026-08-16
+amends:
+  - docs/EXPERIMENT_2_SCOPE.md
+  - docs/EXPERIMENT_2_PROTOCOL.yaml
+supersedes_construction_in: docs/EXPERIMENT_2_PROTOCOL.yaml
+preserves_original_files: true
+predictive_results_seen: false
+no_model_trained: true
+gate_C0: C0_PASS_MULTIYEAR
+
+previous_status: FROZEN_NOT_EXECUTED
+current_status: FORMALLY_ADOPTED_BINDING_NOT_EXECUTED
+modeling_status: NOT_STARTED
+formally_adopted_by: docs/EXPERIMENT_2_PRE_RUN_FREEZE.md
+formally_adopted_date: 2026-08-16
+
+what_was_wrong: >-
+  Frozen positives used a current-in-effect LEIE snapshot filtered on
+  EXCLDATE. Official OIG documentation removes reinstated records.
+  That is a survivor-biased target, not new-exclusion-during-year.
+
+revoked_construction:
+  source: current_UPDATED_csv
+  local_file: data/raw/oig/oig_leie_updated.csv
+  sha256: 9aee29ee97e21ae1f6f0b1c4349ef48bbd651ddb2409d3128b068c171f72acb6
+  snapshot_mtime_utc: 2026-05-19T11:08:52Z
+  method: filter_EXCLDATE_in_horizon_year
+  previous_puf_linked_primary_counts:
+    C2018: 31
+    C2019: 19
+    C2020: 14
+    C2021: 21
+    C2022: 31
+    C2023: 27
+    C2024: 22
+
+adopted_construction:
+  target_name: new_qualifying_exclusion_12m
+  scientific_target_unchanged: true
+  event_source: monthly_exclusion_supplements
+  assignment_field: EXCLDATE
+  primary_codes: ["1128a1", "1128a3", "1128b1", "1128b7", "1128aa"]
+  linkage: exact_10_digit_npi
+  tiers:
+    live_official_2025: research/experiment_2/raw/oig_supplements
+    wayback_official_oig_2018_2024: research/experiment_2/raw/oig_wayback_excl
+    january_2025_hole_filled_by: research/experiment_2/raw/oig_wayback_excl/202412excl.csv
+  washout: superseded_by_pre_run_freeze_option2_observed_history_permanent
+  washout_note: >-
+    Amendment-time washout (current LEIE plus official 2025-2026 rein)
+    did not change PUF-linked PRIMARY counts. The final pre-run freeze
+    adopts Option 2: drop if any observed prior exclusion in monthly
+    events, current LEIE, or official 2025-2026 rein; permanently
+    ineligible after any observed exclusion. Eligible N is the freeze
+    Option-2 N, not the audit approximate N.
+  do_not_use_current_leie_EXCLDATE_as_event_census: true
+
+reconstructed_puf_linked_primary:
+  C2018: {t: 2018, horizon: 2019, n_positive: 34, class: VALID_WITH_LIMITATION, role: training_origin}
+  C2019: {t: 2019, horizon: 2020, n_positive: 23, class: VALID_WITH_LIMITATION, role: training_or_rolling}
+  C2020: {t: 2020, horizon: 2021, n_positive: 14, class: VALID_WITH_LIMITATION, role: underpowered_not_standalone}
+  C2021: {t: 2021, horizon: 2022, n_positive: 24, class: VALID_WITH_LIMITATION, role: rolling_check}
+  C2022: {t: 2022, horizon: 2023, n_positive: 31, class: VALID_WITH_LIMITATION, role: validation}
+  C2023: {t: 2023, horizon: 2024, n_positive: 29, class: VALID_WITH_LIMITATION, role: rolling_check}
+  C2024: {t: 2024, horizon: 2025, n_positive: 23, class: VALID_WITH_LIMITATION, role: final_test}
+
+removed_as_confirmatory:
+  - current_leie_retrospective_labels_2018_through_2024
+
+not_created:
+  - C2025  # no 2025 CMS Physician by-Provider PUF
+
+power:
+  train_pool_2018_2019: 57
+  pooled_eval_2021_2024: 107
+  min_fitting: 50
+  min_standalone: 20
+  min_pooled: 100
+  requirements_not_lowered: true
+
+unchanged:
+  - feature_sets_EXTERNAL_F0_F1_F2
+  - models_M0_through_M6
+  - primary_metric_AUPRC
+  - gate_C_numerical_rule
+  - leie_is_proxy
+  - no_fuzzy_name_matching
+
+limitation: >-
+  Pre-2025 monthly files are Internet Archive captures of official
+  oig.hhs.gov CSVs, verified as LEIE-schema payloads, not a live OIG
+  historical archive. 2024 has residuals in both directions versus
+  current LEIE. Pre-2018 exclusion history is left-censored. Wayback
+  2018-2024 REIN files exist on official-domain CDX but are not in
+  the primary source set.
+
+npdb: NPDB_PUBLIC_DATA_CANNOT_REPAIR_NPI_LEVEL_HISTORICAL_LEIE_LABELS
+
+execution_allowed_after_amendment: true
+train_m0_m6_in_this_phase: false
+ready_to_train_recorded_in: docs/EXPERIMENT_2_PRE_RUN_FREEZE.md
+
+freeze_time_changelog:
+  - status_line_changed_to_formally_adopted
+  - washout_pointer_to_option2_in_pre_run_freeze
+  - left_censoring_made_explicit
+  - no_positive_counts_changed
+  - no_predictive_result_used

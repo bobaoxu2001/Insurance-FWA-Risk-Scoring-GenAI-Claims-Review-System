@@ -1,0 +1,103 @@
+{
+  "experiment": "experiment_0",
+  "started_at_utc": "2026-08-16T01:47:59.879469+00:00",
+  "git": {
+    "branch": "master",
+    "head": "c96da72445e126ff714b973cd16455b00de6de10",
+    "status": "?? docs/\n?? research/",
+    "log_1": "c96da72 Final scope freeze: consistent counts across README, Makefile, app, tests"
+  },
+  "python": {
+    "executable": "/Users/xuao/Documents/2025 \u627e\u5de5\u4f5c/AI Projects/Insurance-FWA-Risk-Scoring-GenAI-Claims-Review-System/research/experiment_0/.venv/bin/python",
+    "version": "3.12.13 (main, Mar  3 2026, 12:39:30) [Clang 16.0.0 (clang-1600.0.26.6)]",
+    "platform": "macOS-26.5.2-x86_64-i386-64bit",
+    "machine": "x86_64"
+  },
+  "packages": {
+    "numpy": "1.26.4",
+    "pandas": "3.0.5",
+    "sklearn": "1.9.0"
+  },
+  "frozen": {
+    "dataset": "data/processed/provider_modeling_table.csv",
+    "target_candidates": [
+      "PotentialFraud",
+      "fraud_label"
+    ],
+    "split": {
+      "method": "sklearn.model_selection.train_test_split",
+      "test_size": 0.2,
+      "random_state": 42,
+      "stratify": true
+    },
+    "rf": {
+      "class": "RandomForestClassifier",
+      "n_estimators": 200,
+      "max_depth": 12,
+      "class_weight": "balanced",
+      "random_state": 42,
+      "n_jobs": -1
+    },
+    "volume_ranker": "total_reimbursed",
+    "volume_orientation": "higher_reimbursement_is_higher_risk",
+    "orientation_source": "docs/RELIABILITY_AUDIT_RESEARCH_PROTOCOL.md \u00a77 B1: Score = total_reimbursed (higher = more positive). Not chosen by inspecting test AUROC.",
+    "primary_metric": "AUROC",
+    "n_bootstrap": 1000,
+    "bootstrap": "stratified paired, unit=test provider row, seed=42",
+    "historical_rf_auroc_primary": 0.9526,
+    "reproduction_abort_tolerance": 0.01
+  },
+  "status": "COMPLETE",
+  "finished_at_utc": "2026-08-16T01:48:02.338483+00:00",
+  "split_counts": {
+    "n_total": 5410,
+    "n_train": 4328,
+    "n_test": 1082,
+    "train_positive": 405,
+    "test_positive": 101,
+    "train_prevalence": 0.09357670979667283,
+    "test_prevalence": 0.0933456561922366
+  },
+  "post_run_input_hashes": {
+    "modeling_table": {
+      "path": "data/processed/provider_modeling_table.csv",
+      "exists": true,
+      "sha256": "302c9bad44399391fee3058cb307ff6a8d766b0440ea1f8bf68b96d84ea887dd",
+      "bytes": 1590320
+    },
+    "raw_files": [
+      {
+        "path": "data/raw/Train-1542865627584.csv",
+        "exists": true,
+        "sha256": "09315a0e0c262ddfb91df15df76b196a80de2ff1001fad46b362b562df2e7e43",
+        "bytes": 87094
+      },
+      {
+        "path": "data/raw/Train_Beneficiarydata-1542865627584.csv",
+        "exists": true,
+        "sha256": "1fb7fb14efeaae04b970bfeb3176cdf938c755748217377109081d6dae01ecfd",
+        "bytes": 11444821
+      },
+      {
+        "path": "data/raw/Train_Inpatientdata-1542865627584.csv",
+        "exists": true,
+        "sha256": "395bc2d01a102bf44a26ba4b36c63e7086943eaf2d5d1489c776bf47d1613ac0",
+        "bytes": 8572555
+      },
+      {
+        "path": "data/raw/Train_Outpatientdata-1542865627584.csv",
+        "exists": true,
+        "sha256": "f532ed7e25f50d6abf3ba89ceeb2a23e2a352792f90d086b13999a561fd23889",
+        "bytes": 77391090
+      }
+    ],
+    "modeling_py": {
+      "path": "src/modeling.py",
+      "exists": true,
+      "sha256": "aeed886d11e22aac3d16d10e50336d432d9886af5e1337a4fdefff450b29136b",
+      "bytes": 23996
+    }
+  },
+  "gate_a": "GATE_A_PASS",
+  "h1": "PASS"
+}

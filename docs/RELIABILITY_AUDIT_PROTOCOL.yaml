@@ -1,0 +1,166 @@
+# Machine-readable companion to RELIABILITY_AUDIT_RESEARCH_PROTOCOL.md
+# Status: PRE-EXPERIMENT / FROZEN
+# Do not edit thresholds after Experiment 0 without a documented protocol amendment.
+
+protocol_status: FROZEN
+paper_type: benchmark_measurement_reliability_audit
+working_title: >-
+  What Do Public Provider-Risk Benchmarks Actually Measure?
+  A Reliability Audit of Volume Confounding, Label Provenance, and Temporal Validity
+conditional_stronger_title: >-
+  Public Benchmarks Mislead Provider-Risk Research:
+  A Reliability Audit of Volume Confounding, Label Provenance, and Temporal Validity
+use_stronger_title_only_if: [gate_A_pass, gate_D_pass, H1_supported]
+
+primary_rq: >-
+  To what extent do commonly used public provider-risk benchmarks measure
+  volume, constructed or proxy labels, and evaluation artifacts rather than
+  independently evidenced fraud-related signal?
+
+llm_disposition: REMOVE_COMPLETELY
+leie_status: PROXY
+kaggle_label_name: benchmark_supplied_provider_flag
+forbidden_label_words_in_claims: [fraud_detection, FWA_detection, fraud_ground_truth]
+
+official_kaggle_split:
+  method: sklearn.model_selection.train_test_split
+  test_size: 0.2
+  random_state: 42
+  stratify: true
+  expected_n_test: 1082
+
+predeclared_volume_ranker: total_reimbursed
+
+hypotheses:
+  H1:
+    name: volume_benchmark
+    metric: AUROC
+    split: official_kaggle
+    supported_if_any:
+      - "A_volume / A_full >= 0.95"
+      - "A_full - A_volume <= 0.030"
+    rejected_if_all:
+      - "A_full - A_volume > 0.050"
+      - "A_volume / A_full < 0.90"
+  H2:
+    name: leakfree_degradation
+    metric: AUROC
+    supported_if: "A_full_leaky - A_leakfree >= 0.020"
+  H3:
+    name: external_proxy_validity
+    metric: AUPRC_lift
+    lift: "AUPRC / prevalence"
+    supported_if_any:
+      - "L_kaggle / L_leie >= 3"
+      - "leie_AUPRC_CI_low <= 2 * prevalence"
+  H4:
+    name: temporal_inflation
+    metric: AUPRC
+    supported_if: "random_split_AUPRC - year_forward_AUPRC CI excludes 0"
+  H5:
+    name: decision_complexity_null
+    metric: precision_at_budget
+    budgets: [0.01, 0.02, 0.05]
+    null_supported_if: "fancy - topk CI includes 0 at all three budgets"
+    rejected_if: "fancy - topk CI excludes 0 and positive at >= 2 budgets"
+
+experiment0:
+  dataset: data/processed/provider_modeling_table.csv
+  split: official_kaggle
+  B1: total_reimbursed_ranker
+  B6:
+    class: RandomForestClassifier
+    n_estimators: 200
+    max_depth: 12
+    class_weight: balanced
+    random_state: 42
+  primary_metric: AUROC
+  n_bootstrap: 1000
+  bootstrap_unit: provider
+  success: H1_supported
+  failure: H1_rejected
+  abort_if: "abs(B6_AUROC - 0.9526) > 0.010"
+
+leie_primary_excltypes:
+  - "1128a1"
+  - "1128a3"
+  - "1128b1"
+  - "1128b7"
+  - "1128Aa"
+
+leie_sensitivity:
+  S_MAND: ["1128a1", "1128a2", "1128a3", "1128a4"]
+  S_PLUS_LIC: ["1128a1", "1128a3", "1128b1", "1128b7", "1128Aa", "1128b4"]
+  S_PLUS_UNNEC: ["1128a1", "1128a3", "1128b1", "1128b7", "1128Aa", "1128b6"]
+  S_ANY: all
+
+temporal_cohorts:
+  A: {observation_year: 2018, horizon_year: 2019}
+  B: {observation_year: 2020, horizon_year: 2021}
+  C: {observation_year: 2022, horizon_year: 2023}
+horizon_months_primary: 12
+horizon_months_sensitivity: 24
+min_positives_pooled: 100
+min_positives_per_cohort_report: 20
+min_positives_for_ece: 200
+
+review_budgets: [0.005, 0.01, 0.02, 0.05, 0.10, 0.20]
+cost_fn_over_fp: [1, 2, 5, 10, 20, 50, 100]
+cost_h_over_fp: [0.1, 0.5, 1, 2, 5]
+
+feature_families_kaggle:
+  F_SIZE:
+    - total_claims
+    - inpatient_claim_count
+    - outpatient_claim_count
+    - unique_beneficiaries
+    - unique_attending_physicians
+    - unique_operating_physicians
+    - unique_other_physicians
+  F_REVENUE:
+    - total_reimbursed
+    - total_inpatient_reimbursed
+    - total_outpatient_reimbursed
+    - total_deductible_amount
+    - total_ip_deductible
+    - total_op_deductible
+  F_INTENSITY:
+    - avg_reimbursed_per_claim
+    - avg_ip_reimbursed_per_claim
+    - avg_op_reimbursed_per_claim
+    - reimbursement_per_beneficiary
+    - claim_frequency_per_beneficiary
+    - inpatient_ratio
+    - inpatient_reimbursement_share
+  F_CLINICAL:
+    - avg_chronic_conditions
+    - avg_admission_duration
+    - max_admission_duration
+    - diagnosis_code_diversity
+    - procedure_code_diversity
+  F_LEAK_PRONE:
+    - provider_volume_percentile
+    - reimbursement_outlier_score
+    - beneficiary_sharing_rate
+    - avg_co_provider_count
+    - physician_sharing_rate
+    - provider_clustering_coefficient
+    - provider_pagerank
+
+forensic_not_paper_results:
+  committed_rf_test_auroc: 0.9526
+  committed_rf_test_auprc: 0.7343
+  total_reimbursed_full_table_auroc: 0.9375
+  cms_flagged: 3315
+  cms_n: 14699
+  partb_ltc_positives: 25
+
+gates:
+  A: H1_supported
+  B: puf_leie_year_forward_feasible
+  C: power_rules_met
+  D: not_a_rediscovery
+  full_paper: [A, B, D]
+  narrow_kaggle_only: [A, D]
+  pivot_off_volume_headline: ["not A", B, D]
+  kill: [["not A", "not B"], ["not D"], ["not A", "not D"]]

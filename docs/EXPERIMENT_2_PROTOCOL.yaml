@@ -1,0 +1,415 @@
+# Experiment 2 frozen protocol companion.
+# Do not edit targets, cohorts, features, metrics, or Gate C after modeling begins.
+# Does not amend docs/RELIABILITY_AUDIT_PROTOCOL.yaml.
+
+experiment: experiment_2
+phase: experiment_2a_feasibility_and_protocol_freeze
+status: FROZEN_NOT_EXECUTED
+modeling_status: NOT_STARTED
+no_experiment_2_model_trained: true
+no_experiment_2_auroc_or_auprc_computed: true
+
+inherits_from_prior:
+  experiment_0_gate_A: PASS
+  experiment_1_gate_B1: PARTIAL
+  potentialfraud_provenance: UNRESOLVED
+  experiment_1_f0_auroc: 0.9245
+  experiment_1_f1_auroc: 0.9437
+  experiment_1_f2_auroc: 0.9483
+  experiment_1_f3_auroc: 0.9501
+  experiment_1_narrative: NOT_JUST_VOLUME
+
+leie_role: PROXY
+forbidden_claim_words:
+  - fraud_detection
+  - FWA_detection
+  - fraud_ground_truth
+  - leie_is_fraud
+
+primary_research_question: >-
+  Do provider-level aggregate utilization and intensity patterns that nearly
+  saturate the standard PotentialFraud benchmark retain comparable
+  discrimination when evaluated against independently sourced future OIG
+  exclusions of pre-specified program-integrity types, under strict
+  year-forward validation?
+
+working_title: >-
+  What Do Public Provider-Risk Benchmarks Actually Measure?
+  A Reliability Audit of Label Provenance, Aggregate Provider Signals,
+  and Temporal External Validity
+prior_working_title: >-
+  What Do Public Provider-Risk Benchmarks Actually Measure?
+  A Reliability Audit of Volume Confounding, Label Provenance, and
+  Temporal Validity
+title_change_reason: >-
+  Experiment 1 Gate B1 PARTIAL weakened a pure volume-confounding
+  interpretation. Title adjusted before Experiment 2 results.
+forbidden_title: Public Benchmarks Mislead Insurance Fraud Research
+
+official_provider_source:
+  title: Medicare Physician & Other Practitioners - by Provider
+  organization: Centers for Medicare & Medicaid Services
+  landing_page: https://data.cms.gov/provider-summary-by-type-of-service/medicare-physician-other-practitioners/medicare-physician-other-practitioners-by-provider
+  data_dictionary: https://data.cms.gov/resources/medicare-physician-other-practitioners-by-provider-data-dictionary
+  methodology: https://data.cms.gov/resources/medicare-physician-other-practitioners-methodology
+  catalog_identifier: https://data.cms.gov/data-api/v1/dataset/8889d81e-2ee7-448f-8713-f071038289b5/data-viewer
+  temporal_coverage: 2013-01-01/2024-12-31
+  update_frequency: R/P1Y
+  catalog_modified: 2026-05-21
+  unit: npi_calendar_year
+  provider_identifier: Rndrng_NPI
+  license: https://www.usa.gov/government-works
+  access_level: public
+  not_kaggle: true
+  vintage_note: >-
+    2013-2022 files currently published are R25 reissues (2025-11).
+    Protocol uses behavioral year-t utilization, not original-release vintage.
+    Publication lag is a disclosed limitation.
+
+leie_source:
+  title: List of Excluded Individuals/Entities (LEIE) downloadable database
+  organization: HHS Office of Inspector General
+  url: https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv
+  documentation:
+    - https://oig.hhs.gov/exclusions/leie-database-supplement-downloads/
+    - https://oig.hhs.gov/exclusions/leie-quick-tips-instructions/
+    - https://oig.hhs.gov/exclusions/background-information-exclusion-authorities/
+    - https://oig.hhs.gov/exclusions/about-reinstatements/
+    - https://oig.hhs.gov/documents/root/10419/Current%20LEIE%20Database%20Record%20Layout.pdf
+  snapshot_semantics: current_exclusions_in_effect
+  reinstated_removed: true
+  monthly_supplement_archive_months: 12
+  local_snapshot: data/raw/oig/oig_leie_updated.csv
+  experiment_2_copy: research/experiment_2/raw/oig/oig_leie_updated.csv
+  sha256: 9aee29ee97e21ae1f6f0b1c4349ef48bbd651ddb2409d3128b068c171f72acb6
+  bytes: 15468470
+  filesystem_mtime_utc: 2026-05-19T11:08:52Z
+  n_records: 83256
+  n_with_npi: 8608
+  n_unique_npi: 8429
+  missing_npi_rate: 0.8966
+  reindate_all_zero: true
+  do_not_replace_with_newer_updated_csv: true
+
+linkage:
+  puf_key: Rndrng_NPI
+  leie_key: NPI
+  method: exact_10_digit_npi
+  exclude_leie_npi_values: ["0000000000", ""]
+  fuzzy_name_matching: FORBIDDEN_AS_PRIMARY
+  if_fuzzy_required: STOP_AND_RECLASSIFY_HIGHER_RISK
+  puf_duplicate_npi_rate_2018_to_2024: 0
+  leie_npi_with_multiple_rows: 175
+
+primary_target:
+  name: new_qualifying_exclusion_12m
+  formula: >-
+    Y(i,t,h=12)=1 iff NPI i has a LEIE row with usable NPI,
+    EXCLTYPE in PRIMARY, EXCLDATE in (31 Dec t, 31 Dec t+1],
+    and no LEIE EXCLDATE <= 31 Dec t of any type
+  wording: >-
+    new OIG exclusion of a pre-specified program-integrity type
+    with EXCLDATE in calendar year t+1
+  not_fraud: true
+
+excltype_normalization:
+  strip_whitespace: true
+  casefold: true
+  map_1128Aa_to: "1128aa"
+
+primary_excltypes:
+  - "1128a1"
+  - "1128a3"
+  - "1128b1"
+  - "1128b7"
+  - "1128aa"
+
+taxonomy:
+  A_program_integrity:
+    - {code: "1128a1", official: "Conviction of program-related crimes"}
+    - {code: "1128a3", official: "Felony conviction relating to health care fraud"}
+    - {code: "1128b1", official: "Misdemeanor conviction relating to fraud (A/B not split in LEIE)"}
+    - {code: "1128b7", official: "Fraud, kickbacks, and other prohibited activities"}
+    - {code: "1128aa", official: "SSA 1128A civil monetary penalty / exclusion"}
+    - {code: "1128b2", official: "Obstruction of an investigation or audit", in_primary: false}
+  B_ambiguous:
+    - "1128b6"
+    - "1128b5"
+    - "1128b8"
+    - "1128b11"
+    - "1128b12"
+    - "1128b15"
+    - "1128b16"
+    - "1128a4"
+    - "1128b3"
+    - "BRCH SA"
+    - "BRCH CIA"
+  C_unrelated_to_this_task:
+    - {code: "1128a2", official: "Patient abuse or neglect"}
+    - {code: "1128b4", official: "License revocation, suspension, or surrender"}
+    - {code: "1128b14", official: "Health-education loan / scholarship default"}
+    - {code: "1156", official: "QIO quality-of-care"}
+  D_unknown:
+    - "1160"
+  local_file_errors_do_not_use:
+    - {code: "1128b2", local_wrong: "fraud/theft/embezzlement", official: "obstruction of investigation or audit"}
+    - {code: "1128b8", local_wrong: "non-program fraud conviction", official: "entities controlled by a sanctioned individual"}
+
+sensitivity_targets:
+  S_MAND: ["1128a1", "1128a2", "1128a3", "1128a4"]
+  S_PLUS_LIC: ["1128a1", "1128a3", "1128b1", "1128b7", "1128aa", "1128b4"]
+  S_PLUS_UNNEC: ["1128a1", "1128a3", "1128b1", "1128b7", "1128aa", "1128b6"]
+  S_OBS: ["1128a1", "1128a3", "1128b1", "1128b7", "1128aa", "1128b2"]
+  S_ANY: all
+  S_24M: {codes: primary, horizon_months: 24}
+  cannot_replace_primary_after_results: true
+
+windows:
+  observation: calendar_year_t_only
+  index_date: 31_December_t_behavioral
+  horizon_months_primary: 12
+  horizon_months_sensitivity: 24
+  washout_days_primary: 0
+  washout_days_sensitivity: 90
+  previously_excluded: drop_if_any_excldate_le_31_dec_t
+  publication_lag: disclosed_limitation_not_operational_as_of
+  lookback_t_minus_1: sensitivity_only
+
+official_puf_csvs:
+  2018:
+    url: https://data.cms.gov/sites/default/files/2025-11/57ea60f2-ef4b-46f2-8778-c7a50fab1737/MUP_PHY_R25_P07_V20_D18_Prov.csv
+    sha256_stream: 04a10009a91cc0e26f75d6dfcdac77b0119f26566e3002ade3f48b67370a518f
+    n_rows: 1121462
+    bytes: 446044426
+  2019:
+    url: https://data.cms.gov/sites/default/files/2025-11/ac110c46-3429-4f3c-9348-56f0a5312cb8/MUP_PHY_R25_P07_V20_D19_Prov.csv
+    sha256_stream: bd789342af70524356be846953a5c1943a041e423760c4c481f6dd64178f79b4
+    n_rows: 1155870
+    bytes: 459418436
+  2020:
+    url: https://data.cms.gov/sites/default/files/2025-11/056e8c6b-7e39-4945-b9a4-52d0a1cbbb9a/MUP_PHY_R25_P07_V20_D20_Prov.csv
+    sha256_stream: 6de6d53eaa8fd681a3513bbf691b410bcfcd040354dcd814f98317b87d71593a
+    n_rows: 1161542
+    bytes: 458027890
+  2021:
+    url: https://data.cms.gov/sites/default/files/2025-11/fc6ea9aa-12f0-4c2f-9909-6c8e06c961cf/MUP_PHY_R25_P07_V20_D21_Prov.csv
+    sha256_stream: 6b0a6281038371cc8bbf1a310c12d403dba4e24db6da17a5750be5af4eaa8bc5
+    n_rows: 1198754
+    bytes: 473462899
+  2022:
+    url: https://data.cms.gov/sites/default/files/2025-11/adcd20c5-4534-43cd-8dfa-881ebe7bacfd/MUP_PHY_R25_P07_V20_D22_Prov.csv
+    sha256_stream: 5c34a49258ea9c09933592667c802c24669e22b077b761a20b65dfa47bc62914
+    n_rows: 1230293
+    bytes: 484670744
+  2023:
+    url: https://data.cms.gov/sites/default/files/2025-04/22edfd1e-d17a-4478-ad6b-92cac2a5a3c4/MUP_PHY_R25_P05_V20_D23_Prov.csv
+    sha256_stream: 33dac951769eab332ad366f347c090a233de4404de2b3016a2a5e59b684de8cb
+    n_rows: 1259343
+    bytes: 495304913
+    local_path: data/raw/cms_partb/medicare_physician_by_provider_2023.csv
+    local_matches_official_byte_for_byte: true
+  2024:
+    url: https://data.cms.gov/sites/default/files/2026-05/7323ba02-52e7-4a86-b2ce-ad210c25d9aa/MUP_PHY_R26_P05_V10_D24_Prov.csv
+    sha256_stream: e9e779645b5dd8fdd39e8533df525899b488a66863bb51ea8644ec59861feefc
+    n_rows: 1296739
+    bytes: 508819864
+
+cohorts_12m_primary:
+  C2018: {t: 2018, horizon: 2019, n_eligible: 1121449, n_positive: 31, n_negative: 1121418, prevalence: 0.00002764, role: training_origin, reportable: true}
+  C2019: {t: 2019, horizon: 2020, n_eligible: 1155862, n_positive: 19, n_negative: 1155843, prevalence: 0.00001644, role: training_only, reportable: false, reason: underpowered_lt_20}
+  C2020: {t: 2020, horizon: 2021, n_eligible: 1161533, n_positive: 14, n_negative: 1161519, prevalence: 0.00001205, role: robustness_training_only, reportable: false, reason: underpowered_and_covid_utilization}
+  C2021: {t: 2021, horizon: 2022, n_eligible: 1198748, n_positive: 21, n_negative: 1198727, prevalence: 0.00001752, role: rolling_check, reportable: true}
+  C2022: {t: 2022, horizon: 2023, n_eligible: 1230284, n_positive: 31, n_negative: 1230253, prevalence: 0.00002520, role: validation, reportable: true}
+  C2023: {t: 2023, horizon: 2024, n_eligible: 1259334, n_positive: 27, n_negative: 1259307, prevalence: 0.00002144, role: rolling_check, reportable: true}
+  C2024: {t: 2024, horizon: 2025, n_eligible: 1296724, n_positive: 22, n_negative: 1296702, prevalence: 0.00001697, role: final_test, reportable: true}
+
+pooled_primary_evaluation_2021_2024: 101
+n_reportable_12m_cohorts: 4
+n_feasible_temporal_evaluation_cohorts: 4
+
+minimum_positives:
+  model_fitting_train_pool: 50
+  standalone_cohort_or_test: 20
+  pooled_confirmatory_ranking: 100
+  subgroup_cell: 20
+  calibration_ece: 200
+  do_not_lower_because_scarce: true
+
+train_pool_primary_years: [2018, 2019, 2021, 2022, 2023]
+train_pool_primary_positives: 129
+exclude_2020_from_primary_training: true
+add_2020_training_as_robustness: true
+
+temporal_design:
+  type: rolling_origin
+  random_provider_split_as_primary: FORBIDDEN
+  random_split_of_pooled_npi_years: diagnostic_only
+  stages:
+    - fit: [2018, 2019]
+      score: 2021
+      role: rolling_check
+    - fit: [2018, 2019, 2021]
+      score: 2022
+      role: validation
+    - fit: [2018, 2019, 2021, 2022]
+      score: 2023
+      role: rolling_check
+    - fit: [2018, 2019, 2021, 2022, 2023]
+      score: 2024
+      role: final_test
+  m6_C_grid: [0.01, 0.1, 1.0, 10.0]
+  m6_C_selected_on: validation_cohort_AUPRC
+  imputer: train_year_median_only
+  scaler: train_year_mean_std_only
+
+feature_sets:
+  EXTERNAL_F0_VOLUME:
+    - Tot_HCPCS_Cds
+    - Tot_Benes
+    - Tot_Srvcs
+    - Tot_Sbmtd_Chrg
+    - Tot_Mdcr_Alowd_Amt
+    - Tot_Mdcr_Pymt_Amt
+    - Tot_Mdcr_Stdzd_Amt
+  EXTERNAL_F1_SAFE_NON_VOLUME:
+    - pymt_per_bene
+    - svcs_per_bene
+    - hcpcs_per_bene
+    - alwd_to_sbmtd
+    - pymt_per_srvc
+    - drug_pymt_share
+    - dual_share
+    - Bene_Avg_Age
+    - Bene_Avg_Risk_Scre
+    - avg_cc_pct
+    - entity_individual
+  EXTERNAL_F2_LEAK_FREE_ALL:
+    - Tot_HCPCS_Cds
+    - Tot_Benes
+    - Tot_Srvcs
+    - Tot_Sbmtd_Chrg
+    - Tot_Mdcr_Alowd_Amt
+    - Tot_Mdcr_Pymt_Amt
+    - Tot_Mdcr_Stdzd_Amt
+    - pymt_per_bene
+    - svcs_per_bene
+    - hcpcs_per_bene
+    - alwd_to_sbmtd
+    - pymt_per_srvc
+    - drug_pymt_share
+    - dual_share
+    - Bene_Avg_Age
+    - Bene_Avg_Risk_Scre
+    - avg_cc_pct
+    - entity_individual
+  no_external_f3: true
+  no_graph_or_full_table_features: true
+  single_scale_ranker: Tot_Mdcr_Pymt_Amt
+
+derived_formulas:
+  pymt_per_bene: Tot_Mdcr_Pymt_Amt / Tot_Benes
+  svcs_per_bene: Tot_Srvcs / Tot_Benes
+  hcpcs_per_bene: Tot_HCPCS_Cds / Tot_Benes
+  alwd_to_sbmtd: Tot_Mdcr_Alowd_Amt / Tot_Sbmtd_Chrg
+  pymt_per_srvc: Tot_Mdcr_Pymt_Amt / Tot_Srvcs
+  drug_pymt_share: Drug_Mdcr_Pymt_Amt / Tot_Mdcr_Pymt_Amt
+  dual_share: Bene_Dual_Cnt / (Bene_Dual_Cnt + Bene_Ndual_Cnt)
+  avg_cc_pct: row_mean_of_nonmissing_Bene_CC_star_Pct
+  entity_individual: Rndrng_Prvdr_Ent_Cd == "I"
+  divide_by_zero: NaN_then_train_median
+  do_not_use_plus_one_denominator: true
+
+models:
+  M0: {name: trivial_prevalence, fit: false}
+  M1: {name: Tot_Mdcr_Pymt_Amt_ranker, fit: false, orientation: higher_equals_higher_risk}
+  M2: {name: volume_family, class: M6, features: EXTERNAL_F0_VOLUME}
+  M3: {name: safe_non_volume, class: M6, features: EXTERNAL_F1_SAFE_NON_VOLUME}
+  M4: {name: leak_free_combined_logistic, class: M6, features: EXTERNAL_F2_LEAK_FREE_ALL}
+  M5:
+    name: rf_experiment_0_1_class
+    class: RandomForestClassifier
+    n_estimators: 200
+    max_depth: 12
+    class_weight: balanced
+    random_state: 42
+    n_jobs: -1
+    features: EXTERNAL_F2_LEAK_FREE_ALL
+  M6:
+    name: l2_logistic
+    class: LogisticRegression
+    penalty: l2
+    class_weight: balanced
+    max_iter: 1000
+    solver: lbfgs
+    C_grid: [0.01, 0.1, 1.0, 10.0]
+    features: EXTERNAL_F2_LEAK_FREE_ALL
+  forbidden: [gradient_boosting, deep_learning, llm, extra_families]
+
+metrics:
+  primary: AUPRC
+  required_companion: AUROC
+  required_normalized: AUPRC_over_prevalence
+  review_rates: [0.001, 0.005, 0.01, 0.02, 0.05]
+  calibration: omit_if_positives_lt_200
+  do_not_compare_raw_auprc_to_kaggle: true
+  n_bootstrap: 1000
+  bootstrap_seed: 42
+  bootstrap_unit: npi
+
+hypotheses:
+  strong_external_retention: "AUROC_M5_C2024 >= 0.80 and AUPRC_lift_CI_low > 5"
+  partial_retention: "(0.65 <= AUROC_M5_C2024 < 0.80) or (AUROC >= 0.80 and lift_CI_low <= 5); and lift_point > 2"
+  weak_external_validity: "AUROC_M5_C2024 < 0.65 or AUPRC_lift_CI_high <= 2"
+  H2_VOL: "AUROC_M2 / AUROC_M4 >= 0.95 or AUROC_M4 - AUROC_M2 <= 0.030"
+  H2_SAFE: "AUROC_M4 - AUROC_M3 >= 0.050"
+  H2_INC: "AUROC_M4 - AUROC_M2 >= 0.020 and paired_CI_excludes_0"
+  ranking_reversal_is_scenario_D_not_failure: true
+
+gate_C:
+  name: EXTERNAL_TEMPORAL_VALIDITY
+  INCONCLUSIVE: >-
+    C2024 positives < 20 or pooled OOT primary positives < 50
+    or AUROC 95% CI includes both <0.65 and >=0.80
+  PASS_FOR_RELIABILITY_AUDIT_NARRATIVE: >-
+    weak external validity on C2024 and pooled OOT is weak or inconclusive
+  PARTIAL: >-
+    partial retention on C2024, or C2024 and pooled OOT disagree
+    (one weak and the other partial/strong)
+  FAIL_EXTERNAL_VALIDITY_STRONG: >-
+    strong external retention on C2024 and pooled OOT is strong or partial
+  pass_does_not_mean_whatever_damages_the_benchmark: true
+
+paper_framing:
+  if_pass_reliability_audit: >-
+    High benchmark discrimination does not establish temporal external
+    validity on an independently sourced future-exclusion proxy.
+  if_partial: >-
+    Benchmark-saturating aggregates transfer only partially to future
+    exclusion ranking.
+  if_fail_external_validity_strong: >-
+    Simple provider aggregates predict both the constructed benchmark
+    flag and future OIG exclusions of specified types.
+  if_inconclusive: >-
+    Paper remains a benchmark/provenance audit only; drop temporal
+    external validity from the title.
+
+kill_conditions:
+  K1_pooled_eval_lt_50: false
+  K2_fewer_than_two_reportable: false
+  K3_no_direct_identifier: false
+  K4_fuzzy_required: false
+  K5_missing_excldate: false
+  K6_cannot_build_year_t_features: false
+  K7_undocumented_target_types: false
+  K8_cohort_n_unstable: false
+  K9_data_unavailable: false
+  verdict: PROCEED_WITH_CONDITIONS
+
+live_limitations:
+  - leie_npi_missingness_89_7pct
+  - occupational_selection_into_part_b_rendering_puf
+  - current_list_survivorship
+  - puf_publication_lag
+  - r25_r26_reissue_vintage
+  - c2024_only_22_positives
+  - ece_impossible_lt_200_positives

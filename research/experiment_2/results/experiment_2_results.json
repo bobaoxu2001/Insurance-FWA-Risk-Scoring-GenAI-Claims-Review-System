@@ -1,0 +1,4558 @@
+{
+  "experiment": "experiment_2",
+  "status": "COMPLETE",
+  "started_utc": "2026-08-16T07:06:12Z",
+  "ended_utc": "2026-08-16T13:59:34Z",
+  "FINAL_TEST_OPENED_AT": "2026-08-16T09:13:50Z",
+  "final_test_integrity": "PASS",
+  "amendment_01": "ADOPTED",
+  "survivor_labels": "SUPERSEDED",
+  "leie_role": "PROXY",
+  "primary_metric": "AUPRC",
+  "gate_C": {
+    "gate_C": "PARTIAL",
+    "c2024_retention": "PARTIAL",
+    "pooled_retention": "PARTIAL",
+    "basis": "C2024_M5_with_pooled_companion",
+    "inconclusive_counts": false,
+    "inconclusive_auroc_span": false
+  },
+  "r1": {
+    "stage": "R1",
+    "fit_years": [
+      2018
+    ],
+    "score_year": 2021,
+    "select_on": 2019,
+    "selected_C": {
+      "M2": 10.0,
+      "M3": 0.01,
+      "M4": 10.0,
+      "M6": 10.0
+    },
+    "selection_detail": {
+      "M2": {
+        "C": 10.0,
+        "auprc": 8.478992088413977e-05,
+        "grid": [
+          {
+            "C": 0.01,
+            "validation_auprc": 4.2533828379918135e-05,
+            "n_iter": 37
+          },
+          {
+            "C": 0.1,
+            "validation_auprc": 6.744058422722952e-05,
+            "n_iter": 51
+          },
+          {
+            "C": 1.0,
+            "validation_auprc": 8.257953333528251e-05,
+            "n_iter": 51
+          },
+          {
+            "C": 10.0,
+            "validation_auprc": 8.478992088413977e-05,
+            "n_iter": 54
+          }
+        ]
+      },
+      "M3": {
+        "C": 0.01,
+        "auprc": 5.3161226044292206e-05,
+        "grid": [
+          {
+            "C": 0.01,
+            "validation_auprc": 5.3161226044292206e-05,
+            "n_iter": 29
+          },
+          {
+            "C": 0.1,
+            "validation_auprc": 5.25377679877321e-05,
+            "n_iter": 32
+          },
+          {
+            "C": 1.0,
+            "validation_auprc": 5.221778693219755e-05,
+            "n_iter": 33
+          },
+          {
+            "C": 10.0,
+            "validation_auprc": 5.217317542016037e-05,
+            "n_iter": 33
+          }
+        ]
+      },
+      "M4": {
+        "C": 10.0,
+        "auprc": 6.708731888873461e-05,
+        "grid": [
+          {
+            "C": 0.01,
+            "validation_auprc": 5.1333309916154146e-05,
+            "n_iter": 56
+          },
+          {
+            "C": 0.1,
+            "validation_auprc": 5.667194006207015e-05,
+            "n_iter": 126
+          },
+          {
+            "C": 1.0,
+            "validation_auprc": 6.471395671649803e-05,
+            "n_iter": 203
+          },
+          {
+            "C": 10.0,
+            "validation_auprc": 6.708731888873461e-05,
+            "n_iter": 180
+          }
+        ]
+      },
+      "M6": {
+        "C": 10.0,
+        "auprc": 6.708731888873461e-05,
+        "grid": [
+          {
+            "C": 0.01,
+            "validation_auprc": 5.1333309916154146e-05,
+            "n_iter": 56
+          },
+          {
+            "C": 0.1,
+            "validation_auprc": 5.667194006207015e-05,
+            "n_iter": 126
+          },
+          {
+            "C": 1.0,
+            "validation_auprc": 6.471395671649803e-05,
+            "n_iter": 203
+          },
+          {
+            "C": 10.0,
+            "validation_auprc": 6.708731888873461e-05,
+            "n_iter": 180
+          }
+        ]
+      }
+    },
+    "n_train": 1121436,
+    "n_score": 1198736,
+    "n_pos_train": 34,
+    "n_pos_score": 24,
+    "train_prevalence": 3.0318270503176285e-05,
+    "metrics": [
+      {
+        "model": "M0",
+        "cohort": "C2021",
+        "feature_year": 2021,
+        "outcome_year": 2022,
+        "n": 1198736,
+        "n_positive": 24,
+        "n_negative": 1198712,
+        "prevalence": 2.0021088880287235e-05,
+        "auprc": 2.0021088880287235e-05,
+        "lift": 1.0,
+        "auroc": 0.5,
+        "operating_points": {
+          "0.001": {
+            "k": 1198,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 5993,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.01": {
+            "k": 11987,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.02": {
+            "k": 23974,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.05": {
+            "k": 59936,
+            "precision": 1.6684463427656166e-05,
+            "recall": 0.041666666666666664
+          }
+        },
+        "auprc_ci": [
+          2.0021088880287235e-05,
+          2.0021088880287235e-05
+        ],
+        "lift_ci": [
+          1.0,
+          1.0
+        ],
+        "auroc_ci": [
+          0.5,
+          0.5
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "trivial_prevalence",
+          "fit": false,
+          "features": []
+        },
+        "stage": "R1",
+        "fit_years": [
+          2018
+        ],
+        "fit_meta": {
+          "prevalence": 3.0318270503176285e-05
+        }
+      },
+      {
+        "model": "M1",
+        "cohort": "C2021",
+        "feature_year": 2021,
+        "outcome_year": 2022,
+        "n": 1198736,
+        "n_positive": 24,
+        "n_negative": 1198712,
+        "prevalence": 2.0021088880287235e-05,
+        "auprc": 2.5527090409485187e-05,
+        "lift": 1.2750100937126931,
+        "auroc": 0.4230185538033045,
+        "operating_points": {
+          "0.001": {
+            "k": 1198,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 5993,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.01": {
+            "k": 11987,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.02": {
+            "k": 23974,
+            "precision": 4.171185450905147e-05,
+            "recall": 0.041666666666666664
+          },
+          "0.05": {
+            "k": 59936,
+            "precision": 5.00533902829685e-05,
+            "recall": 0.125
+          }
+        },
+        "auprc_ci": [
+          1.5896005619755222e-05,
+          6.624259208964942e-05
+        ],
+        "lift_ci": [
+          0.793963091358454,
+          3.3086408279657498
+        ],
+        "auroc_ci": [
+          0.28303656384588904,
+          0.5670381052746616
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "Tot_Mdcr_Pymt_Amt_ranker",
+          "fit": false,
+          "features": [
+            "Tot_Mdcr_Pymt_Amt"
+          ],
+          "orientation": "higher_equals_higher_risk"
+        },
+        "stage": "R1",
+        "fit_years": [
+          2018
+        ],
+        "fit_meta": {
+          "column": "Tot_Mdcr_Pymt_Amt"
+        }
+      },
+      {
+        "model": "M2",
+        "cohort": "C2021",
+        "feature_year": 2021,
+        "outcome_year": 2022,
+        "n": 1198736,
+        "n_positive": 24,
+        "n_negative": 1198712,
+        "prevalence": 2.0021088880287235e-05,
+        "auprc": 0.00010225501530654216,
+        "lift": 5.1073653345209635,
+        "auroc": 0.6969836861008594,
+        "operating_points": {
+          "0.001": {
+            "k": 1198,
+            "precision": 0.0008347245409015025,
+            "recall": 0.041666666666666664
+          },
+          "0.005": {
+            "k": 5993,
+            "precision": 0.0003337226764558652,
+            "recall": 0.08333333333333333
+          },
+          "0.01": {
+            "k": 11987,
+            "precision": 0.00025027112705430885,
+            "recall": 0.125
+          },
+          "0.02": {
+            "k": 23974,
+            "precision": 0.00012513556352715442,
+            "recall": 0.125
+          },
+          "0.05": {
+            "k": 59936,
+            "precision": 6.673785371062466e-05,
+            "recall": 0.16666666666666666
+          }
+        },
+        "auprc_ci": [
+          3.511793531335437e-05,
+          0.0004889864270364485
+        ],
+        "lift_ci": [
+          1.7540472210745486,
+          24.423568066665172
+        ],
+        "auroc_ci": [
+          0.5786668732773178,
+          0.8062547707456003
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "volume_family_logistic",
+          "class": "M6",
+          "features": [
+            "Tot_HCPCS_Cds",
+            "Tot_Benes",
+            "Tot_Srvcs",
+            "Tot_Sbmtd_Chrg",
+            "Tot_Mdcr_Alowd_Amt",
+            "Tot_Mdcr_Pymt_Amt",
+            "Tot_Mdcr_Stdzd_Amt"
+          ]
+        },
+        "stage": "R1",
+        "fit_years": [
+          2018
+        ],
+        "fit_meta": {
+          "C": 10.0,
+          "n_iter": 54,
+          "selection": {
+            "C": 10.0,
+            "auprc": 8.478992088413977e-05,
+            "grid": [
+              {
+                "C": 0.01,
+                "validation_auprc": 4.2533828379918135e-05,
+                "n_iter": 37
+              },
+              {
+                "C": 0.1,
+                "validation_auprc": 6.744058422722952e-05,
+                "n_iter": 51
+              },
+              {
+                "C": 1.0,
+                "validation_auprc": 8.257953333528251e-05,
+                "n_iter": 51
+              },
+              {
+                "C": 10.0,
+                "validation_auprc": 8.478992088413977e-05,
+                "n_iter": 54
+              }
+            ]
+          }
+        }
+      },
+      {
+        "model": "M3",
+        "cohort": "C2021",
+        "feature_year": 2021,
+        "outcome_year": 2022,
+        "n": 1198736,
+        "n_positive": 24,
+        "n_negative": 1198712,
+        "prevalence": 2.0021088880287235e-05,
+        "auprc": 4.274598012039321e-05,
+        "lift": 2.13504771773332,
+        "auroc": 0.6699815440795343,
+        "operating_points": {
+          "0.001": {
+            "k": 1198,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 5993,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.01": {
+            "k": 11987,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.02": {
+            "k": 23974,
+            "precision": 4.171185450905147e-05,
+            "recall": 0.041666666666666664
+          },
+          "0.05": {
+            "k": 59936,
+            "precision": 5.00533902829685e-05,
+            "recall": 0.125
+          }
+        },
+        "auprc_ci": [
+          2.9005257970701598e-05,
+          8.715932994704017e-05
+        ],
+        "lift_ci": [
+          1.4487352882819564,
+          4.353376105974799
+        ],
+        "auroc_ci": [
+          0.5722310601225872,
+          0.7657009139462467
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "safe_non_volume_logistic",
+          "class": "M6",
+          "features": [
+            "pymt_per_bene",
+            "svcs_per_bene",
+            "hcpcs_per_bene",
+            "alwd_to_sbmtd",
+            "pymt_per_srvc",
+            "drug_pymt_share",
+            "dual_share",
+            "Bene_Avg_Age",
+            "Bene_Avg_Risk_Scre",
+            "avg_cc_pct",
+            "entity_individual"
+          ]
+        },
+        "stage": "R1",
+        "fit_years": [
+          2018
+        ],
+        "fit_meta": {
+          "C": 0.01,
+          "n_iter": 29,
+          "selection": {
+            "C": 0.01,
+            "auprc": 5.3161226044292206e-05,
+            "grid": [
+              {
+                "C": 0.01,
+                "validation_auprc": 5.3161226044292206e-05,
+                "n_iter": 29
+              },
+              {
+                "C": 0.1,
+                "validation_auprc": 5.25377679877321e-05,
+                "n_iter": 32
+              },
+              {
+                "C": 1.0,
+                "validation_auprc": 5.221778693219755e-05,
+                "n_iter": 33
+              },
+              {
+                "C": 10.0,
+                "validation_auprc": 5.217317542016037e-05,
+                "n_iter": 33
+              }
+            ]
+          }
+        }
+      },
+      {
+        "model": "M4",
+        "cohort": "C2021",
+        "feature_year": 2021,
+        "outcome_year": 2022,
+        "n": 1198736,
+        "n_positive": 24,
+        "n_negative": 1198712,
+        "prevalence": 2.0021088880287235e-05,
+        "auprc": 7.555700595382967e-05,
+        "lift": 3.773870962044582,
+        "auroc": 0.7680918491402995,
+        "operating_points": {
+          "0.001": {
+            "k": 1198,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 5993,
+            "precision": 0.0001668613382279326,
+            "recall": 0.041666666666666664
+          },
+          "0.01": {
+            "k": 11987,
+            "precision": 8.342370901810294e-05,
+            "recall": 0.041666666666666664
+          },
+          "0.02": {
+            "k": 23974,
+            "precision": 4.171185450905147e-05,
+            "recall": 0.041666666666666664
+          },
+          "0.05": {
+            "k": 59936,
+            "precision": 6.673785371062466e-05,
+            "recall": 0.16666666666666666
+          }
+        },
+        "auprc_ci": [
+          4.211477455299835e-05,
+          0.0002419257353188382
+        ],
+        "lift_ci": [
+          2.103520682856793,
+          12.083545343881784
+        ],
+        "auroc_ci": [
+          0.6766506049826813,
+          0.8474908076682861
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "leak_free_combined_logistic",
+          "class": "M6",
+          "features": [
+            "Tot_HCPCS_Cds",
+            "Tot_Benes",
+            "Tot_Srvcs",
+            "Tot_Sbmtd_Chrg",
+            "Tot_Mdcr_Alowd_Amt",
+            "Tot_Mdcr_Pymt_Amt",
+            "Tot_Mdcr_Stdzd_Amt",
+            "pymt_per_bene",
+            "svcs_per_bene",
+            "hcpcs_per_bene",
+            "alwd_to_sbmtd",
+            "pymt_per_srvc",
+            "drug_pymt_share",
+            "dual_share",
+            "Bene_Avg_Age",
+            "Bene_Avg_Risk_Scre",
+            "avg_cc_pct",
+            "entity_individual"
+          ]
+        },
+        "stage": "R1",
+        "fit_years": [
+          2018
+        ],
+        "fit_meta": {
+          "C": 10.0,
+          "n_iter": 180,
+          "selection": {
+            "C": 10.0,
+            "auprc": 6.708731888873461e-05,
+            "grid": [
+              {
+                "C": 0.01,
+                "validation_auprc": 5.1333309916154146e-05,
+                "n_iter": 56
+              },
+              {
+                "C": 0.1,
+                "validation_auprc": 5.667194006207015e-05,
+                "n_iter": 126
+              },
+              {
+                "C": 1.0,
+                "validation_auprc": 6.471395671649803e-05,
+                "n_iter": 203
+              },
+              {
+                "C": 10.0,
+                "validation_auprc": 6.708731888873461e-05,
+                "n_iter": 180
+              }
+            ]
+          }
+        }
+      },
+      {
+        "model": "M5",
+        "cohort": "C2021",
+        "feature_year": 2021,
+        "outcome_year": 2022,
+        "n": 1198736,
+        "n_positive": 24,
+        "n_negative": 1198712,
+        "prevalence": 2.0021088880287235e-05,
+        "auprc": 0.0006511091677438043,
+        "lift": 32.52116663768904,
+        "auroc": 0.5880447617943259,
+        "operating_points": {
+          "0.001": {
+            "k": 1198,
+            "precision": 0.0008347245409015025,
+            "recall": 0.041666666666666664
+          },
+          "0.005": {
+            "k": 5993,
+            "precision": 0.0001668613382279326,
+            "recall": 0.041666666666666664
+          },
+          "0.01": {
+            "k": 11987,
+            "precision": 8.342370901810294e-05,
+            "recall": 0.041666666666666664
+          },
+          "0.02": {
+            "k": 23974,
+            "precision": 8.342370901810294e-05,
+            "recall": 0.08333333333333333
+          },
+          "0.05": {
+            "k": 59936,
+            "precision": 3.336892685531233e-05,
+            "recall": 0.08333333333333333
+          }
+        },
+        "auprc_ci": [
+          2.1166487088390808e-05,
+          0.006169595093518929
+        ],
+        "lift_ci": [
+          1.0572095860995518,
+          308.15482266768777
+        ],
+        "auroc_ci": [
+          0.5010806312316887,
+          0.679238654089417
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "rf_experiment_0_1_class",
+          "class": "RandomForestClassifier",
+          "features": [
+            "Tot_HCPCS_Cds",
+            "Tot_Benes",
+            "Tot_Srvcs",
+            "Tot_Sbmtd_Chrg",
+            "Tot_Mdcr_Alowd_Amt",
+            "Tot_Mdcr_Pymt_Amt",
+            "Tot_Mdcr_Stdzd_Amt",
+            "pymt_per_bene",
+            "svcs_per_bene",
+            "hcpcs_per_bene",
+            "alwd_to_sbmtd",
+            "pymt_per_srvc",
+            "drug_pymt_share",
+            "dual_share",
+            "Bene_Avg_Age",
+            "Bene_Avg_Risk_Scre",
+            "avg_cc_pct",
+            "entity_individual"
+          ],
+          "n_estimators": 200,
+          "max_depth": 12,
+          "class_weight": "balanced",
+          "random_state": 42,
+          "n_jobs": -1,
+          "criterion": "gini",
+          "min_samples_split": 2,
+          "min_samples_leaf": 1,
+          "max_features": "sqrt",
+          "bootstrap": true,
+          "calibration": "none"
+        },
+        "stage": "R1",
+        "fit_years": [
+          2018
+        ],
+        "fit_meta": {
+          "n_estimators": 200,
+          "max_depth": 12,
+          "random_state": 42
+        }
+      },
+      {
+        "model": "M6",
+        "cohort": "C2021",
+        "feature_year": 2021,
+        "outcome_year": 2022,
+        "n": 1198736,
+        "n_positive": 24,
+        "n_negative": 1198712,
+        "prevalence": 2.0021088880287235e-05,
+        "auprc": 7.555700595382967e-05,
+        "lift": 3.773870962044582,
+        "auroc": 0.7680918491402995,
+        "operating_points": {
+          "0.001": {
+            "k": 1198,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 5993,
+            "precision": 0.0001668613382279326,
+            "recall": 0.041666666666666664
+          },
+          "0.01": {
+            "k": 11987,
+            "precision": 8.342370901810294e-05,
+            "recall": 0.041666666666666664
+          },
+          "0.02": {
+            "k": 23974,
+            "precision": 4.171185450905147e-05,
+            "recall": 0.041666666666666664
+          },
+          "0.05": {
+            "k": 59936,
+            "precision": 6.673785371062466e-05,
+            "recall": 0.16666666666666666
+          }
+        },
+        "auprc_ci": [
+          4.211477455299835e-05,
+          0.0002419257353188382
+        ],
+        "lift_ci": [
+          2.103520682856793,
+          12.083545343881784
+        ],
+        "auroc_ci": [
+          0.6766506049826813,
+          0.8474908076682861
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "l2_logistic",
+          "class": "LogisticRegression",
+          "features": [
+            "Tot_HCPCS_Cds",
+            "Tot_Benes",
+            "Tot_Srvcs",
+            "Tot_Sbmtd_Chrg",
+            "Tot_Mdcr_Alowd_Amt",
+            "Tot_Mdcr_Pymt_Amt",
+            "Tot_Mdcr_Stdzd_Amt",
+            "pymt_per_bene",
+            "svcs_per_bene",
+            "hcpcs_per_bene",
+            "alwd_to_sbmtd",
+            "pymt_per_srvc",
+            "drug_pymt_share",
+            "dual_share",
+            "Bene_Avg_Age",
+            "Bene_Avg_Risk_Scre",
+            "avg_cc_pct",
+            "entity_individual"
+          ],
+          "penalty": "l2",
+          "class_weight": "balanced",
+          "max_iter": 1000,
+          "solver": "lbfgs",
+          "random_state": 42,
+          "fit_intercept": true,
+          "C_grid": [
+            0.01,
+            0.1,
+            1.0,
+            10.0
+          ],
+          "calibration": "none"
+        },
+        "stage": "R1",
+        "fit_years": [
+          2018
+        ],
+        "fit_meta": {
+          "C": 10.0,
+          "n_iter": 180,
+          "selection": {
+            "C": 10.0,
+            "auprc": 6.708731888873461e-05,
+            "grid": [
+              {
+                "C": 0.01,
+                "validation_auprc": 5.1333309916154146e-05,
+                "n_iter": 56
+              },
+              {
+                "C": 0.1,
+                "validation_auprc": 5.667194006207015e-05,
+                "n_iter": 126
+              },
+              {
+                "C": 1.0,
+                "validation_auprc": 6.471395671649803e-05,
+                "n_iter": 203
+              },
+              {
+                "C": 10.0,
+                "validation_auprc": 6.708731888873461e-05,
+                "n_iter": 180
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "metrics_computed": true
+  },
+  "validation": {
+    "stage": "VALIDATION",
+    "fit_years": [
+      2018,
+      2019,
+      2021
+    ],
+    "score_year": 2022,
+    "select_on": 2022,
+    "selected_C": {
+      "M2": 10.0,
+      "M3": 0.01,
+      "M4": 0.1,
+      "M6": 0.1
+    },
+    "selection_detail": {
+      "M2": {
+        "C": 10.0,
+        "auprc": 9.010167991026856e-05,
+        "grid": [
+          {
+            "C": 0.01,
+            "validation_auprc": 7.744464228407301e-05,
+            "n_iter": 43
+          },
+          {
+            "C": 0.1,
+            "validation_auprc": 8.891417585573898e-05,
+            "n_iter": 45
+          },
+          {
+            "C": 1.0,
+            "validation_auprc": 9.006514601909106e-05,
+            "n_iter": 54
+          },
+          {
+            "C": 10.0,
+            "validation_auprc": 9.010167991026856e-05,
+            "n_iter": 53
+          }
+        ]
+      },
+      "M3": {
+        "C": 0.01,
+        "auprc": 0.00010291286645405569,
+        "grid": [
+          {
+            "C": 0.01,
+            "validation_auprc": 0.00010291286645405569,
+            "n_iter": 24
+          },
+          {
+            "C": 0.1,
+            "validation_auprc": 0.00010264561839197777,
+            "n_iter": 25
+          },
+          {
+            "C": 1.0,
+            "validation_auprc": 0.00010262895255057995,
+            "n_iter": 25
+          },
+          {
+            "C": 10.0,
+            "validation_auprc": 0.0001026264368775144,
+            "n_iter": 25
+          }
+        ]
+      },
+      "M4": {
+        "C": 0.1,
+        "auprc": 0.00012420310952747414,
+        "grid": [
+          {
+            "C": 0.01,
+            "validation_auprc": 0.0001229814321568999,
+            "n_iter": 153
+          },
+          {
+            "C": 0.1,
+            "validation_auprc": 0.00012420310952747414,
+            "n_iter": 223
+          },
+          {
+            "C": 1.0,
+            "validation_auprc": 0.00012163687088317747,
+            "n_iter": 221
+          },
+          {
+            "C": 10.0,
+            "validation_auprc": 0.00012130072822112898,
+            "n_iter": 201
+          }
+        ]
+      },
+      "M6": {
+        "C": 0.1,
+        "auprc": 0.00012420310952747414,
+        "grid": [
+          {
+            "C": 0.01,
+            "validation_auprc": 0.0001229814321568999,
+            "n_iter": 153
+          },
+          {
+            "C": 0.1,
+            "validation_auprc": 0.00012420310952747414,
+            "n_iter": 223
+          },
+          {
+            "C": 1.0,
+            "validation_auprc": 0.00012163687088317747,
+            "n_iter": 221
+          },
+          {
+            "C": 10.0,
+            "validation_auprc": 0.00012130072822112898,
+            "n_iter": 201
+          }
+        ]
+      }
+    },
+    "n_train": 3476020,
+    "n_score": 1230264,
+    "n_pos_train": 81,
+    "n_pos_score": 31,
+    "train_prevalence": 2.3302512643770748e-05,
+    "metrics": [
+      {
+        "model": "M0",
+        "cohort": "C2022",
+        "feature_year": 2022,
+        "outcome_year": 2023,
+        "n": 1230264,
+        "n_positive": 31,
+        "n_negative": 1230233,
+        "prevalence": 2.5197843714844944e-05,
+        "auprc": 2.5197843714844944e-05,
+        "lift": 1.0,
+        "auroc": 0.5,
+        "operating_points": {
+          "0.001": {
+            "k": 1230,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 6151,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.01": {
+            "k": 12302,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.02": {
+            "k": 24605,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.05": {
+            "k": 61513,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        },
+        "auprc_ci": [
+          2.5197843714844944e-05,
+          2.5197843714844944e-05
+        ],
+        "lift_ci": [
+          1.0,
+          1.0
+        ],
+        "auroc_ci": [
+          0.5,
+          0.5
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "trivial_prevalence",
+          "fit": false,
+          "features": []
+        },
+        "stage": "VALIDATION",
+        "fit_years": [
+          2018,
+          2019,
+          2021
+        ],
+        "fit_meta": {
+          "prevalence": 2.3302512643770748e-05
+        }
+      },
+      {
+        "model": "M1",
+        "cohort": "C2022",
+        "feature_year": 2022,
+        "outcome_year": 2023,
+        "n": 1230264,
+        "n_positive": 31,
+        "n_negative": 1230233,
+        "prevalence": 2.5197843714844944e-05,
+        "auprc": 4.437577519047463e-05,
+        "lift": 1.7610941512559382,
+        "auroc": 0.46012085095970406,
+        "operating_points": {
+          "0.001": {
+            "k": 1230,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 6151,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.01": {
+            "k": 12302,
+            "precision": 0.00024386278653877418,
+            "recall": 0.0967741935483871
+          },
+          "0.02": {
+            "k": 24605,
+            "precision": 0.0001625685836212152,
+            "recall": 0.12903225806451613
+          },
+          "0.05": {
+            "k": 61513,
+            "precision": 6.502690488189489e-05,
+            "recall": 0.12903225806451613
+          }
+        },
+        "auprc_ci": [
+          2.2633463285894096e-05,
+          0.00012284876087576894
+        ],
+        "lift_ci": [
+          0.8982301637405553,
+          4.875367998389257
+        ],
+        "auroc_ci": [
+          0.34655469080693163,
+          0.5702578242915064
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "Tot_Mdcr_Pymt_Amt_ranker",
+          "fit": false,
+          "features": [
+            "Tot_Mdcr_Pymt_Amt"
+          ],
+          "orientation": "higher_equals_higher_risk"
+        },
+        "stage": "VALIDATION",
+        "fit_years": [
+          2018,
+          2019,
+          2021
+        ],
+        "fit_meta": {
+          "column": "Tot_Mdcr_Pymt_Amt"
+        }
+      },
+      {
+        "model": "M2",
+        "cohort": "C2022",
+        "feature_year": 2022,
+        "outcome_year": 2023,
+        "n": 1230264,
+        "n_positive": 31,
+        "n_negative": 1230233,
+        "prevalence": 2.5197843714844944e-05,
+        "auprc": 9.010167991026856e-05,
+        "lift": 3.5757694559073108,
+        "auroc": 0.7585179969710956,
+        "operating_points": {
+          "0.001": {
+            "k": 1230,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 6151,
+            "precision": 0.00016257519102584944,
+            "recall": 0.03225806451612903
+          },
+          "0.01": {
+            "k": 12302,
+            "precision": 8.128759551292472e-05,
+            "recall": 0.03225806451612903
+          },
+          "0.02": {
+            "k": 24605,
+            "precision": 4.06421459053038e-05,
+            "recall": 0.03225806451612903
+          },
+          "0.05": {
+            "k": 61513,
+            "precision": 0.00011379708354331605,
+            "recall": 0.22580645161290322
+          }
+        },
+        "auprc_ci": [
+          5.4308727658248275e-05,
+          0.00025172435710861665
+        ],
+        "lift_ci": [
+          2.1552926620563597,
+          9.989916595931456
+        ],
+        "auroc_ci": [
+          0.6696155911771552,
+          0.8354369378179425
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "volume_family_logistic",
+          "class": "M6",
+          "features": [
+            "Tot_HCPCS_Cds",
+            "Tot_Benes",
+            "Tot_Srvcs",
+            "Tot_Sbmtd_Chrg",
+            "Tot_Mdcr_Alowd_Amt",
+            "Tot_Mdcr_Pymt_Amt",
+            "Tot_Mdcr_Stdzd_Amt"
+          ]
+        },
+        "stage": "VALIDATION",
+        "fit_years": [
+          2018,
+          2019,
+          2021
+        ],
+        "fit_meta": {
+          "C": 10.0,
+          "n_iter": 53,
+          "selection": {
+            "C": 10.0,
+            "auprc": 9.010167991026856e-05,
+            "grid": [
+              {
+                "C": 0.01,
+                "validation_auprc": 7.744464228407301e-05,
+                "n_iter": 43
+              },
+              {
+                "C": 0.1,
+                "validation_auprc": 8.891417585573898e-05,
+                "n_iter": 45
+              },
+              {
+                "C": 1.0,
+                "validation_auprc": 9.006514601909106e-05,
+                "n_iter": 54
+              },
+              {
+                "C": 10.0,
+                "validation_auprc": 9.010167991026856e-05,
+                "n_iter": 53
+              }
+            ]
+          }
+        }
+      },
+      {
+        "model": "M3",
+        "cohort": "C2022",
+        "feature_year": 2022,
+        "outcome_year": 2023,
+        "n": 1230264,
+        "n_positive": 31,
+        "n_negative": 1230233,
+        "prevalence": 2.5197843714844944e-05,
+        "auprc": 0.00010291286645405569,
+        "lift": 4.084193378555883,
+        "auroc": 0.7586289384520735,
+        "operating_points": {
+          "0.001": {
+            "k": 1230,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 6151,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.01": {
+            "k": 12302,
+            "precision": 8.128759551292472e-05,
+            "recall": 0.03225806451612903
+          },
+          "0.02": {
+            "k": 24605,
+            "precision": 0.0001625685836212152,
+            "recall": 0.12903225806451613
+          },
+          "0.05": {
+            "k": 61513,
+            "precision": 0.00016256726220473722,
+            "recall": 0.3225806451612903
+          }
+        },
+        "auprc_ci": [
+          6.471095188841109e-05,
+          0.0001965598639758932
+        ],
+        "lift_ci": [
+          2.5681146617433606,
+          7.800662080465751
+        ],
+        "auroc_ci": [
+          0.6648315629850658,
+          0.8502881508965663
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "safe_non_volume_logistic",
+          "class": "M6",
+          "features": [
+            "pymt_per_bene",
+            "svcs_per_bene",
+            "hcpcs_per_bene",
+            "alwd_to_sbmtd",
+            "pymt_per_srvc",
+            "drug_pymt_share",
+            "dual_share",
+            "Bene_Avg_Age",
+            "Bene_Avg_Risk_Scre",
+            "avg_cc_pct",
+            "entity_individual"
+          ]
+        },
+        "stage": "VALIDATION",
+        "fit_years": [
+          2018,
+          2019,
+          2021
+        ],
+        "fit_meta": {
+          "C": 0.01,
+          "n_iter": 24,
+          "selection": {
+            "C": 0.01,
+            "auprc": 0.00010291286645405569,
+            "grid": [
+              {
+                "C": 0.01,
+                "validation_auprc": 0.00010291286645405569,
+                "n_iter": 24
+              },
+              {
+                "C": 0.1,
+                "validation_auprc": 0.00010264561839197777,
+                "n_iter": 25
+              },
+              {
+                "C": 1.0,
+                "validation_auprc": 0.00010262895255057995,
+                "n_iter": 25
+              },
+              {
+                "C": 10.0,
+                "validation_auprc": 0.0001026264368775144,
+                "n_iter": 25
+              }
+            ]
+          }
+        }
+      },
+      {
+        "model": "M4",
+        "cohort": "C2022",
+        "feature_year": 2022,
+        "outcome_year": 2023,
+        "n": 1230264,
+        "n_positive": 31,
+        "n_negative": 1230233,
+        "prevalence": 2.5197843714844944e-05,
+        "auprc": 0.00012420310952747414,
+        "lift": 4.929116591603498,
+        "auroc": 0.7804742101961645,
+        "operating_points": {
+          "0.001": {
+            "k": 1230,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 6151,
+            "precision": 0.00016257519102584944,
+            "recall": 0.03225806451612903
+          },
+          "0.01": {
+            "k": 12302,
+            "precision": 8.128759551292472e-05,
+            "recall": 0.03225806451612903
+          },
+          "0.02": {
+            "k": 24605,
+            "precision": 0.000203210729526519,
+            "recall": 0.16129032258064516
+          },
+          "0.05": {
+            "k": 61513,
+            "precision": 0.00014631053598426348,
+            "recall": 0.2903225806451613
+          }
+        },
+        "auprc_ci": [
+          6.794680416482226e-05,
+          0.00038244684827472384
+        ],
+        "lift_ci": [
+          2.696532486420351,
+          15.177760946640477
+        ],
+        "auroc_ci": [
+          0.7048571372121143,
+          0.8517092329979032
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "leak_free_combined_logistic",
+          "class": "M6",
+          "features": [
+            "Tot_HCPCS_Cds",
+            "Tot_Benes",
+            "Tot_Srvcs",
+            "Tot_Sbmtd_Chrg",
+            "Tot_Mdcr_Alowd_Amt",
+            "Tot_Mdcr_Pymt_Amt",
+            "Tot_Mdcr_Stdzd_Amt",
+            "pymt_per_bene",
+            "svcs_per_bene",
+            "hcpcs_per_bene",
+            "alwd_to_sbmtd",
+            "pymt_per_srvc",
+            "drug_pymt_share",
+            "dual_share",
+            "Bene_Avg_Age",
+            "Bene_Avg_Risk_Scre",
+            "avg_cc_pct",
+            "entity_individual"
+          ]
+        },
+        "stage": "VALIDATION",
+        "fit_years": [
+          2018,
+          2019,
+          2021
+        ],
+        "fit_meta": {
+          "C": 0.1,
+          "n_iter": 223,
+          "selection": {
+            "C": 0.1,
+            "auprc": 0.00012420310952747414,
+            "grid": [
+              {
+                "C": 0.01,
+                "validation_auprc": 0.0001229814321568999,
+                "n_iter": 153
+              },
+              {
+                "C": 0.1,
+                "validation_auprc": 0.00012420310952747414,
+                "n_iter": 223
+              },
+              {
+                "C": 1.0,
+                "validation_auprc": 0.00012163687088317747,
+                "n_iter": 221
+              },
+              {
+                "C": 10.0,
+                "validation_auprc": 0.00012130072822112898,
+                "n_iter": 201
+              }
+            ]
+          }
+        }
+      },
+      {
+        "model": "M5",
+        "cohort": "C2022",
+        "feature_year": 2022,
+        "outcome_year": 2023,
+        "n": 1230264,
+        "n_positive": 31,
+        "n_negative": 1230233,
+        "prevalence": 2.5197843714844944e-05,
+        "auprc": 0.00017247381657616059,
+        "lift": 6.8447847572985046,
+        "auroc": 0.7051060456079878,
+        "operating_points": {
+          "0.001": {
+            "k": 1230,
+            "precision": 0.0008130081300813008,
+            "recall": 0.03225806451612903
+          },
+          "0.005": {
+            "k": 6151,
+            "precision": 0.0003251503820516989,
+            "recall": 0.06451612903225806
+          },
+          "0.01": {
+            "k": 12302,
+            "precision": 0.00024386278653877418,
+            "recall": 0.0967741935483871
+          },
+          "0.02": {
+            "k": 24605,
+            "precision": 0.0001625685836212152,
+            "recall": 0.12903225806451613
+          },
+          "0.05": {
+            "k": 61513,
+            "precision": 8.128363110236861e-05,
+            "recall": 0.16129032258064516
+          }
+        },
+        "auprc_ci": [
+          4.954326050312172e-05,
+          0.0009654130726252729
+        ],
+        "lift_ci": [
+          1.9661706399875014,
+          38.31332091549221
+        ],
+        "auroc_ci": [
+          0.6195262545728618,
+          0.7876538827958186
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "rf_experiment_0_1_class",
+          "class": "RandomForestClassifier",
+          "features": [
+            "Tot_HCPCS_Cds",
+            "Tot_Benes",
+            "Tot_Srvcs",
+            "Tot_Sbmtd_Chrg",
+            "Tot_Mdcr_Alowd_Amt",
+            "Tot_Mdcr_Pymt_Amt",
+            "Tot_Mdcr_Stdzd_Amt",
+            "pymt_per_bene",
+            "svcs_per_bene",
+            "hcpcs_per_bene",
+            "alwd_to_sbmtd",
+            "pymt_per_srvc",
+            "drug_pymt_share",
+            "dual_share",
+            "Bene_Avg_Age",
+            "Bene_Avg_Risk_Scre",
+            "avg_cc_pct",
+            "entity_individual"
+          ],
+          "n_estimators": 200,
+          "max_depth": 12,
+          "class_weight": "balanced",
+          "random_state": 42,
+          "n_jobs": -1,
+          "criterion": "gini",
+          "min_samples_split": 2,
+          "min_samples_leaf": 1,
+          "max_features": "sqrt",
+          "bootstrap": true,
+          "calibration": "none"
+        },
+        "stage": "VALIDATION",
+        "fit_years": [
+          2018,
+          2019,
+          2021
+        ],
+        "fit_meta": {
+          "n_estimators": 200,
+          "max_depth": 12,
+          "random_state": 42
+        }
+      },
+      {
+        "model": "M6",
+        "cohort": "C2022",
+        "feature_year": 2022,
+        "outcome_year": 2023,
+        "n": 1230264,
+        "n_positive": 31,
+        "n_negative": 1230233,
+        "prevalence": 2.5197843714844944e-05,
+        "auprc": 0.00012420310952747414,
+        "lift": 4.929116591603498,
+        "auroc": 0.7804742101961645,
+        "operating_points": {
+          "0.001": {
+            "k": 1230,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 6151,
+            "precision": 0.00016257519102584944,
+            "recall": 0.03225806451612903
+          },
+          "0.01": {
+            "k": 12302,
+            "precision": 8.128759551292472e-05,
+            "recall": 0.03225806451612903
+          },
+          "0.02": {
+            "k": 24605,
+            "precision": 0.000203210729526519,
+            "recall": 0.16129032258064516
+          },
+          "0.05": {
+            "k": 61513,
+            "precision": 0.00014631053598426348,
+            "recall": 0.2903225806451613
+          }
+        },
+        "auprc_ci": [
+          6.794680416482226e-05,
+          0.00038244684827472384
+        ],
+        "lift_ci": [
+          2.696532486420351,
+          15.177760946640477
+        ],
+        "auroc_ci": [
+          0.7048571372121143,
+          0.8517092329979032
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "l2_logistic",
+          "class": "LogisticRegression",
+          "features": [
+            "Tot_HCPCS_Cds",
+            "Tot_Benes",
+            "Tot_Srvcs",
+            "Tot_Sbmtd_Chrg",
+            "Tot_Mdcr_Alowd_Amt",
+            "Tot_Mdcr_Pymt_Amt",
+            "Tot_Mdcr_Stdzd_Amt",
+            "pymt_per_bene",
+            "svcs_per_bene",
+            "hcpcs_per_bene",
+            "alwd_to_sbmtd",
+            "pymt_per_srvc",
+            "drug_pymt_share",
+            "dual_share",
+            "Bene_Avg_Age",
+            "Bene_Avg_Risk_Scre",
+            "avg_cc_pct",
+            "entity_individual"
+          ],
+          "penalty": "l2",
+          "class_weight": "balanced",
+          "max_iter": 1000,
+          "solver": "lbfgs",
+          "random_state": 42,
+          "fit_intercept": true,
+          "C_grid": [
+            0.01,
+            0.1,
+            1.0,
+            10.0
+          ],
+          "calibration": "none"
+        },
+        "stage": "VALIDATION",
+        "fit_years": [
+          2018,
+          2019,
+          2021
+        ],
+        "fit_meta": {
+          "C": 0.1,
+          "n_iter": 223,
+          "selection": {
+            "C": 0.1,
+            "auprc": 0.00012420310952747414,
+            "grid": [
+              {
+                "C": 0.01,
+                "validation_auprc": 0.0001229814321568999,
+                "n_iter": 153
+              },
+              {
+                "C": 0.1,
+                "validation_auprc": 0.00012420310952747414,
+                "n_iter": 223
+              },
+              {
+                "C": 1.0,
+                "validation_auprc": 0.00012163687088317747,
+                "n_iter": 221
+              },
+              {
+                "C": 10.0,
+                "validation_auprc": 0.00012130072822112898,
+                "n_iter": 201
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "metrics_computed": true
+  },
+  "r3": {
+    "stage": "R3",
+    "fit_years": [
+      2018,
+      2019,
+      2021,
+      2022
+    ],
+    "score_year": 2023,
+    "select_on": null,
+    "selected_C": {
+      "M2": 10.0,
+      "M3": 0.01,
+      "M4": 0.1,
+      "M6": 0.1
+    },
+    "selection_detail": {
+      "M2": {
+        "C": 10.0,
+        "source": "locked"
+      },
+      "M3": {
+        "C": 0.01,
+        "source": "locked"
+      },
+      "M4": {
+        "C": 0.1,
+        "source": "locked"
+      },
+      "M6": {
+        "C": 0.1,
+        "source": "locked"
+      }
+    },
+    "n_train": 4706284,
+    "n_score": 1259317,
+    "n_pos_train": 112,
+    "n_pos_score": 29,
+    "train_prevalence": 2.379796884335922e-05,
+    "metrics": [
+      {
+        "model": "M0",
+        "cohort": "C2023",
+        "feature_year": 2023,
+        "outcome_year": 2024,
+        "n": 1259317,
+        "n_positive": 29,
+        "n_negative": 1259288,
+        "prevalence": 2.3028355846859846e-05,
+        "auprc": 2.3028355846859846e-05,
+        "lift": 1.0,
+        "auroc": 0.5,
+        "operating_points": {
+          "0.001": {
+            "k": 1259,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 6296,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.01": {
+            "k": 12593,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.02": {
+            "k": 25186,
+            "precision": 3.9704597792424365e-05,
+            "recall": 0.034482758620689655
+          },
+          "0.05": {
+            "k": 62965,
+            "precision": 4.764551735090923e-05,
+            "recall": 0.10344827586206896
+          }
+        },
+        "auprc_ci": [
+          2.3028355846859846e-05,
+          2.3028355846859846e-05
+        ],
+        "lift_ci": [
+          1.0,
+          1.0
+        ],
+        "auroc_ci": [
+          0.5,
+          0.5
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "trivial_prevalence",
+          "fit": false,
+          "features": []
+        },
+        "stage": "R3",
+        "fit_years": [
+          2018,
+          2019,
+          2021,
+          2022
+        ],
+        "fit_meta": {
+          "prevalence": 2.379796884335922e-05
+        }
+      },
+      {
+        "model": "M1",
+        "cohort": "C2023",
+        "feature_year": 2023,
+        "outcome_year": 2024,
+        "n": 1259317,
+        "n_positive": 29,
+        "n_negative": 1259288,
+        "prevalence": 2.3028355846859846e-05,
+        "auprc": 2.9623203019357128e-05,
+        "lift": 1.2863794191975089,
+        "auroc": 0.4811988860043299,
+        "operating_points": {
+          "0.001": {
+            "k": 1259,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 6296,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.01": {
+            "k": 12593,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.02": {
+            "k": 25186,
+            "precision": 7.940919558484873e-05,
+            "recall": 0.06896551724137931
+          },
+          "0.05": {
+            "k": 62965,
+            "precision": 6.352735646787898e-05,
+            "recall": 0.13793103448275862
+          }
+        },
+        "auprc_ci": [
+          1.980018343745695e-05,
+          6.855212406980553e-05
+        ],
+        "lift_ci": [
+          0.8598175036519992,
+          2.976857076800527
+        ],
+        "auroc_ci": [
+          0.3744783269292401,
+          0.5956331412999881
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "Tot_Mdcr_Pymt_Amt_ranker",
+          "fit": false,
+          "features": [
+            "Tot_Mdcr_Pymt_Amt"
+          ],
+          "orientation": "higher_equals_higher_risk"
+        },
+        "stage": "R3",
+        "fit_years": [
+          2018,
+          2019,
+          2021,
+          2022
+        ],
+        "fit_meta": {
+          "column": "Tot_Mdcr_Pymt_Amt"
+        }
+      },
+      {
+        "model": "M2",
+        "cohort": "C2023",
+        "feature_year": 2023,
+        "outcome_year": 2024,
+        "n": 1259317,
+        "n_positive": 29,
+        "n_negative": 1259288,
+        "prevalence": 2.3028355846859846e-05,
+        "auprc": 3.303625854613861e-05,
+        "lift": 1.4345904139154355,
+        "auroc": 0.5968505136673838,
+        "operating_points": {
+          "0.001": {
+            "k": 1259,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 6296,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.01": {
+            "k": 12593,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.02": {
+            "k": 25186,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.05": {
+            "k": 62965,
+            "precision": 1.5881839116969745e-05,
+            "recall": 0.034482758620689655
+          }
+        },
+        "auprc_ci": [
+          2.4976631475735325e-05,
+          5.2814466862769594e-05
+        ],
+        "lift_ci": [
+          1.0846033317285717,
+          2.2934536540076698
+        ],
+        "auroc_ci": [
+          0.4820759771422012,
+          0.7015427621771602
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "volume_family_logistic",
+          "class": "M6",
+          "features": [
+            "Tot_HCPCS_Cds",
+            "Tot_Benes",
+            "Tot_Srvcs",
+            "Tot_Sbmtd_Chrg",
+            "Tot_Mdcr_Alowd_Amt",
+            "Tot_Mdcr_Pymt_Amt",
+            "Tot_Mdcr_Stdzd_Amt"
+          ]
+        },
+        "stage": "R3",
+        "fit_years": [
+          2018,
+          2019,
+          2021,
+          2022
+        ],
+        "fit_meta": {
+          "C": 10.0,
+          "n_iter": 54,
+          "selection": {
+            "C": 10.0,
+            "source": "locked"
+          }
+        }
+      },
+      {
+        "model": "M3",
+        "cohort": "C2023",
+        "feature_year": 2023,
+        "outcome_year": 2024,
+        "n": 1259317,
+        "n_positive": 29,
+        "n_negative": 1259288,
+        "prevalence": 2.3028355846859846e-05,
+        "auprc": 9.746913995643222e-05,
+        "lift": 4.232570514569461,
+        "auroc": 0.7496112472094247,
+        "operating_points": {
+          "0.001": {
+            "k": 1259,
+            "precision": 0.0007942811755361397,
+            "recall": 0.034482758620689655
+          },
+          "0.005": {
+            "k": 6296,
+            "precision": 0.0001588310038119441,
+            "recall": 0.034482758620689655
+          },
+          "0.01": {
+            "k": 12593,
+            "precision": 7.940919558484873e-05,
+            "recall": 0.034482758620689655
+          },
+          "0.02": {
+            "k": 25186,
+            "precision": 7.940919558484873e-05,
+            "recall": 0.06896551724137931
+          },
+          "0.05": {
+            "k": 62965,
+            "precision": 0.00011117287381878821,
+            "recall": 0.2413793103448276
+          }
+        },
+        "auprc_ci": [
+          4.528195818469208e-05,
+          0.00041835018044069126
+        ],
+        "lift_ci": [
+          1.966356542595582,
+          18.16674117869069
+        ],
+        "auroc_ci": [
+          0.6690493885269377,
+          0.8186801562086864
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "safe_non_volume_logistic",
+          "class": "M6",
+          "features": [
+            "pymt_per_bene",
+            "svcs_per_bene",
+            "hcpcs_per_bene",
+            "alwd_to_sbmtd",
+            "pymt_per_srvc",
+            "drug_pymt_share",
+            "dual_share",
+            "Bene_Avg_Age",
+            "Bene_Avg_Risk_Scre",
+            "avg_cc_pct",
+            "entity_individual"
+          ]
+        },
+        "stage": "R3",
+        "fit_years": [
+          2018,
+          2019,
+          2021,
+          2022
+        ],
+        "fit_meta": {
+          "C": 0.01,
+          "n_iter": 24,
+          "selection": {
+            "C": 0.01,
+            "source": "locked"
+          }
+        }
+      },
+      {
+        "model": "M4",
+        "cohort": "C2023",
+        "feature_year": 2023,
+        "outcome_year": 2024,
+        "n": 1259317,
+        "n_positive": 29,
+        "n_negative": 1259288,
+        "prevalence": 2.3028355846859846e-05,
+        "auprc": 5.42516518825298e-05,
+        "lift": 2.3558630170259236,
+        "auroc": 0.6974037764963628,
+        "operating_points": {
+          "0.001": {
+            "k": 1259,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 6296,
+            "precision": 0.0001588310038119441,
+            "recall": 0.034482758620689655
+          },
+          "0.01": {
+            "k": 12593,
+            "precision": 7.940919558484873e-05,
+            "recall": 0.034482758620689655
+          },
+          "0.02": {
+            "k": 25186,
+            "precision": 3.9704597792424365e-05,
+            "recall": 0.034482758620689655
+          },
+          "0.05": {
+            "k": 62965,
+            "precision": 4.764551735090923e-05,
+            "recall": 0.10344827586206896
+          }
+        },
+        "auprc_ci": [
+          3.483063887822724e-05,
+          0.00016299419232813125
+        ],
+        "lift_ci": [
+          1.5125108848349136,
+          7.077977837933974
+        ],
+        "auroc_ci": [
+          0.6040855044470668,
+          0.7798931166686637
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "leak_free_combined_logistic",
+          "class": "M6",
+          "features": [
+            "Tot_HCPCS_Cds",
+            "Tot_Benes",
+            "Tot_Srvcs",
+            "Tot_Sbmtd_Chrg",
+            "Tot_Mdcr_Alowd_Amt",
+            "Tot_Mdcr_Pymt_Amt",
+            "Tot_Mdcr_Stdzd_Amt",
+            "pymt_per_bene",
+            "svcs_per_bene",
+            "hcpcs_per_bene",
+            "alwd_to_sbmtd",
+            "pymt_per_srvc",
+            "drug_pymt_share",
+            "dual_share",
+            "Bene_Avg_Age",
+            "Bene_Avg_Risk_Scre",
+            "avg_cc_pct",
+            "entity_individual"
+          ]
+        },
+        "stage": "R3",
+        "fit_years": [
+          2018,
+          2019,
+          2021,
+          2022
+        ],
+        "fit_meta": {
+          "C": 0.1,
+          "n_iter": 119,
+          "selection": {
+            "C": 0.1,
+            "source": "locked"
+          }
+        }
+      },
+      {
+        "model": "M5",
+        "cohort": "C2023",
+        "feature_year": 2023,
+        "outcome_year": 2024,
+        "n": 1259317,
+        "n_positive": 29,
+        "n_negative": 1259288,
+        "prevalence": 2.3028355846859846e-05,
+        "auprc": 6.122071768678165e-05,
+        "lift": 2.6584927770746485,
+        "auroc": 0.7223477842651754,
+        "operating_points": {
+          "0.001": {
+            "k": 1259,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 6296,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.01": {
+            "k": 12593,
+            "precision": 0.0002382275867545462,
+            "recall": 0.10344827586206896
+          },
+          "0.02": {
+            "k": 25186,
+            "precision": 0.0001191137933772731,
+            "recall": 0.10344827586206896
+          },
+          "0.05": {
+            "k": 62965,
+            "precision": 4.764551735090923e-05,
+            "recall": 0.10344827586206896
+          }
+        },
+        "auprc_ci": [
+          3.8468003268679555e-05,
+          0.00015242063031337266
+        ],
+        "lift_ci": [
+          1.6704624300794393,
+          6.618823824287776
+        ],
+        "auroc_ci": [
+          0.6501151848203659,
+          0.7923219472103448
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "rf_experiment_0_1_class",
+          "class": "RandomForestClassifier",
+          "features": [
+            "Tot_HCPCS_Cds",
+            "Tot_Benes",
+            "Tot_Srvcs",
+            "Tot_Sbmtd_Chrg",
+            "Tot_Mdcr_Alowd_Amt",
+            "Tot_Mdcr_Pymt_Amt",
+            "Tot_Mdcr_Stdzd_Amt",
+            "pymt_per_bene",
+            "svcs_per_bene",
+            "hcpcs_per_bene",
+            "alwd_to_sbmtd",
+            "pymt_per_srvc",
+            "drug_pymt_share",
+            "dual_share",
+            "Bene_Avg_Age",
+            "Bene_Avg_Risk_Scre",
+            "avg_cc_pct",
+            "entity_individual"
+          ],
+          "n_estimators": 200,
+          "max_depth": 12,
+          "class_weight": "balanced",
+          "random_state": 42,
+          "n_jobs": -1,
+          "criterion": "gini",
+          "min_samples_split": 2,
+          "min_samples_leaf": 1,
+          "max_features": "sqrt",
+          "bootstrap": true,
+          "calibration": "none"
+        },
+        "stage": "R3",
+        "fit_years": [
+          2018,
+          2019,
+          2021,
+          2022
+        ],
+        "fit_meta": {
+          "n_estimators": 200,
+          "max_depth": 12,
+          "random_state": 42
+        }
+      },
+      {
+        "model": "M6",
+        "cohort": "C2023",
+        "feature_year": 2023,
+        "outcome_year": 2024,
+        "n": 1259317,
+        "n_positive": 29,
+        "n_negative": 1259288,
+        "prevalence": 2.3028355846859846e-05,
+        "auprc": 5.42516518825298e-05,
+        "lift": 2.3558630170259236,
+        "auroc": 0.6974037764963628,
+        "operating_points": {
+          "0.001": {
+            "k": 1259,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 6296,
+            "precision": 0.0001588310038119441,
+            "recall": 0.034482758620689655
+          },
+          "0.01": {
+            "k": 12593,
+            "precision": 7.940919558484873e-05,
+            "recall": 0.034482758620689655
+          },
+          "0.02": {
+            "k": 25186,
+            "precision": 3.9704597792424365e-05,
+            "recall": 0.034482758620689655
+          },
+          "0.05": {
+            "k": 62965,
+            "precision": 4.764551735090923e-05,
+            "recall": 0.10344827586206896
+          }
+        },
+        "auprc_ci": [
+          3.483063887822724e-05,
+          0.00016299419232813125
+        ],
+        "lift_ci": [
+          1.5125108848349136,
+          7.077977837933974
+        ],
+        "auroc_ci": [
+          0.6040855044470668,
+          0.7798931166686637
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "l2_logistic",
+          "class": "LogisticRegression",
+          "features": [
+            "Tot_HCPCS_Cds",
+            "Tot_Benes",
+            "Tot_Srvcs",
+            "Tot_Sbmtd_Chrg",
+            "Tot_Mdcr_Alowd_Amt",
+            "Tot_Mdcr_Pymt_Amt",
+            "Tot_Mdcr_Stdzd_Amt",
+            "pymt_per_bene",
+            "svcs_per_bene",
+            "hcpcs_per_bene",
+            "alwd_to_sbmtd",
+            "pymt_per_srvc",
+            "drug_pymt_share",
+            "dual_share",
+            "Bene_Avg_Age",
+            "Bene_Avg_Risk_Scre",
+            "avg_cc_pct",
+            "entity_individual"
+          ],
+          "penalty": "l2",
+          "class_weight": "balanced",
+          "max_iter": 1000,
+          "solver": "lbfgs",
+          "random_state": 42,
+          "fit_intercept": true,
+          "C_grid": [
+            0.01,
+            0.1,
+            1.0,
+            10.0
+          ],
+          "calibration": "none"
+        },
+        "stage": "R3",
+        "fit_years": [
+          2018,
+          2019,
+          2021,
+          2022
+        ],
+        "fit_meta": {
+          "C": 0.1,
+          "n_iter": 119,
+          "selection": {
+            "C": 0.1,
+            "source": "locked"
+          }
+        }
+      }
+    ],
+    "metrics_computed": true
+  },
+  "final": {
+    "stage": "FINAL",
+    "fit_years": [
+      2018,
+      2019,
+      2021,
+      2022,
+      2023
+    ],
+    "score_year": 2024,
+    "select_on": null,
+    "selected_C": {
+      "M2": 10.0,
+      "M3": 0.01,
+      "M4": 0.1,
+      "M6": 0.1
+    },
+    "selection_detail": {
+      "M2": {
+        "C": 10.0,
+        "source": "locked"
+      },
+      "M3": {
+        "C": 0.01,
+        "source": "locked"
+      },
+      "M4": {
+        "C": 0.1,
+        "source": "locked"
+      },
+      "M6": {
+        "C": 0.1,
+        "source": "locked"
+      }
+    },
+    "n_train": 5965601,
+    "n_score": 1296703,
+    "n_pos_train": 141,
+    "n_pos_score": 23,
+    "train_prevalence": 2.3635506296850896e-05,
+    "metrics": [
+      {
+        "model": "M0",
+        "cohort": "C2024",
+        "feature_year": 2024,
+        "outcome_year": 2025,
+        "n": 1296703,
+        "n_positive": 23,
+        "n_negative": 1296680,
+        "prevalence": 1.773729219412618e-05,
+        "auprc": 1.773729219412618e-05,
+        "lift": 1.0,
+        "auroc": 0.5,
+        "operating_points": {
+          "0.001": {
+            "k": 1296,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 6483,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.01": {
+            "k": 12967,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.02": {
+            "k": 25934,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.05": {
+            "k": 64835,
+            "precision": 1.542376802652888e-05,
+            "recall": 0.043478260869565216
+          }
+        },
+        "auprc_ci": [
+          1.773729219412618e-05,
+          1.773729219412618e-05
+        ],
+        "lift_ci": [
+          1.0,
+          1.0
+        ],
+        "auroc_ci": [
+          0.5,
+          0.5
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "trivial_prevalence",
+          "fit": false,
+          "features": []
+        },
+        "stage": "FINAL",
+        "fit_years": [
+          2018,
+          2019,
+          2021,
+          2022,
+          2023
+        ],
+        "fit_meta": {
+          "prevalence": 2.3635506296850896e-05
+        }
+      },
+      {
+        "model": "M1",
+        "cohort": "C2024",
+        "feature_year": 2024,
+        "outcome_year": 2025,
+        "n": 1296703,
+        "n_positive": 23,
+        "n_negative": 1296680,
+        "prevalence": 1.773729219412618e-05,
+        "auprc": 1.6436298218869246e-05,
+        "lift": 0.9266520525783656,
+        "auroc": 0.45271548006883133,
+        "operating_points": {
+          "0.001": {
+            "k": 1296,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 6483,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.01": {
+            "k": 12967,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.02": {
+            "k": 25934,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.05": {
+            "k": 64835,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        },
+        "auprc_ci": [
+          1.3533546895583672e-05,
+          2.5115267820445145e-05
+        ],
+        "lift_ci": [
+          0.7629996026149579,
+          1.4159583968945513
+        ],
+        "auroc_ci": [
+          0.33390295374742984,
+          0.5629804041357795
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "Tot_Mdcr_Pymt_Amt_ranker",
+          "fit": false,
+          "features": [
+            "Tot_Mdcr_Pymt_Amt"
+          ],
+          "orientation": "higher_equals_higher_risk"
+        },
+        "stage": "FINAL",
+        "fit_years": [
+          2018,
+          2019,
+          2021,
+          2022,
+          2023
+        ],
+        "fit_meta": {
+          "column": "Tot_Mdcr_Pymt_Amt"
+        }
+      },
+      {
+        "model": "M2",
+        "cohort": "C2024",
+        "feature_year": 2024,
+        "outcome_year": 2025,
+        "n": 1296703,
+        "n_positive": 23,
+        "n_negative": 1296680,
+        "prevalence": 1.773729219412618e-05,
+        "auprc": 2.9532250948989217e-05,
+        "lift": 1.6649808001003115,
+        "auroc": 0.6525899253075748,
+        "operating_points": {
+          "0.001": {
+            "k": 1296,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 6483,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.01": {
+            "k": 12967,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.02": {
+            "k": 25934,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.05": {
+            "k": 64835,
+            "precision": 1.542376802652888e-05,
+            "recall": 0.043478260869565216
+          }
+        },
+        "auprc_ci": [
+          2.1873377093090486e-05,
+          4.8100628568437585e-05
+        ],
+        "lift_ci": [
+          1.2331858129018136,
+          2.711836059416466
+        ],
+        "auroc_ci": [
+          0.5344055110308467,
+          0.7496801966493691
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "volume_family_logistic",
+          "class": "M6",
+          "features": [
+            "Tot_HCPCS_Cds",
+            "Tot_Benes",
+            "Tot_Srvcs",
+            "Tot_Sbmtd_Chrg",
+            "Tot_Mdcr_Alowd_Amt",
+            "Tot_Mdcr_Pymt_Amt",
+            "Tot_Mdcr_Stdzd_Amt"
+          ]
+        },
+        "stage": "FINAL",
+        "fit_years": [
+          2018,
+          2019,
+          2021,
+          2022,
+          2023
+        ],
+        "fit_meta": {
+          "C": 10.0,
+          "n_iter": 41,
+          "selection": {
+            "C": 10.0,
+            "source": "locked"
+          }
+        }
+      },
+      {
+        "model": "M3",
+        "cohort": "C2024",
+        "feature_year": 2024,
+        "outcome_year": 2025,
+        "n": 1296703,
+        "n_positive": 23,
+        "n_negative": 1296680,
+        "prevalence": 1.773729219412618e-05,
+        "auprc": 5.9038207402002256e-05,
+        "lift": 3.3284791588173275,
+        "auroc": 0.7156665651811784,
+        "operating_points": {
+          "0.001": {
+            "k": 1296,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 6483,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.01": {
+            "k": 12967,
+            "precision": 7.71188401326444e-05,
+            "recall": 0.043478260869565216
+          },
+          "0.02": {
+            "k": 25934,
+            "precision": 0.0001156782601989666,
+            "recall": 0.13043478260869565
+          },
+          "0.05": {
+            "k": 64835,
+            "precision": 9.254260815917329e-05,
+            "recall": 0.2608695652173913
+          }
+        },
+        "auprc_ci": [
+          3.1981088630958324e-05,
+          0.00015858147013436157
+        ],
+        "lift_ci": [
+          1.803042329175198,
+          8.940568176853784
+        ],
+        "auroc_ci": [
+          0.6179976698015398,
+          0.8160121333277897
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "safe_non_volume_logistic",
+          "class": "M6",
+          "features": [
+            "pymt_per_bene",
+            "svcs_per_bene",
+            "hcpcs_per_bene",
+            "alwd_to_sbmtd",
+            "pymt_per_srvc",
+            "drug_pymt_share",
+            "dual_share",
+            "Bene_Avg_Age",
+            "Bene_Avg_Risk_Scre",
+            "avg_cc_pct",
+            "entity_individual"
+          ]
+        },
+        "stage": "FINAL",
+        "fit_years": [
+          2018,
+          2019,
+          2021,
+          2022,
+          2023
+        ],
+        "fit_meta": {
+          "C": 0.01,
+          "n_iter": 28,
+          "selection": {
+            "C": 0.01,
+            "source": "locked"
+          }
+        }
+      },
+      {
+        "model": "M4",
+        "cohort": "C2024",
+        "feature_year": 2024,
+        "outcome_year": 2025,
+        "n": 1296703,
+        "n_positive": 23,
+        "n_negative": 1296680,
+        "prevalence": 1.773729219412618e-05,
+        "auprc": 5.2834046841917555e-05,
+        "lift": 2.9786985670458703,
+        "auroc": 0.705524342434391,
+        "operating_points": {
+          "0.001": {
+            "k": 1296,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 6483,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.01": {
+            "k": 12967,
+            "precision": 7.71188401326444e-05,
+            "recall": 0.043478260869565216
+          },
+          "0.02": {
+            "k": 25934,
+            "precision": 7.71188401326444e-05,
+            "recall": 0.08695652173913043
+          },
+          "0.05": {
+            "k": 64835,
+            "precision": 9.254260815917329e-05,
+            "recall": 0.2608695652173913
+          }
+        },
+        "auprc_ci": [
+          3.144500250268773e-05,
+          0.0001293478991020821
+        ],
+        "lift_ci": [
+          1.7728186556627255,
+          7.292426469972484
+        ],
+        "auroc_ci": [
+          0.5943245467354086,
+          0.8076997911723719
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "leak_free_combined_logistic",
+          "class": "M6",
+          "features": [
+            "Tot_HCPCS_Cds",
+            "Tot_Benes",
+            "Tot_Srvcs",
+            "Tot_Sbmtd_Chrg",
+            "Tot_Mdcr_Alowd_Amt",
+            "Tot_Mdcr_Pymt_Amt",
+            "Tot_Mdcr_Stdzd_Amt",
+            "pymt_per_bene",
+            "svcs_per_bene",
+            "hcpcs_per_bene",
+            "alwd_to_sbmtd",
+            "pymt_per_srvc",
+            "drug_pymt_share",
+            "dual_share",
+            "Bene_Avg_Age",
+            "Bene_Avg_Risk_Scre",
+            "avg_cc_pct",
+            "entity_individual"
+          ]
+        },
+        "stage": "FINAL",
+        "fit_years": [
+          2018,
+          2019,
+          2021,
+          2022,
+          2023
+        ],
+        "fit_meta": {
+          "C": 0.1,
+          "n_iter": 131,
+          "selection": {
+            "C": 0.1,
+            "source": "locked"
+          }
+        }
+      },
+      {
+        "model": "M5",
+        "cohort": "C2024",
+        "feature_year": 2024,
+        "outcome_year": 2025,
+        "n": 1296703,
+        "n_positive": 23,
+        "n_negative": 1296680,
+        "prevalence": 1.773729219412618e-05,
+        "auprc": 5.5155992685521386e-05,
+        "lift": 3.109606138404071,
+        "auroc": 0.6825369404941851,
+        "operating_points": {
+          "0.001": {
+            "k": 1296,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 6483,
+            "precision": 0.00015424957581366652,
+            "recall": 0.043478260869565216
+          },
+          "0.01": {
+            "k": 12967,
+            "precision": 0.0001542376802652888,
+            "recall": 0.08695652173913043
+          },
+          "0.02": {
+            "k": 25934,
+            "precision": 0.0001156782601989666,
+            "recall": 0.13043478260869565
+          },
+          "0.05": {
+            "k": 64835,
+            "precision": 6.169507210611552e-05,
+            "recall": 0.17391304347826086
+          }
+        },
+        "auprc_ci": [
+          2.8217970789775703e-05,
+          0.00016320043489853175
+        ],
+        "lift_ci": [
+          1.5908837990006313,
+          9.200977979749165
+        ],
+        "auroc_ci": [
+          0.5767369329330693,
+          0.7754616949842473
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "rf_experiment_0_1_class",
+          "class": "RandomForestClassifier",
+          "features": [
+            "Tot_HCPCS_Cds",
+            "Tot_Benes",
+            "Tot_Srvcs",
+            "Tot_Sbmtd_Chrg",
+            "Tot_Mdcr_Alowd_Amt",
+            "Tot_Mdcr_Pymt_Amt",
+            "Tot_Mdcr_Stdzd_Amt",
+            "pymt_per_bene",
+            "svcs_per_bene",
+            "hcpcs_per_bene",
+            "alwd_to_sbmtd",
+            "pymt_per_srvc",
+            "drug_pymt_share",
+            "dual_share",
+            "Bene_Avg_Age",
+            "Bene_Avg_Risk_Scre",
+            "avg_cc_pct",
+            "entity_individual"
+          ],
+          "n_estimators": 200,
+          "max_depth": 12,
+          "class_weight": "balanced",
+          "random_state": 42,
+          "n_jobs": -1,
+          "criterion": "gini",
+          "min_samples_split": 2,
+          "min_samples_leaf": 1,
+          "max_features": "sqrt",
+          "bootstrap": true,
+          "calibration": "none"
+        },
+        "stage": "FINAL",
+        "fit_years": [
+          2018,
+          2019,
+          2021,
+          2022,
+          2023
+        ],
+        "fit_meta": {
+          "n_estimators": 200,
+          "max_depth": 12,
+          "random_state": 42
+        }
+      },
+      {
+        "model": "M6",
+        "cohort": "C2024",
+        "feature_year": 2024,
+        "outcome_year": 2025,
+        "n": 1296703,
+        "n_positive": 23,
+        "n_negative": 1296680,
+        "prevalence": 1.773729219412618e-05,
+        "auprc": 5.2834046841917555e-05,
+        "lift": 2.9786985670458703,
+        "auroc": 0.705524342434391,
+        "operating_points": {
+          "0.001": {
+            "k": 1296,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 6483,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.01": {
+            "k": 12967,
+            "precision": 7.71188401326444e-05,
+            "recall": 0.043478260869565216
+          },
+          "0.02": {
+            "k": 25934,
+            "precision": 7.71188401326444e-05,
+            "recall": 0.08695652173913043
+          },
+          "0.05": {
+            "k": 64835,
+            "precision": 9.254260815917329e-05,
+            "recall": 0.2608695652173913
+          }
+        },
+        "auprc_ci": [
+          3.144500250268773e-05,
+          0.0001293478991020821
+        ],
+        "lift_ci": [
+          1.7728186556627255,
+          7.292426469972484
+        ],
+        "auroc_ci": [
+          0.5943245467354086,
+          0.8076997911723719
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "l2_logistic",
+          "class": "LogisticRegression",
+          "features": [
+            "Tot_HCPCS_Cds",
+            "Tot_Benes",
+            "Tot_Srvcs",
+            "Tot_Sbmtd_Chrg",
+            "Tot_Mdcr_Alowd_Amt",
+            "Tot_Mdcr_Pymt_Amt",
+            "Tot_Mdcr_Stdzd_Amt",
+            "pymt_per_bene",
+            "svcs_per_bene",
+            "hcpcs_per_bene",
+            "alwd_to_sbmtd",
+            "pymt_per_srvc",
+            "drug_pymt_share",
+            "dual_share",
+            "Bene_Avg_Age",
+            "Bene_Avg_Risk_Scre",
+            "avg_cc_pct",
+            "entity_individual"
+          ],
+          "penalty": "l2",
+          "class_weight": "balanced",
+          "max_iter": 1000,
+          "solver": "lbfgs",
+          "random_state": 42,
+          "fit_intercept": true,
+          "C_grid": [
+            0.01,
+            0.1,
+            1.0,
+            10.0
+          ],
+          "calibration": "none"
+        },
+        "stage": "FINAL",
+        "fit_years": [
+          2018,
+          2019,
+          2021,
+          2022,
+          2023
+        ],
+        "fit_meta": {
+          "C": 0.1,
+          "n_iter": 131,
+          "selection": {
+            "C": 0.1,
+            "source": "locked"
+          }
+        }
+      }
+    ],
+    "metrics_computed": true
+  },
+  "pooled": {
+    "n": 4985020,
+    "n_positive": 107,
+    "models": [
+      {
+        "model": "M0",
+        "cohort": "POOLED_C2021_C2022_C2023_C2024",
+        "feature_year": "2021-2024",
+        "outcome_year": "2022-2025",
+        "n": 4985020,
+        "n_positive": 107,
+        "n_negative": 4984913,
+        "prevalence": 2.1464307063963635e-05,
+        "auprc": 2.0904057909596753e-05,
+        "lift": 0.9738985678551215,
+        "auroc": 0.4857072768755621,
+        "operating_points": {
+          "0.001": {
+            "k": 4985,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 24925,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.01": {
+            "k": 49850,
+            "precision": 2.0060180541624874e-05,
+            "recall": 0.009345794392523364
+          },
+          "0.02": {
+            "k": 99700,
+            "precision": 1.0030090270812437e-05,
+            "recall": 0.009345794392523364
+          },
+          "0.05": {
+            "k": 249251,
+            "precision": 2.4072120071734916e-05,
+            "recall": 0.056074766355140186
+          }
+        },
+        "auprc_ci": [
+          1.8859701942107626e-05,
+          2.378221381357546e-05
+        ],
+        "lift_ci": [
+          0.8786541250041622,
+          1.1079888925696255
+        ],
+        "auroc_ci": [
+          0.43378999604153234,
+          0.5377456249102865
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "trivial_prevalence",
+          "fit": false,
+          "features": []
+        },
+        "stage": "POOLED_OOT",
+        "pooled_tags": [
+          "R1",
+          "VALIDATION",
+          "R3",
+          "FINAL"
+        ]
+      },
+      {
+        "model": "M1",
+        "cohort": "POOLED_C2021_C2022_C2023_C2024",
+        "feature_year": "2021-2024",
+        "outcome_year": "2022-2025",
+        "n": 4985020,
+        "n_positive": 107,
+        "n_negative": 4984913,
+        "prevalence": 2.1464307063963635e-05,
+        "auprc": 2.3986169673150303e-05,
+        "lift": 1.1174909863929694,
+        "auroc": 0.45508755502029385,
+        "operating_points": {
+          "0.001": {
+            "k": 4985,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 24925,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.01": {
+            "k": 49850,
+            "precision": 2.0060180541624874e-05,
+            "recall": 0.009345794392523364
+          },
+          "0.02": {
+            "k": 99700,
+            "precision": 7.021063189568705e-05,
+            "recall": 0.06542056074766354
+          },
+          "0.05": {
+            "k": 249251,
+            "precision": 4.4132220131514014e-05,
+            "recall": 0.102803738317757
+          }
+        },
+        "auprc_ci": [
+          1.8801951721981533e-05,
+          3.6626297574996496e-05
+        ],
+        "lift_ci": [
+          0.8759636016178727,
+          1.7063815508159723
+        ],
+        "auroc_ci": [
+          0.39596127183603064,
+          0.5138212578850376
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "Tot_Mdcr_Pymt_Amt_ranker",
+          "fit": false,
+          "features": [
+            "Tot_Mdcr_Pymt_Amt"
+          ],
+          "orientation": "higher_equals_higher_risk"
+        },
+        "stage": "POOLED_OOT",
+        "pooled_tags": [
+          "R1",
+          "VALIDATION",
+          "R3",
+          "FINAL"
+        ]
+      },
+      {
+        "model": "M2",
+        "cohort": "POOLED_C2021_C2022_C2023_C2024",
+        "feature_year": "2021-2024",
+        "outcome_year": "2022-2025",
+        "n": 4985020,
+        "n_positive": 107,
+        "n_negative": 4984913,
+        "prevalence": 2.1464307063963635e-05,
+        "auprc": 4.630743156443974e-05,
+        "lift": 2.1574156308164802,
+        "auroc": 0.678167202651861,
+        "operating_points": {
+          "0.001": {
+            "k": 4985,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 24925,
+            "precision": 8.02407221664995e-05,
+            "recall": 0.018691588785046728
+          },
+          "0.01": {
+            "k": 49850,
+            "precision": 6.0180541624874626e-05,
+            "recall": 0.028037383177570093
+          },
+          "0.02": {
+            "k": 99700,
+            "precision": 6.0180541624874626e-05,
+            "recall": 0.056074766355140186
+          },
+          "0.05": {
+            "k": 249251,
+            "precision": 5.215626015542566e-05,
+            "recall": 0.12149532710280374
+          }
+        },
+        "auprc_ci": [
+          3.686550772500942e-05,
+          7.226358886527068e-05
+        ],
+        "lift_ci": [
+          1.7175261057880977,
+          3.3666863155621645
+        ],
+        "auroc_ci": [
+          0.6263342192844842,
+          0.7294296175635503
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "volume_family_logistic",
+          "class": "M6",
+          "features": [
+            "Tot_HCPCS_Cds",
+            "Tot_Benes",
+            "Tot_Srvcs",
+            "Tot_Sbmtd_Chrg",
+            "Tot_Mdcr_Alowd_Amt",
+            "Tot_Mdcr_Pymt_Amt",
+            "Tot_Mdcr_Stdzd_Amt"
+          ]
+        },
+        "stage": "POOLED_OOT",
+        "pooled_tags": [
+          "R1",
+          "VALIDATION",
+          "R3",
+          "FINAL"
+        ]
+      },
+      {
+        "model": "M3",
+        "cohort": "POOLED_C2021_C2022_C2023_C2024",
+        "feature_year": "2021-2024",
+        "outcome_year": "2022-2025",
+        "n": 4985020,
+        "n_positive": 107,
+        "n_negative": 4984913,
+        "prevalence": 2.1464307063963635e-05,
+        "auprc": 6.260924880810363e-05,
+        "lift": 2.916900537321241,
+        "auroc": 0.7274697457153945,
+        "operating_points": {
+          "0.001": {
+            "k": 4985,
+            "precision": 0.00020060180541624874,
+            "recall": 0.009345794392523364
+          },
+          "0.005": {
+            "k": 24925,
+            "precision": 4.012036108324975e-05,
+            "recall": 0.009345794392523364
+          },
+          "0.01": {
+            "k": 49850,
+            "precision": 8.02407221664995e-05,
+            "recall": 0.037383177570093455
+          },
+          "0.02": {
+            "k": 99700,
+            "precision": 9.027081243731194e-05,
+            "recall": 0.08411214953271028
+          },
+          "0.05": {
+            "k": 249251,
+            "precision": 0.00010030050029889549,
+            "recall": 0.2336448598130841
+          }
+        },
+        "auprc_ci": [
+          4.6963918550456296e-05,
+          0.00010014227243062703
+        ],
+        "lift_ci": [
+          2.1880006846018283,
+          4.665525522543218
+        ],
+        "auroc_ci": [
+          0.6837749814139656,
+          0.7761215469595337
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "safe_non_volume_logistic",
+          "class": "M6",
+          "features": [
+            "pymt_per_bene",
+            "svcs_per_bene",
+            "hcpcs_per_bene",
+            "alwd_to_sbmtd",
+            "pymt_per_srvc",
+            "drug_pymt_share",
+            "dual_share",
+            "Bene_Avg_Age",
+            "Bene_Avg_Risk_Scre",
+            "avg_cc_pct",
+            "entity_individual"
+          ]
+        },
+        "stage": "POOLED_OOT",
+        "pooled_tags": [
+          "R1",
+          "VALIDATION",
+          "R3",
+          "FINAL"
+        ]
+      },
+      {
+        "model": "M4",
+        "cohort": "POOLED_C2021_C2022_C2023_C2024",
+        "feature_year": "2021-2024",
+        "outcome_year": "2022-2025",
+        "n": 4985020,
+        "n_positive": 107,
+        "n_negative": 4984913,
+        "prevalence": 2.1464307063963635e-05,
+        "auprc": 6.193425049986538e-05,
+        "lift": 2.885453060063915,
+        "auroc": 0.7389888961231995,
+        "operating_points": {
+          "0.001": {
+            "k": 4985,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 24925,
+            "precision": 0.00012036108324974925,
+            "recall": 0.028037383177570093
+          },
+          "0.01": {
+            "k": 49850,
+            "precision": 8.02407221664995e-05,
+            "recall": 0.037383177570093455
+          },
+          "0.02": {
+            "k": 99700,
+            "precision": 9.027081243731194e-05,
+            "recall": 0.08411214953271028
+          },
+          "0.05": {
+            "k": 249251,
+            "precision": 8.826444026302803e-05,
+            "recall": 0.205607476635514
+          }
+        },
+        "auprc_ci": [
+          4.772997050993363e-05,
+          9.650357991595549e-05
+        ],
+        "lift_ci": [
+          2.223690257863826,
+          4.496002578996602
+        ],
+        "auroc_ci": [
+          0.6962904467941565,
+          0.7816760769647267
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "leak_free_combined_logistic",
+          "class": "M6",
+          "features": [
+            "Tot_HCPCS_Cds",
+            "Tot_Benes",
+            "Tot_Srvcs",
+            "Tot_Sbmtd_Chrg",
+            "Tot_Mdcr_Alowd_Amt",
+            "Tot_Mdcr_Pymt_Amt",
+            "Tot_Mdcr_Stdzd_Amt",
+            "pymt_per_bene",
+            "svcs_per_bene",
+            "hcpcs_per_bene",
+            "alwd_to_sbmtd",
+            "pymt_per_srvc",
+            "drug_pymt_share",
+            "dual_share",
+            "Bene_Avg_Age",
+            "Bene_Avg_Risk_Scre",
+            "avg_cc_pct",
+            "entity_individual"
+          ]
+        },
+        "stage": "POOLED_OOT",
+        "pooled_tags": [
+          "R1",
+          "VALIDATION",
+          "R3",
+          "FINAL"
+        ]
+      },
+      {
+        "model": "M5",
+        "cohort": "POOLED_C2021_C2022_C2023_C2024",
+        "feature_year": "2021-2024",
+        "outcome_year": "2022-2025",
+        "n": 4985020,
+        "n_positive": 107,
+        "n_negative": 4984913,
+        "prevalence": 2.1464307063963635e-05,
+        "auprc": 6.292324656486533e-05,
+        "lift": 2.931529370007336,
+        "auroc": 0.6678614143775372,
+        "operating_points": {
+          "0.001": {
+            "k": 4985,
+            "precision": 0.00040120361083249747,
+            "recall": 0.018691588785046728
+          },
+          "0.005": {
+            "k": 24925,
+            "precision": 0.00020060180541624874,
+            "recall": 0.04672897196261682
+          },
+          "0.01": {
+            "k": 49850,
+            "precision": 0.000160481444332999,
+            "recall": 0.07476635514018691
+          },
+          "0.02": {
+            "k": 99700,
+            "precision": 0.00011033099297893681,
+            "recall": 0.102803738317757
+          },
+          "0.05": {
+            "k": 249251,
+            "precision": 6.419232019129311e-05,
+            "recall": 0.14953271028037382
+          }
+        },
+        "auprc_ci": [
+          3.8027911730920694e-05,
+          0.00015382134142560022
+        ],
+        "lift_ci": [
+          1.7716813134287315,
+          7.1663781629294
+        ],
+        "auroc_ci": [
+          0.6191015193544064,
+          0.711049784540433
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "rf_experiment_0_1_class",
+          "class": "RandomForestClassifier",
+          "features": [
+            "Tot_HCPCS_Cds",
+            "Tot_Benes",
+            "Tot_Srvcs",
+            "Tot_Sbmtd_Chrg",
+            "Tot_Mdcr_Alowd_Amt",
+            "Tot_Mdcr_Pymt_Amt",
+            "Tot_Mdcr_Stdzd_Amt",
+            "pymt_per_bene",
+            "svcs_per_bene",
+            "hcpcs_per_bene",
+            "alwd_to_sbmtd",
+            "pymt_per_srvc",
+            "drug_pymt_share",
+            "dual_share",
+            "Bene_Avg_Age",
+            "Bene_Avg_Risk_Scre",
+            "avg_cc_pct",
+            "entity_individual"
+          ],
+          "n_estimators": 200,
+          "max_depth": 12,
+          "class_weight": "balanced",
+          "random_state": 42,
+          "n_jobs": -1,
+          "criterion": "gini",
+          "min_samples_split": 2,
+          "min_samples_leaf": 1,
+          "max_features": "sqrt",
+          "bootstrap": true,
+          "calibration": "none"
+        },
+        "stage": "POOLED_OOT",
+        "pooled_tags": [
+          "R1",
+          "VALIDATION",
+          "R3",
+          "FINAL"
+        ]
+      },
+      {
+        "model": "M6",
+        "cohort": "POOLED_C2021_C2022_C2023_C2024",
+        "feature_year": "2021-2024",
+        "outcome_year": "2022-2025",
+        "n": 4985020,
+        "n_positive": 107,
+        "n_negative": 4984913,
+        "prevalence": 2.1464307063963635e-05,
+        "auprc": 6.193425049986538e-05,
+        "lift": 2.885453060063915,
+        "auroc": 0.7389888961231995,
+        "operating_points": {
+          "0.001": {
+            "k": 4985,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 24925,
+            "precision": 0.00012036108324974925,
+            "recall": 0.028037383177570093
+          },
+          "0.01": {
+            "k": 49850,
+            "precision": 8.02407221664995e-05,
+            "recall": 0.037383177570093455
+          },
+          "0.02": {
+            "k": 99700,
+            "precision": 9.027081243731194e-05,
+            "recall": 0.08411214953271028
+          },
+          "0.05": {
+            "k": 249251,
+            "precision": 8.826444026302803e-05,
+            "recall": 0.205607476635514
+          }
+        },
+        "auprc_ci": [
+          4.772997050993363e-05,
+          9.650357991595549e-05
+        ],
+        "lift_ci": [
+          2.223690257863826,
+          4.496002578996602
+        ],
+        "auroc_ci": [
+          0.6962904467941565,
+          0.7816760769647267
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "l2_logistic",
+          "class": "LogisticRegression",
+          "features": [
+            "Tot_HCPCS_Cds",
+            "Tot_Benes",
+            "Tot_Srvcs",
+            "Tot_Sbmtd_Chrg",
+            "Tot_Mdcr_Alowd_Amt",
+            "Tot_Mdcr_Pymt_Amt",
+            "Tot_Mdcr_Stdzd_Amt",
+            "pymt_per_bene",
+            "svcs_per_bene",
+            "hcpcs_per_bene",
+            "alwd_to_sbmtd",
+            "pymt_per_srvc",
+            "drug_pymt_share",
+            "dual_share",
+            "Bene_Avg_Age",
+            "Bene_Avg_Risk_Scre",
+            "avg_cc_pct",
+            "entity_individual"
+          ],
+          "penalty": "l2",
+          "class_weight": "balanced",
+          "max_iter": 1000,
+          "solver": "lbfgs",
+          "random_state": 42,
+          "fit_intercept": true,
+          "C_grid": [
+            0.01,
+            0.1,
+            1.0,
+            10.0
+          ],
+          "calibration": "none"
+        },
+        "stage": "POOLED_OOT",
+        "pooled_tags": [
+          "R1",
+          "VALIDATION",
+          "R3",
+          "FINAL"
+        ]
+      }
+    ]
+  },
+  "sensitivity_c2020": {
+    "stage": "SENSITIVITY_C2020_TRAIN",
+    "fit_years": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "score_year": 2024,
+    "select_on": null,
+    "selected_C": {
+      "M2": 10.0,
+      "M3": 0.01,
+      "M4": 0.1,
+      "M6": 0.1
+    },
+    "selection_detail": {
+      "M2": {
+        "C": 10.0,
+        "source": "locked"
+      },
+      "M3": {
+        "C": 0.01,
+        "source": "locked"
+      },
+      "M4": {
+        "C": 0.1,
+        "source": "locked"
+      },
+      "M6": {
+        "C": 0.1,
+        "source": "locked"
+      }
+    },
+    "n_train": 7127121,
+    "n_score": 1296703,
+    "n_pos_train": 155,
+    "n_pos_score": 23,
+    "train_prevalence": 2.1747911954911388e-05,
+    "metrics": [
+      {
+        "model": "M0",
+        "cohort": "C2024",
+        "feature_year": 2024,
+        "outcome_year": 2025,
+        "n": 1296703,
+        "n_positive": 23,
+        "n_negative": 1296680,
+        "prevalence": 1.773729219412618e-05,
+        "auprc": 1.773729219412618e-05,
+        "lift": 1.0,
+        "auroc": 0.5,
+        "operating_points": {
+          "0.001": {
+            "k": 1296,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 6483,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.01": {
+            "k": 12967,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.02": {
+            "k": 25934,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.05": {
+            "k": 64835,
+            "precision": 1.542376802652888e-05,
+            "recall": 0.043478260869565216
+          }
+        },
+        "auprc_ci": [
+          1.773729219412618e-05,
+          1.773729219412618e-05
+        ],
+        "lift_ci": [
+          1.0,
+          1.0
+        ],
+        "auroc_ci": [
+          0.5,
+          0.5
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "trivial_prevalence",
+          "fit": false,
+          "features": []
+        },
+        "stage": "SENSITIVITY_C2020_TRAIN",
+        "fit_years": [
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023
+        ],
+        "fit_meta": {
+          "prevalence": 2.1747911954911388e-05
+        },
+        "sensitivity": true,
+        "replaces_primary": false
+      },
+      {
+        "model": "M1",
+        "cohort": "C2024",
+        "feature_year": 2024,
+        "outcome_year": 2025,
+        "n": 1296703,
+        "n_positive": 23,
+        "n_negative": 1296680,
+        "prevalence": 1.773729219412618e-05,
+        "auprc": 1.6436298218869246e-05,
+        "lift": 0.9266520525783656,
+        "auroc": 0.45271548006883133,
+        "operating_points": {
+          "0.001": {
+            "k": 1296,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 6483,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.01": {
+            "k": 12967,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.02": {
+            "k": 25934,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.05": {
+            "k": 64835,
+            "precision": 0.0,
+            "recall": 0.0
+          }
+        },
+        "auprc_ci": [
+          1.3533546895583672e-05,
+          2.5115267820445145e-05
+        ],
+        "lift_ci": [
+          0.7629996026149579,
+          1.4159583968945513
+        ],
+        "auroc_ci": [
+          0.33390295374742984,
+          0.5629804041357795
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "Tot_Mdcr_Pymt_Amt_ranker",
+          "fit": false,
+          "features": [
+            "Tot_Mdcr_Pymt_Amt"
+          ],
+          "orientation": "higher_equals_higher_risk"
+        },
+        "stage": "SENSITIVITY_C2020_TRAIN",
+        "fit_years": [
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023
+        ],
+        "fit_meta": {
+          "column": "Tot_Mdcr_Pymt_Amt"
+        },
+        "sensitivity": true,
+        "replaces_primary": false
+      },
+      {
+        "model": "M2",
+        "cohort": "C2024",
+        "feature_year": 2024,
+        "outcome_year": 2025,
+        "n": 1296703,
+        "n_positive": 23,
+        "n_negative": 1296680,
+        "prevalence": 1.773729219412618e-05,
+        "auprc": 2.866034301798416e-05,
+        "lift": 1.615824033584744,
+        "auroc": 0.6420201558226963,
+        "operating_points": {
+          "0.001": {
+            "k": 1296,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 6483,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.01": {
+            "k": 12967,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.02": {
+            "k": 25934,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.05": {
+            "k": 64835,
+            "precision": 1.542376802652888e-05,
+            "recall": 0.043478260869565216
+          }
+        },
+        "auprc_ci": [
+          2.128110101352735e-05,
+          4.8727953960618354e-05
+        ],
+        "lift_ci": [
+          1.1997942403279982,
+          2.747203655851987
+        ],
+        "auroc_ci": [
+          0.5208506817075313,
+          0.7390078918938131
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "volume_family_logistic",
+          "class": "M6",
+          "features": [
+            "Tot_HCPCS_Cds",
+            "Tot_Benes",
+            "Tot_Srvcs",
+            "Tot_Sbmtd_Chrg",
+            "Tot_Mdcr_Alowd_Amt",
+            "Tot_Mdcr_Pymt_Amt",
+            "Tot_Mdcr_Stdzd_Amt"
+          ]
+        },
+        "stage": "SENSITIVITY_C2020_TRAIN",
+        "fit_years": [
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023
+        ],
+        "fit_meta": {
+          "C": 10.0,
+          "n_iter": 38,
+          "selection": {
+            "C": 10.0,
+            "source": "locked"
+          }
+        },
+        "sensitivity": true,
+        "replaces_primary": false
+      },
+      {
+        "model": "M3",
+        "cohort": "C2024",
+        "feature_year": 2024,
+        "outcome_year": 2025,
+        "n": 1296703,
+        "n_positive": 23,
+        "n_negative": 1296680,
+        "prevalence": 1.773729219412618e-05,
+        "auprc": 5.9466809598966605e-05,
+        "lift": 3.3526430611916864,
+        "auroc": 0.7181325619542082,
+        "operating_points": {
+          "0.001": {
+            "k": 1296,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 6483,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.01": {
+            "k": 12967,
+            "precision": 7.71188401326444e-05,
+            "recall": 0.043478260869565216
+          },
+          "0.02": {
+            "k": 25934,
+            "precision": 0.0001156782601989666,
+            "recall": 0.13043478260869565
+          },
+          "0.05": {
+            "k": 64835,
+            "precision": 9.254260815917329e-05,
+            "recall": 0.2608695652173913
+          }
+        },
+        "auprc_ci": [
+          3.3417889835136844e-05,
+          0.00015524143911252396
+        ],
+        "lift_ci": [
+          1.8840468696909327,
+          8.752262600935962
+        ],
+        "auroc_ci": [
+          0.6250236565690841,
+          0.8098011309149384
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "safe_non_volume_logistic",
+          "class": "M6",
+          "features": [
+            "pymt_per_bene",
+            "svcs_per_bene",
+            "hcpcs_per_bene",
+            "alwd_to_sbmtd",
+            "pymt_per_srvc",
+            "drug_pymt_share",
+            "dual_share",
+            "Bene_Avg_Age",
+            "Bene_Avg_Risk_Scre",
+            "avg_cc_pct",
+            "entity_individual"
+          ]
+        },
+        "stage": "SENSITIVITY_C2020_TRAIN",
+        "fit_years": [
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023
+        ],
+        "fit_meta": {
+          "C": 0.01,
+          "n_iter": 27,
+          "selection": {
+            "C": 0.01,
+            "source": "locked"
+          }
+        },
+        "sensitivity": true,
+        "replaces_primary": false
+      },
+      {
+        "model": "M4",
+        "cohort": "C2024",
+        "feature_year": 2024,
+        "outcome_year": 2025,
+        "n": 1296703,
+        "n_positive": 23,
+        "n_negative": 1296680,
+        "prevalence": 1.773729219412618e-05,
+        "auprc": 5.2664516436458237e-05,
+        "lift": 2.9691407155089,
+        "auroc": 0.7045620521170455,
+        "operating_points": {
+          "0.001": {
+            "k": 1296,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 6483,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.01": {
+            "k": 12967,
+            "precision": 7.71188401326444e-05,
+            "recall": 0.043478260869565216
+          },
+          "0.02": {
+            "k": 25934,
+            "precision": 7.71188401326444e-05,
+            "recall": 0.08695652173913043
+          },
+          "0.05": {
+            "k": 64835,
+            "precision": 9.254260815917329e-05,
+            "recall": 0.2608695652173913
+          }
+        },
+        "auprc_ci": [
+          3.102337419240067e-05,
+          0.00012481117699326538
+        ],
+        "lift_ci": [
+          1.7490479298003707,
+          7.036653375682531
+        ],
+        "auroc_ci": [
+          0.592987227581878,
+          0.8064040330087138
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "leak_free_combined_logistic",
+          "class": "M6",
+          "features": [
+            "Tot_HCPCS_Cds",
+            "Tot_Benes",
+            "Tot_Srvcs",
+            "Tot_Sbmtd_Chrg",
+            "Tot_Mdcr_Alowd_Amt",
+            "Tot_Mdcr_Pymt_Amt",
+            "Tot_Mdcr_Stdzd_Amt",
+            "pymt_per_bene",
+            "svcs_per_bene",
+            "hcpcs_per_bene",
+            "alwd_to_sbmtd",
+            "pymt_per_srvc",
+            "drug_pymt_share",
+            "dual_share",
+            "Bene_Avg_Age",
+            "Bene_Avg_Risk_Scre",
+            "avg_cc_pct",
+            "entity_individual"
+          ]
+        },
+        "stage": "SENSITIVITY_C2020_TRAIN",
+        "fit_years": [
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023
+        ],
+        "fit_meta": {
+          "C": 0.1,
+          "n_iter": 178,
+          "selection": {
+            "C": 0.1,
+            "source": "locked"
+          }
+        },
+        "sensitivity": true,
+        "replaces_primary": false
+      },
+      {
+        "model": "M5",
+        "cohort": "C2024",
+        "feature_year": 2024,
+        "outcome_year": 2025,
+        "n": 1296703,
+        "n_positive": 23,
+        "n_negative": 1296680,
+        "prevalence": 1.773729219412618e-05,
+        "auprc": 5.4642562247223995e-05,
+        "lift": 3.080659756246178,
+        "auroc": 0.6847745110925427,
+        "operating_points": {
+          "0.001": {
+            "k": 1296,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 6483,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.01": {
+            "k": 12967,
+            "precision": 0.0001542376802652888,
+            "recall": 0.08695652173913043
+          },
+          "0.02": {
+            "k": 25934,
+            "precision": 0.0001542376802652888,
+            "recall": 0.17391304347826086
+          },
+          "0.05": {
+            "k": 64835,
+            "precision": 6.169507210611552e-05,
+            "recall": 0.17391304347826086
+          }
+        },
+        "auprc_ci": [
+          2.742112021314573e-05,
+          0.00014439130121834463
+        ],
+        "lift_ci": [
+          1.5459586453802916,
+          8.14054928103179
+        ],
+        "auroc_ci": [
+          0.5790167208798122,
+          0.7752390855039827
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "rf_experiment_0_1_class",
+          "class": "RandomForestClassifier",
+          "features": [
+            "Tot_HCPCS_Cds",
+            "Tot_Benes",
+            "Tot_Srvcs",
+            "Tot_Sbmtd_Chrg",
+            "Tot_Mdcr_Alowd_Amt",
+            "Tot_Mdcr_Pymt_Amt",
+            "Tot_Mdcr_Stdzd_Amt",
+            "pymt_per_bene",
+            "svcs_per_bene",
+            "hcpcs_per_bene",
+            "alwd_to_sbmtd",
+            "pymt_per_srvc",
+            "drug_pymt_share",
+            "dual_share",
+            "Bene_Avg_Age",
+            "Bene_Avg_Risk_Scre",
+            "avg_cc_pct",
+            "entity_individual"
+          ],
+          "n_estimators": 200,
+          "max_depth": 12,
+          "class_weight": "balanced",
+          "random_state": 42,
+          "n_jobs": -1,
+          "criterion": "gini",
+          "min_samples_split": 2,
+          "min_samples_leaf": 1,
+          "max_features": "sqrt",
+          "bootstrap": true,
+          "calibration": "none"
+        },
+        "stage": "SENSITIVITY_C2020_TRAIN",
+        "fit_years": [
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023
+        ],
+        "fit_meta": {
+          "n_estimators": 200,
+          "max_depth": 12,
+          "random_state": 42
+        },
+        "sensitivity": true,
+        "replaces_primary": false
+      },
+      {
+        "model": "M6",
+        "cohort": "C2024",
+        "feature_year": 2024,
+        "outcome_year": 2025,
+        "n": 1296703,
+        "n_positive": 23,
+        "n_negative": 1296680,
+        "prevalence": 1.773729219412618e-05,
+        "auprc": 5.2664516436458237e-05,
+        "lift": 2.9691407155089,
+        "auroc": 0.7045620521170455,
+        "operating_points": {
+          "0.001": {
+            "k": 1296,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.005": {
+            "k": 6483,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "0.01": {
+            "k": 12967,
+            "precision": 7.71188401326444e-05,
+            "recall": 0.043478260869565216
+          },
+          "0.02": {
+            "k": 25934,
+            "precision": 7.71188401326444e-05,
+            "recall": 0.08695652173913043
+          },
+          "0.05": {
+            "k": 64835,
+            "precision": 9.254260815917329e-05,
+            "recall": 0.2608695652173913
+          }
+        },
+        "auprc_ci": [
+          3.102337419240067e-05,
+          0.00012481117699326538
+        ],
+        "lift_ci": [
+          1.7490479298003707,
+          7.036653375682531
+        ],
+        "auroc_ci": [
+          0.592987227581878,
+          0.8064040330087138
+        ],
+        "bootstrap": {
+          "n_boot_requested": 1000,
+          "n_boot_used": 1000,
+          "n_skipped_single_class": 0,
+          "seed": 42,
+          "unit": "npi_year_row"
+        },
+        "spec": {
+          "name": "l2_logistic",
+          "class": "LogisticRegression",
+          "features": [
+            "Tot_HCPCS_Cds",
+            "Tot_Benes",
+            "Tot_Srvcs",
+            "Tot_Sbmtd_Chrg",
+            "Tot_Mdcr_Alowd_Amt",
+            "Tot_Mdcr_Pymt_Amt",
+            "Tot_Mdcr_Stdzd_Amt",
+            "pymt_per_bene",
+            "svcs_per_bene",
+            "hcpcs_per_bene",
+            "alwd_to_sbmtd",
+            "pymt_per_srvc",
+            "drug_pymt_share",
+            "dual_share",
+            "Bene_Avg_Age",
+            "Bene_Avg_Risk_Scre",
+            "avg_cc_pct",
+            "entity_individual"
+          ],
+          "penalty": "l2",
+          "class_weight": "balanced",
+          "max_iter": 1000,
+          "solver": "lbfgs",
+          "random_state": 42,
+          "fit_intercept": true,
+          "C_grid": [
+            0.01,
+            0.1,
+            1.0,
+            10.0
+          ],
+          "calibration": "none"
+        },
+        "stage": "SENSITIVITY_C2020_TRAIN",
+        "fit_years": [
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023
+        ],
+        "fit_meta": {
+          "C": 0.1,
+          "n_iter": 178,
+          "selection": {
+            "C": 0.1,
+            "source": "locked"
+          }
+        },
+        "sensitivity": true,
+        "replaces_primary": false
+      }
+    ],
+    "metrics_computed": true
+  },
+  "missingness": [
+    {
+      "year": 2018,
+      "n": 1121436,
+      "Tot_HCPCS_Cds": 0.0,
+      "Tot_Benes": 0.0,
+      "Tot_Srvcs": 0.0,
+      "Tot_Sbmtd_Chrg": 0.0,
+      "Tot_Mdcr_Alowd_Amt": 0.0,
+      "Tot_Mdcr_Pymt_Amt": 0.0,
+      "Tot_Mdcr_Stdzd_Amt": 0.0,
+      "pymt_per_bene": 0.0,
+      "svcs_per_bene": 0.0,
+      "hcpcs_per_bene": 0.0,
+      "alwd_to_sbmtd": 0.0,
+      "pymt_per_srvc": 0.0,
+      "drug_pymt_share": 0.10599713224829593,
+      "dual_share": 0.25662632553262066,
+      "Bene_Avg_Age": 0.0,
+      "Bene_Avg_Risk_Scre": 0.0,
+      "avg_cc_pct": 3.388512585649114e-05,
+      "entity_individual": 0.0
+    },
+    {
+      "year": 2019,
+      "n": 1155848,
+      "Tot_HCPCS_Cds": 0.0,
+      "Tot_Benes": 0.0,
+      "Tot_Srvcs": 0.0,
+      "Tot_Sbmtd_Chrg": 0.0,
+      "Tot_Mdcr_Alowd_Amt": 0.0,
+      "Tot_Mdcr_Pymt_Amt": 0.0,
+      "Tot_Mdcr_Stdzd_Amt": 0.0,
+      "pymt_per_bene": 0.0,
+      "svcs_per_bene": 0.0,
+      "hcpcs_per_bene": 0.0,
+      "alwd_to_sbmtd": 0.0,
+      "pymt_per_srvc": 0.0,
+      "drug_pymt_share": 0.10589800735044747,
+      "dual_share": 0.2639395491448703,
+      "Bene_Avg_Age": 0.0,
+      "Bene_Avg_Risk_Scre": 0.0,
+      "avg_cc_pct": 4.498861441988912e-05,
+      "entity_individual": 0.0
+    },
+    {
+      "year": 2021,
+      "n": 1198736,
+      "Tot_HCPCS_Cds": 0.0,
+      "Tot_Benes": 0.0,
+      "Tot_Srvcs": 0.0,
+      "Tot_Sbmtd_Chrg": 0.0,
+      "Tot_Mdcr_Alowd_Amt": 0.0,
+      "Tot_Mdcr_Pymt_Amt": 0.0,
+      "Tot_Mdcr_Stdzd_Amt": 0.0,
+      "pymt_per_bene": 0.0,
+      "svcs_per_bene": 0.0,
+      "hcpcs_per_bene": 0.0,
+      "alwd_to_sbmtd": 0.0,
+      "pymt_per_srvc": 0.0,
+      "drug_pymt_share": 0.11577194645026094,
+      "dual_share": 0.28388569292988614,
+      "Bene_Avg_Age": 0.0,
+      "Bene_Avg_Risk_Scre": 0.0,
+      "avg_cc_pct": 5.589220645746853e-05,
+      "entity_individual": 0.0
+    },
+    {
+      "year": 2022,
+      "n": 1230264,
+      "Tot_HCPCS_Cds": 0.0,
+      "Tot_Benes": 0.0,
+      "Tot_Srvcs": 0.0,
+      "Tot_Sbmtd_Chrg": 0.0,
+      "Tot_Mdcr_Alowd_Amt": 0.0,
+      "Tot_Mdcr_Pymt_Amt": 0.0,
+      "Tot_Mdcr_Stdzd_Amt": 0.0,
+      "pymt_per_bene": 0.0,
+      "svcs_per_bene": 0.0,
+      "hcpcs_per_bene": 0.0,
+      "alwd_to_sbmtd": 0.0,
+      "pymt_per_srvc": 0.0,
+      "drug_pymt_share": 0.11654327851583075,
+      "dual_share": 0.3077664631331161,
+      "Bene_Avg_Age": 0.0,
+      "Bene_Avg_Risk_Scre": 0.0,
+      "avg_cc_pct": 5.3647022102573105e-05,
+      "entity_individual": 0.0
+    },
+    {
+      "year": 2023,
+      "n": 1259317,
+      "Tot_HCPCS_Cds": 0.0,
+      "Tot_Benes": 0.0,
+      "Tot_Srvcs": 0.0,
+      "Tot_Sbmtd_Chrg": 0.0,
+      "Tot_Mdcr_Alowd_Amt": 0.0,
+      "Tot_Mdcr_Pymt_Amt": 0.0,
+      "Tot_Mdcr_Stdzd_Amt": 0.0,
+      "pymt_per_bene": 0.0,
+      "svcs_per_bene": 0.0,
+      "hcpcs_per_bene": 0.0,
+      "alwd_to_sbmtd": 0.0,
+      "pymt_per_srvc": 0.0,
+      "drug_pymt_share": 0.11628843253922563,
+      "dual_share": 0.32841611762566536,
+      "Bene_Avg_Age": 0.0,
+      "Bene_Avg_Risk_Scre": 0.0,
+      "avg_cc_pct": 6.1938336415692e-05,
+      "entity_individual": 0.0
+    },
+    {
+      "year": 2024,
+      "n": 1296703,
+      "Tot_HCPCS_Cds": 0.0,
+      "Tot_Benes": 0.0,
+      "Tot_Srvcs": 0.0,
+      "Tot_Sbmtd_Chrg": 0.0,
+      "Tot_Mdcr_Alowd_Amt": 0.0,
+      "Tot_Mdcr_Pymt_Amt": 0.0,
+      "Tot_Mdcr_Stdzd_Amt": 0.0,
+      "pymt_per_bene": 0.0,
+      "svcs_per_bene": 0.0,
+      "hcpcs_per_bene": 0.0,
+      "alwd_to_sbmtd": 0.0,
+      "pymt_per_srvc": 0.0,
+      "drug_pymt_share": 0.11698438269981638,
+      "dual_share": 0.35818996331465264,
+      "Bene_Avg_Age": 0.0,
+      "Bene_Avg_Risk_Scre": 0.0,
+      "avg_cc_pct": 6.863560892509696e-05,
+      "entity_individual": 0.0
+    }
+  ],
+  "lock_sha256": "7ea216ed368c3ed560bb59ecbca8afbc15bb4925385432a3e3db0bce046d9b5f",
+  "feature_dictionary_sha256": "8294c7ed7e3c6cd39bfcdcae7ab9974599da0b6e27cdfc5369e535378e72c00c",
+  "no_post_test_retune": true,
+  "c2024_used_in_model_selection": false
+}

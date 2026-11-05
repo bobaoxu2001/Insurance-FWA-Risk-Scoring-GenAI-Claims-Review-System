@@ -1,0 +1,56 @@
+{
+  "FINAL_TEST_OPENED_AT": "2026-08-16T09:13:50Z",
+  "lock_path": "research/experiment_2/manifests/model_selection_lock.json",
+  "lock_sha256": "7ea216ed368c3ed560bb59ecbca8afbc15bb4925385432a3e3db0bce046d9b5f",
+  "c2024_used_in_selection": false,
+  "code_hashes_at_open": {
+    "run_experiment_2.py": {
+      "path": "research/experiment_2/run_experiment_2.py",
+      "exists": true,
+      "sha256": "9de72dfe03c3e3fb788d03e2b48d6a7afcc3aec3dfa64c6662e98e20f3c65276",
+      "bytes": 23504
+    },
+    "models.py": {
+      "path": "research/experiment_2/models.py",
+      "exists": true,
+      "sha256": "14e8027355996ad82420e84f4756e204c1aac3601dfd18ea4db77e0939da0d43",
+      "bytes": 2528
+    },
+    "features.py": {
+      "path": "research/experiment_2/features.py",
+      "exists": true,
+      "sha256": "1189a9a6d491025da4edd3bf02d8d47ccba4bdac937714c31a589d1d6a0d972a",
+      "bytes": 6511
+    },
+    "preprocess.py": {
+      "path": "research/experiment_2/preprocess.py",
+      "exists": true,
+      "sha256": "d1b0371e924e87fb24b4210befc3f80e504bf5c9beb96ce39f690660ae794d02",
+      "bytes": 2247
+    },
+    "metrics.py": {
+      "path": "research/experiment_2/metrics.py",
+      "exists": true,
+      "sha256": "11530fc46b7d7f27848ec68d26c52bef0026c0f7c016b95aee67964cab3eaec2",
+      "bytes": 1935
+    },
+    "bootstrap.py": {
+      "path": "research/experiment_2/bootstrap.py",
+      "exists": true,
+      "sha256": "69a6874b00c4176477b156027b56767f168df1845fd4c9b162f2049e76e60639",
+      "bytes": 2571
+    },
+    "cohorts.py": {
+      "path": "research/experiment_2/cohorts.py",
+      "exists": true,
+      "sha256": "a37113079a3a17dbd104b34a1b3b33c44017b878a6db5a36823319d0564427c8",
+      "bytes": 6823
+    },
+    "gate.py": {
+      "path": "research/experiment_2/gate.py",
+      "exists": true,
+      "sha256": "f1b5421d726cfe301c957457fad59c5c406e3ffe12479be9372af8fee2ade43a",
+      "bytes": 3475
+    }
+  }
+}

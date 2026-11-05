@@ -26,3 +26,9 @@ data/raw/cms_partb/*.csv
 !data/processed/provider_modeling_table.csv
 !data/processed/cms_ltc_modeling_table.csv
 !data/processed/medicare_partb_modeling_table.csv
+
+# Local research inputs and row-level derivatives; code/manifests stay versioned.
+research/**/raw/
+research/**/derived/
+research/**/results/scores/
+**/*.tmpdir/

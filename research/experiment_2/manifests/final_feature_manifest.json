@@ -1,0 +1,223 @@
+{
+  "manifest_type": "experiment_2_final_feature_dictionary",
+  "created_utc": "2026-08-16T06:46:40Z",
+  "no_model_trained": true,
+  "no_predictive_importance_computed": true,
+  "dictionary_sha256": "8294c7ed7e3c6cd39bfcdcae7ab9974599da0b6e27cdfc5369e535378e72c00c",
+  "n_F0": 7,
+  "n_F1": 11,
+  "n_F2": 18,
+  "F0_intersect_F1_empty": true,
+  "F2_equals_F0_union_F1": true,
+  "EXTERNAL_F0_VOLUME": {
+    "n": 7,
+    "ordered_names": [
+      "Tot_HCPCS_Cds",
+      "Tot_Benes",
+      "Tot_Srvcs",
+      "Tot_Sbmtd_Chrg",
+      "Tot_Mdcr_Alowd_Amt",
+      "Tot_Mdcr_Pymt_Amt",
+      "Tot_Mdcr_Stdzd_Amt"
+    ],
+    "fields": [
+      {
+        "name": "Tot_HCPCS_Cds",
+        "source": "Tot_HCPCS_Cds",
+        "formula": "as_published"
+      },
+      {
+        "name": "Tot_Benes",
+        "source": "Tot_Benes",
+        "formula": "as_published"
+      },
+      {
+        "name": "Tot_Srvcs",
+        "source": "Tot_Srvcs",
+        "formula": "as_published"
+      },
+      {
+        "name": "Tot_Sbmtd_Chrg",
+        "source": "Tot_Sbmtd_Chrg",
+        "formula": "as_published"
+      },
+      {
+        "name": "Tot_Mdcr_Alowd_Amt",
+        "source": "Tot_Mdcr_Alowd_Amt",
+        "formula": "as_published"
+      },
+      {
+        "name": "Tot_Mdcr_Pymt_Amt",
+        "source": "Tot_Mdcr_Pymt_Amt",
+        "formula": "as_published"
+      },
+      {
+        "name": "Tot_Mdcr_Stdzd_Amt",
+        "source": "Tot_Mdcr_Stdzd_Amt",
+        "formula": "as_published"
+      }
+    ]
+  },
+  "EXTERNAL_F1_SAFE_NON_VOLUME": {
+    "n": 11,
+    "ordered_names": [
+      "pymt_per_bene",
+      "svcs_per_bene",
+      "hcpcs_per_bene",
+      "alwd_to_sbmtd",
+      "pymt_per_srvc",
+      "drug_pymt_share",
+      "dual_share",
+      "Bene_Avg_Age",
+      "Bene_Avg_Risk_Scre",
+      "avg_cc_pct",
+      "entity_individual"
+    ],
+    "fields": [
+      {
+        "name": "pymt_per_bene",
+        "source": [
+          "Tot_Mdcr_Pymt_Amt",
+          "Tot_Benes"
+        ],
+        "formula": "Tot_Mdcr_Pymt_Amt / Tot_Benes"
+      },
+      {
+        "name": "svcs_per_bene",
+        "source": [
+          "Tot_Srvcs",
+          "Tot_Benes"
+        ],
+        "formula": "Tot_Srvcs / Tot_Benes"
+      },
+      {
+        "name": "hcpcs_per_bene",
+        "source": [
+          "Tot_HCPCS_Cds",
+          "Tot_Benes"
+        ],
+        "formula": "Tot_HCPCS_Cds / Tot_Benes"
+      },
+      {
+        "name": "alwd_to_sbmtd",
+        "source": [
+          "Tot_Mdcr_Alowd_Amt",
+          "Tot_Sbmtd_Chrg"
+        ],
+        "formula": "Tot_Mdcr_Alowd_Amt / Tot_Sbmtd_Chrg"
+      },
+      {
+        "name": "pymt_per_srvc",
+        "source": [
+          "Tot_Mdcr_Pymt_Amt",
+          "Tot_Srvcs"
+        ],
+        "formula": "Tot_Mdcr_Pymt_Amt / Tot_Srvcs"
+      },
+      {
+        "name": "drug_pymt_share",
+        "source": [
+          "Drug_Mdcr_Pymt_Amt",
+          "Tot_Mdcr_Pymt_Amt"
+        ],
+        "formula": "Drug_Mdcr_Pymt_Amt / Tot_Mdcr_Pymt_Amt"
+      },
+      {
+        "name": "dual_share",
+        "source": [
+          "Bene_Dual_Cnt",
+          "Bene_Ndual_Cnt"
+        ],
+        "formula": "Bene_Dual_Cnt / (Bene_Dual_Cnt + Bene_Ndual_Cnt)"
+      },
+      {
+        "name": "Bene_Avg_Age",
+        "source": "Bene_Avg_Age",
+        "formula": "as_published"
+      },
+      {
+        "name": "Bene_Avg_Risk_Scre",
+        "source": "Bene_Avg_Risk_Scre",
+        "formula": "as_published"
+      },
+      {
+        "name": "avg_cc_pct",
+        "source": [
+          "Bene_CC_BH_ADHD_OthCD_V1_Pct",
+          "Bene_CC_BH_Alcohol_Drug_V1_Pct",
+          "Bene_CC_BH_Tobacco_V1_Pct",
+          "Bene_CC_BH_Alz_NonAlzdem_V2_Pct",
+          "Bene_CC_BH_Anxiety_V1_Pct",
+          "Bene_CC_BH_Bipolar_V1_Pct",
+          "Bene_CC_BH_Mood_V2_Pct",
+          "Bene_CC_BH_Depress_V1_Pct",
+          "Bene_CC_BH_PD_V1_Pct",
+          "Bene_CC_BH_PTSD_V1_Pct",
+          "Bene_CC_BH_Schizo_OthPsy_V1_Pct",
+          "Bene_CC_PH_Asthma_V2_Pct",
+          "Bene_CC_PH_Afib_V2_Pct",
+          "Bene_CC_PH_Cancer6_V2_Pct",
+          "Bene_CC_PH_CKD_V2_Pct",
+          "Bene_CC_PH_COPD_V2_Pct",
+          "Bene_CC_PH_Diabetes_V2_Pct",
+          "Bene_CC_PH_HF_NonIHD_V2_Pct",
+          "Bene_CC_PH_Hyperlipidemia_V2_Pct",
+          "Bene_CC_PH_Hypertension_V2_Pct",
+          "Bene_CC_PH_IschemicHeart_V2_Pct",
+          "Bene_CC_PH_Osteoporosis_V2_Pct",
+          "Bene_CC_PH_Parkinson_V2_Pct",
+          "Bene_CC_PH_Arthritis_V2_Pct",
+          "Bene_CC_PH_Stroke_TIA_V2_Pct"
+        ],
+        "formula": "row_mean_of_nonmissing",
+        "n_cc_columns": 25
+      },
+      {
+        "name": "entity_individual",
+        "source": "Rndrng_Prvdr_Ent_Cd",
+        "formula": "1 if I else 0"
+      }
+    ]
+  },
+  "EXTERNAL_F2_LEAK_FREE_ALL": {
+    "n": 18,
+    "ordered_names": [
+      "Tot_HCPCS_Cds",
+      "Tot_Benes",
+      "Tot_Srvcs",
+      "Tot_Sbmtd_Chrg",
+      "Tot_Mdcr_Alowd_Amt",
+      "Tot_Mdcr_Pymt_Amt",
+      "Tot_Mdcr_Stdzd_Amt",
+      "pymt_per_bene",
+      "svcs_per_bene",
+      "hcpcs_per_bene",
+      "alwd_to_sbmtd",
+      "pymt_per_srvc",
+      "drug_pymt_share",
+      "dual_share",
+      "Bene_Avg_Age",
+      "Bene_Avg_Risk_Scre",
+      "avg_cc_pct",
+      "entity_individual"
+    ]
+  },
+  "rules": {
+    "divide_by_zero": "NaN_then_train_year_median",
+    "do_not_use_plus_one_denominator": true,
+    "cms_suppression_kept_as_missing": true,
+    "imputer": "train_year_median_only",
+    "scaler": "train_year_mean_std_only",
+    "no_one_hot_provider_type": true,
+    "no_graph_or_full_table_features": true,
+    "no_leie_fields_as_features": true,
+    "primary_window": "calendar_year_t_only",
+    "confirmatory_schema": "81_field_2017_plus",
+    "schema_2016_not_confirmatory": true,
+    "single_scale_ranker": "Tot_Mdcr_Pymt_Amt",
+    "suppression_indicators_not_features": [
+      "Drug_Sprsn_Ind",
+      "Med_Sprsn_Ind"
+    ]
+  }
+}

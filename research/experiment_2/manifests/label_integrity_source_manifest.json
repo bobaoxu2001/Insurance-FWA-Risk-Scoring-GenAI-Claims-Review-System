@@ -1,0 +1,36 @@
+{
+  "manifest_type": "experiment_2_label_integrity_sources",
+  "created": "2026-08-16",
+  "no_model_trained": true,
+  "official_live_supplements": {
+    "base_url": "https://oig.hhs.gov/exclusions/downloadables/",
+    "accessed": "2026-08-16",
+    "directory": "research/experiment_2/raw/oig_supplements",
+    "years_present": ["2025-01..2025-12", "2026-01"],
+    "years_404": ["2023", "2024"],
+    "hash_file": "research/experiment_2/derived/label_audit/official_supplement_hashes.json"
+  },
+  "wayback_monthly_excl": {
+    "tier": 3,
+    "original_domain": "oig.hhs.gov",
+    "directory": "research/experiment_2/raw/oig_wayback_excl",
+    "n_files_verified_csv": 84,
+    "coverage": "2018-01 through 2024-12 monthly exclusion supplements",
+    "picks": "research/experiment_2/derived/label_audit/wayback_excl_picks.json",
+    "download_meta": "research/experiment_2/derived/label_audit/wayback_excl_download_meta.json",
+    "cdx_dir": "research/experiment_2/snapshots/wayback",
+    "january_2025_fill": {
+      "file": "research/experiment_2/raw/oig_wayback_excl/202412excl.csv",
+      "original_url": "https://oig.hhs.gov/exclusions/downloadables/2024/2412EXCL.csv",
+      "wayback_timestamp": "20260204221514",
+      "archive_url": "https://web.archive.org/web/20260204221514id_/https://oig.hhs.gov/exclusions/downloadables/2024/2412EXCL.csv"
+    }
+  },
+  "current_leie_snapshot_not_used_as_event_census": {
+    "path": "research/experiment_2/raw/oig/oig_leie_updated.csv",
+    "sha256": "9aee29ee97e21ae1f6f0b1c4349ef48bbd651ddb2409d3128b068c171f72acb6",
+    "role": "washout_and_comparison_only"
+  },
+  "npdb": "NPDB_PUBLIC_DATA_CANNOT_REPAIR_NPI_LEVEL_HISTORICAL_LEIE_LABELS",
+  "cms_2025_puf": "does_not_exist_catalog_temporal_ends_2024"
+}

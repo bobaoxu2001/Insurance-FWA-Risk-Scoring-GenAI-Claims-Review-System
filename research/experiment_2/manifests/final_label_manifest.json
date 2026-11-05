@@ -1,0 +1,322 @@
+{
+  "manifest_type": "experiment_2_final_label_manifest",
+  "created_utc": "2026-08-16T06:46:40Z",
+  "no_model_trained": true,
+  "predictive_results_observed": false,
+  "amendment_01": "ADOPTED",
+  "survivor_labels": "SUPERSEDED",
+  "binding_construction": "monthly_exclusion_event_history",
+  "do_not_use": [
+    "31/19/14/21/31/27/22",
+    "current_leie_EXCLDATE_filter_as_event_census"
+  ],
+  "primary_reason_codes_normalized": [
+    "1128a1",
+    "1128a3",
+    "1128b1",
+    "1128b7",
+    "1128aa"
+  ],
+  "raw_1128aa_form": "1128Aa",
+  "excltype_normalization": {
+    "strip_whitespace": true,
+    "casefold": true
+  },
+  "linkage": "exact_10_digit_npi",
+  "washout_rule": "option2_observed_history_permanent",
+  "left_censoring": "no_observed_prior_is_A_or_D_not_proven_A",
+  "reinstatement": "permanent_ineligible_after_any_observed_exclusion",
+  "current_leie": {
+    "path": "research/experiment_2/raw/oig/oig_leie_updated.csv",
+    "sha256": "9aee29ee97e21ae1f6f0b1c4349ef48bbd651ddb2409d3128b068c171f72acb6",
+    "role": "washout_and_comparison_only",
+    "grade": "A"
+  },
+  "event_sources": {
+    "wayback_excl_2018_2024": {
+      "directory": "research/experiment_2/raw/oig_wayback_excl",
+      "n_files": 84,
+      "grade": "B",
+      "hash_file": "research/experiment_2/derived/label_audit/wayback_excl_download_meta.json",
+      "hashes_verified_this_freeze": true
+    },
+    "official_supplements_2025_2026": {
+      "directory": "research/experiment_2/raw/oig_supplements",
+      "n_files": 26,
+      "grade": "A",
+      "hash_file": "research/experiment_2/derived/label_audit/official_supplement_hashes.json",
+      "hashes_verified_this_freeze": true
+    },
+    "january_2025_fill": {
+      "file": "research/experiment_2/raw/oig_wayback_excl/202412excl.csv",
+      "grade": "B",
+      "original_url": "https://oig.hhs.gov/exclusions/downloadables/2024/2412EXCL.csv",
+      "wayback_timestamp": "20260204221514"
+    },
+    "not_ingested": {
+      "wayback_rein_2018_2024": "CDX lists 12/12 official-domain months; not in primary source set"
+    }
+  },
+  "reconstructed_event_census_unique": {
+    "2018": 2358,
+    "2019": 2490,
+    "2020": 2251,
+    "2021": 1600,
+    "2022": 2534,
+    "2023": 2292,
+    "2024": 3195,
+    "2025": 2583,
+    "note_2023": "2292 unique after duplicate-key collapse; audit hist_event_rows was 2294; PUF-linked PRIMARY unchanged at 29"
+  },
+  "puf_npi_extracts": {
+    "2018": {
+      "file": "research/experiment_2/derived/npi_sets/puf_2018_npis.txt",
+      "sha256": "0def5c550b6e41a8027cc319cb56e715de4e399c38cd0bf9d22c99816e2e22ec",
+      "n": 1121462
+    },
+    "2019": {
+      "file": "research/experiment_2/derived/npi_sets/puf_2019_npis.txt",
+      "sha256": "e158b75f09b98abafe5e387375162d4a2c05a673b7115f5daec96646324cf5da",
+      "n": 1155870
+    },
+    "2020": {
+      "file": "research/experiment_2/derived/npi_sets/puf_2020_npis.txt",
+      "sha256": "dbe21bd31562d11ce86f1bbd89cb91e93416c09ec617c277e80b8ac3e429a897",
+      "n": 1161542
+    },
+    "2021": {
+      "file": "research/experiment_2/derived/npi_sets/puf_2021_npis.txt",
+      "sha256": "aa335aac0bd8f38821c77423078e84663a50e47588fa8340218e981b1d6388ac",
+      "n": 1198754
+    },
+    "2022": {
+      "file": "research/experiment_2/derived/npi_sets/puf_2022_npis.txt",
+      "sha256": "f5e6ed5f0ef45e4eb062c3e49337db523e7ea90fd6e176cb3cff8ef9aefb7ee1",
+      "n": 1230293
+    },
+    "2023": {
+      "file": "research/experiment_2/derived/npi_sets/puf_2023official_npis.txt",
+      "sha256": "a9cec2557a322075327ec295cecc1d9ad48d6bd4ae6be61a318021e2ea6bf732",
+      "n": 1259343
+    },
+    "2024": {
+      "file": "research/experiment_2/derived/npi_sets/puf_2024_npis.txt",
+      "sha256": "2be7e26186a06d9e026835b8189f916618247a55a012cbef5499495270229d6a",
+      "n": 1296739
+    }
+  },
+  "cohorts": [
+    {
+      "id": "C2018",
+      "feature_year": 2018,
+      "outcome_year": 2019,
+      "n_puf": 1121462,
+      "n_dropped": 26,
+      "n_eligible": 1121436,
+      "n_positive": 34,
+      "n_negative": 1121402,
+      "prevalence": 3.0318270503176285e-05,
+      "source_grade": "B",
+      "washout_quality": "option2_left_censored_1y_lookback",
+      "standalone_reportable": false,
+      "role": "initial_train_origin"
+    },
+    {
+      "id": "C2019",
+      "feature_year": 2019,
+      "outcome_year": 2020,
+      "n_puf": 1155870,
+      "n_dropped": 22,
+      "n_eligible": 1155848,
+      "n_positive": 23,
+      "n_negative": 1155825,
+      "prevalence": 1.9898810224181727e-05,
+      "source_grade": "B",
+      "washout_quality": "option2_left_censored_2y_lookback",
+      "standalone_reportable": false,
+      "role": "initial_train_and_inner_validation_for_C2021"
+    },
+    {
+      "id": "C2020",
+      "feature_year": 2020,
+      "outcome_year": 2021,
+      "n_puf": 1161542,
+      "n_dropped": 22,
+      "n_eligible": 1161520,
+      "n_positive": 14,
+      "n_negative": 1161506,
+      "prevalence": 1.2053171706040362e-05,
+      "source_grade": "B",
+      "washout_quality": "option2_left_censored_3y_lookback",
+      "standalone_reportable": false,
+      "role": "robustness_training_only_exclude_standalone_and_primary_pooled_oot"
+    },
+    {
+      "id": "C2021",
+      "feature_year": 2021,
+      "outcome_year": 2022,
+      "n_puf": 1198754,
+      "n_dropped": 18,
+      "n_eligible": 1198736,
+      "n_positive": 24,
+      "n_negative": 1198712,
+      "prevalence": 2.0021088880287235e-05,
+      "source_grade": "B",
+      "washout_quality": "option2_left_censored_4y_lookback",
+      "standalone_reportable": true,
+      "role": "rolling_oot"
+    },
+    {
+      "id": "C2022",
+      "feature_year": 2022,
+      "outcome_year": 2023,
+      "n_puf": 1230293,
+      "n_dropped": 29,
+      "n_eligible": 1230264,
+      "n_positive": 31,
+      "n_negative": 1230233,
+      "prevalence": 2.5197843714844944e-05,
+      "source_grade": "B",
+      "washout_quality": "option2_left_censored_5y_lookback",
+      "standalone_reportable": true,
+      "role": "validation_not_confirmatory_test"
+    },
+    {
+      "id": "C2023",
+      "feature_year": 2023,
+      "outcome_year": 2024,
+      "n_puf": 1259343,
+      "n_dropped": 26,
+      "n_eligible": 1259317,
+      "n_positive": 29,
+      "n_negative": 1259288,
+      "prevalence": 2.3028355846859846e-05,
+      "source_grade": "B",
+      "washout_quality": "option2_left_censored_6y_lookback",
+      "standalone_reportable": true,
+      "role": "rolling_oot"
+    },
+    {
+      "id": "C2024",
+      "feature_year": 2024,
+      "outcome_year": 2025,
+      "n_puf": 1296739,
+      "n_dropped": 36,
+      "n_eligible": 1296703,
+      "n_positive": 23,
+      "n_negative": 1296680,
+      "prevalence": 1.773729219412618e-05,
+      "source_grade": "A_plus_B",
+      "washout_quality": "option2_left_censored_7y_lookback",
+      "standalone_reportable": true,
+      "role": "final_locked_test"
+    }
+  ],
+  "positive_label_tables": {
+    "C2018": {
+      "path": "research/experiment_2/derived/freeze/labels/C2018_primary_positives_option2.txt",
+      "n": 34,
+      "sha256": "8aefd6f1729f27bb1eea2aa8d915d10b7a5196ed78b7858cc15910d5a8ee992c",
+      "bytes": 374
+    },
+    "C2019": {
+      "path": "research/experiment_2/derived/freeze/labels/C2019_primary_positives_option2.txt",
+      "n": 23,
+      "sha256": "77a15a9b28fead4b351978b854d048267c63635d55bbe6ce37c6b4951590d1b2",
+      "bytes": 253
+    },
+    "C2020": {
+      "path": "research/experiment_2/derived/freeze/labels/C2020_primary_positives_option2.txt",
+      "n": 14,
+      "sha256": "bb57d1adeba0a5e8a8ff016dcda2f9b438c8ee5e34ebd6d4d99b549e1847c43a",
+      "bytes": 154
+    },
+    "C2021": {
+      "path": "research/experiment_2/derived/freeze/labels/C2021_primary_positives_option2.txt",
+      "n": 24,
+      "sha256": "b68f00ad64b958e75bcfedda5571f1ca9ec4449ba6901b903ccd6dcc380d823f",
+      "bytes": 264
+    },
+    "C2022": {
+      "path": "research/experiment_2/derived/freeze/labels/C2022_primary_positives_option2.txt",
+      "n": 31,
+      "sha256": "c2f013e60402e0624df34dd66c2da032785f54a180e7fded2dcd723b8c970a59",
+      "bytes": 341
+    },
+    "C2023": {
+      "path": "research/experiment_2/derived/freeze/labels/C2023_primary_positives_option2.txt",
+      "n": 29,
+      "sha256": "c0b2582006aa054b361d1a2d483515fc7135d12a31b81d1d9987059e1443996f",
+      "bytes": 319
+    },
+    "C2024": {
+      "path": "research/experiment_2/derived/freeze/labels/C2024_primary_positives_option2.txt",
+      "n": 23,
+      "sha256": "5af7fdfaba373c813468ee1fd4d975870b6abde247718fc32200589ddc3e4604",
+      "bytes": 253
+    }
+  },
+  "washout_tables": {
+    "C2018": {
+      "path": "research/experiment_2/derived/freeze/labels/C2018_washout_ineligible_option2.txt",
+      "n_dropped": 26,
+      "n_eligible": 1121436,
+      "sha256": "06c16737eb2e33b5ca9e55cb6c16a026a491a817752c3babe8bbfdbbbc6d6b5d",
+      "bytes": 286
+    },
+    "C2019": {
+      "path": "research/experiment_2/derived/freeze/labels/C2019_washout_ineligible_option2.txt",
+      "n_dropped": 22,
+      "n_eligible": 1155848,
+      "sha256": "53a0f502cbfc040c2c04ff183cf67abccb64243aa82e24e262e6f1298f59139c",
+      "bytes": 242
+    },
+    "C2020": {
+      "path": "research/experiment_2/derived/freeze/labels/C2020_washout_ineligible_option2.txt",
+      "n_dropped": 22,
+      "n_eligible": 1161520,
+      "sha256": "ef4b88a2c0a780ccf88460152cff3744a5f197fd8a8fec0fbe2d3f5fca7ed927",
+      "bytes": 242
+    },
+    "C2021": {
+      "path": "research/experiment_2/derived/freeze/labels/C2021_washout_ineligible_option2.txt",
+      "n_dropped": 18,
+      "n_eligible": 1198736,
+      "sha256": "618a9968d475627776f29e006fb98bcce8a5157a8a4127e075b9aeadd15bac8e",
+      "bytes": 198
+    },
+    "C2022": {
+      "path": "research/experiment_2/derived/freeze/labels/C2022_washout_ineligible_option2.txt",
+      "n_dropped": 29,
+      "n_eligible": 1230264,
+      "sha256": "aa5ff1795cf955a6afa35214fcae8aaadfcac47a29f73f0aba97b40861b4811b",
+      "bytes": 319
+    },
+    "C2023": {
+      "path": "research/experiment_2/derived/freeze/labels/C2023_washout_ineligible_option2.txt",
+      "n_dropped": 26,
+      "n_eligible": 1259317,
+      "sha256": "8a8ab705388fcb0cfdb5d8d8e2e53b66d8746c477dff3c5c8e725817c3130215",
+      "bytes": 286
+    },
+    "C2024": {
+      "path": "research/experiment_2/derived/freeze/labels/C2024_washout_ineligible_option2.txt",
+      "n_dropped": 36,
+      "n_eligible": 1296703,
+      "sha256": "f34e36043794b59c9ca87fdb65aa69599750e5f0f6daa2072d04ce36cbf4ca96",
+      "bytes": 396
+    }
+  },
+  "pooled_oot_primary_positives": 107,
+  "pooled_oot_cohorts": [
+    "C2021",
+    "C2022",
+    "C2023",
+    "C2024"
+  ],
+  "final_test": "C2024",
+  "final_test_positives": 23,
+  "c2020_role": "robustness_training_only_exclude_standalone_and_primary_pooled_oot",
+  "amendment01_counts_reproduced": true,
+  "option2_changed_positive_counts": false
+}

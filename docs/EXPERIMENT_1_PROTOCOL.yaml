@@ -1,0 +1,186 @@
+# Experiment 1 frozen protocol companion.
+# Do not edit feature lists or thresholds after execution begins.
+# Does not amend docs/RELIABILITY_AUDIT_PROTOCOL.yaml.
+
+experiment: experiment_1
+status: FROZEN_NOT_EXECUTED
+inherits:
+  dataset: data/processed/provider_modeling_table.csv
+  dataset_sha256: 302c9bad44399391fee3058cb307ff6a8d766b0440ea1f8bf68b96d84ea887dd
+  target: PotentialFraud
+  split: official_kaggle_80_20_seed_42
+  test_provider_id_sha256: fd4c069686ea05cdf6ec70bdd49c4c42966aa4c12721dfa735f6aa4728abcc30
+  rf:
+    class: RandomForestClassifier
+    n_estimators: 200
+    max_depth: 12
+    class_weight: balanced
+    random_state: 42
+    n_jobs: -1
+  imputation: full_table_median_before_split
+  n_bootstrap: 1000
+  bootstrap_seed: 42
+  experiment_0_rf_auroc: 0.9501
+  f3_reproduction_abort_if_abs_diff_gt: 0.010
+
+provenance:
+  dataset_status: remapped_desynpuf_schema_derivative_not_checksum_confirmed
+  potentialfraud_status: UNKNOWN_ORIGIN
+  label_construction_gate: UNRESOLVED
+
+primary_metric: AUROC
+secondary_metrics: [AUPRC]
+
+volume_features: &volume
+  - inpatient_claim_count
+  - outpatient_claim_count
+  - total_claims
+  - unique_beneficiaries
+  - unique_attending_physicians
+  - unique_operating_physicians
+  - unique_other_physicians
+  - total_inpatient_reimbursed
+  - total_outpatient_reimbursed
+  - total_reimbursed
+  - total_ip_deductible
+  - total_op_deductible
+  - total_deductible_amount
+
+non_volume_safe: &safe
+  - inpatient_ratio
+  - claim_frequency_per_beneficiary
+  - avg_ip_reimbursed_per_claim
+  - avg_op_reimbursed_per_claim
+  - avg_reimbursed_per_claim
+  - reimbursement_per_beneficiary
+  - inpatient_reimbursement_share
+  - avg_chronic_conditions
+  - avg_admission_duration
+  - max_admission_duration
+  - diagnosis_code_diversity
+  - procedure_code_diversity
+
+leaky_features: &leaky
+  - provider_volume_percentile
+  - reimbursement_outlier_score
+  - beneficiary_sharing_rate
+  - avg_co_provider_count
+  - physician_sharing_rate
+  - provider_clustering_coefficient
+  - provider_pagerank
+
+label_adjacent_features: []
+questionable_features: []
+
+feature_sets:
+  F0_VOLUME_ONLY: *volume
+  F1_NON_VOLUME_SAFE: *safe
+  F3_CURRENT_FULL:
+    - inpatient_claim_count
+    - outpatient_claim_count
+    - total_claims
+    - inpatient_ratio
+    - unique_beneficiaries
+    - claim_frequency_per_beneficiary
+    - unique_attending_physicians
+    - unique_operating_physicians
+    - unique_other_physicians
+    - total_inpatient_reimbursed
+    - avg_ip_reimbursed_per_claim
+    - total_outpatient_reimbursed
+    - avg_op_reimbursed_per_claim
+    - total_ip_deductible
+    - total_op_deductible
+    - total_reimbursed
+    - total_deductible_amount
+    - inpatient_reimbursement_share
+    - avg_chronic_conditions
+    - avg_admission_duration
+    - max_admission_duration
+    - diagnosis_code_diversity
+    - procedure_code_diversity
+    - provider_volume_percentile
+    - avg_reimbursed_per_claim
+    - reimbursement_outlier_score
+    - reimbursement_per_beneficiary
+    - beneficiary_sharing_rate
+    - avg_co_provider_count
+    - physician_sharing_rate
+    - provider_clustering_coefficient
+    - provider_pagerank
+
+# Explicit F2 = F0 ∪ F1 (25 columns), frozen order: volume then safe
+F2_LEAK_FREE_ALL:
+  - inpatient_claim_count
+  - outpatient_claim_count
+  - total_claims
+  - unique_beneficiaries
+  - unique_attending_physicians
+  - unique_operating_physicians
+  - unique_other_physicians
+  - total_inpatient_reimbursed
+  - total_outpatient_reimbursed
+  - total_reimbursed
+  - total_ip_deductible
+  - total_op_deductible
+  - total_deductible_amount
+  - inpatient_ratio
+  - claim_frequency_per_beneficiary
+  - avg_ip_reimbursed_per_claim
+  - avg_op_reimbursed_per_claim
+  - avg_reimbursed_per_claim
+  - reimbursement_per_beneficiary
+  - inpatient_reimbursement_share
+  - avg_chronic_conditions
+  - avg_admission_duration
+  - max_admission_duration
+  - diagnosis_code_diversity
+  - procedure_code_diversity
+
+within_volume:
+  primary: option_A_train_quintiles_total_reimbursed
+  n_bins: 5
+  edges_fit_on: train
+  reportable_if:
+    min_test_positives: 15
+    min_test_n: 50
+  h1d_pool: test_excluding_top_train_quintile
+  h1d_inconclusive_if_pool_positives_lt: 15
+  robustness:
+    - inverse_volume_weights
+    - residualization_appendix_only
+
+hypotheses:
+  H1A_volume_family_recovery:
+    supported_if_any:
+      - "AUROC_F0 / AUROC_F3 >= 0.95"
+      - "AUROC_F3 - AUROC_F0 <= 0.030"
+  H1B_non_volume_weakness:
+    supported_if: "AUROC_F3 - AUROC_F1 >= 0.050"
+  H1C_leakfree_degradation:
+    supported_if: "AUROC_F3 - AUROC_F2 >= 0.020"
+  H1D_within_volume:
+    supported_if: "AUROC_F3_Q1Q4 <= AUROC_F3 - 0.10"
+    else_if_underpowered: INCONCLUSIVE
+  H1E_incremental_safe:
+    supported_if: "AUROC_F2 - AUROC_F0 >= 0.020 and paired_CI_excludes_0"
+
+falsification:
+  FA: "AUROC_F1 / AUROC_F3 >= 0.95 or AUROC_F3 - AUROC_F1 <= 0.030"
+  FB: "powered and AUROC_F3_Q1Q4 > AUROC_F3 - 0.05"
+  FC: "AUROC_F3 - AUROC_F2 < 0.010"
+  FD: "independent_real_misconduct_labels_documented"
+
+gate_B1:
+  PASS: "H1A and H1B"
+  PARTIAL: "H1A and not H1B"
+  FAIL: "FA and (H1D inconclusive or FB)"
+  special_note: "If not H1A and H1B, score PARTIAL and inspect H1C"
+
+leie_after_experiment_1: NEXT
+do_not_start_leie_in_this_phase: true
+
+implementation_not_yet_created:
+  - research/experiment_1/run_experiment_1.py
+  - research/experiment_1/feature_sets.py
+  - research/experiment_1/configs/experiment_1.yaml

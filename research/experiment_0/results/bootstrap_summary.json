@@ -1,0 +1,22 @@
+{
+  "n_bootstrap": 1000,
+  "seed": 42,
+  "method": "stratified_paired_resample_of_test_rows",
+  "unit": "provider (test row)",
+  "rf_auroc_mean": 0.9499383837466315,
+  "volume_auroc_mean": 0.9391944318285038,
+  "delta_mean": 0.01074395191812759,
+  "rf_auroc_ci95": {
+    "low": 0.9242684016108031,
+    "high": 0.9731680392809923
+  },
+  "volume_auroc_ci95": {
+    "low": 0.9158028532211019,
+    "high": 0.9596837436037182
+  },
+  "paired_delta_ci95": {
+    "low": -0.004925893965543262,
+    "high": 0.027316538993348776
+  },
+  "note": "Bootstrap CIs do not redefine H1. H1 uses frozen point estimates."
+}

@@ -1,0 +1,162 @@
+{
+  "manifest_type": "experiment_2_final_protocol_manifest",
+  "created_utc": "2026-08-16T06:46:40Z",
+  "no_model_trained": true,
+  "no_experiment_2_auroc_or_auprc_computed": true,
+  "predictive_results_observed": false,
+  "amendment_01": "ADOPTED",
+  "survivor_labels": "SUPERSEDED",
+  "ready_to_train": "YES",
+  "original_protocol_preserved": true,
+  "original_protocol_files_not_overwritten": [
+    "docs/EXPERIMENT_2_SCOPE.md",
+    "docs/EXPERIMENT_2_PROTOCOL.yaml"
+  ],
+  "binding_construction": "docs/EXPERIMENT_2_PROTOCOL_AMENDMENT_01.md",
+  "binding_freeze": "docs/EXPERIMENT_2_PRE_RUN_FREEZE.md",
+  "washout_rule": "option2_observed_history_permanent",
+  "left_censoring_rule": "no_observed_prior_is_A_or_D_not_proven_A",
+  "reinstatement_rule": "permanent_ineligible_after_any_observed_exclusion",
+  "primary_reason_codes": [
+    "1128a1",
+    "1128a3",
+    "1128b1",
+    "1128b7",
+    "1128aa"
+  ],
+  "primary_metric": "AUPRC",
+  "required_companion_metrics": [
+    "AUROC",
+    "AUPRC_over_prevalence"
+  ],
+  "gate_C": "UNCHANGED_FROM_EXPERIMENT_2_SCOPE_SECTION_19",
+  "outcome_versioning_status": "SECONDARY",
+  "final_cohorts": [
+    "C2018",
+    "C2019",
+    "C2021",
+    "C2022",
+    "C2023",
+    "C2024"
+  ],
+  "excluded_from_primary_path": [
+    "C2020"
+  ],
+  "initial_train": [
+    "C2018",
+    "C2019"
+  ],
+  "validation": "C2022",
+  "rolling_oot": [
+    "C2021",
+    "C2023"
+  ],
+  "final_test": "C2024",
+  "final_test_positives": 23,
+  "pooled_oot_positives": 107,
+  "random_split_as_primary": "FORBIDDEN",
+  "models": {
+    "M0": {
+      "fit": false,
+      "score": "training_prevalence"
+    },
+    "M1": {
+      "fit": false,
+      "score": "Tot_Mdcr_Pymt_Amt",
+      "orientation": "higher_equals_higher_risk"
+    },
+    "M2": {
+      "class": "M6",
+      "features": "EXTERNAL_F0_VOLUME"
+    },
+    "M3": {
+      "class": "M6",
+      "features": "EXTERNAL_F1_SAFE_NON_VOLUME"
+    },
+    "M4": {
+      "class": "M6",
+      "features": "EXTERNAL_F2_LEAK_FREE_ALL"
+    },
+    "M5": {
+      "class": "RandomForestClassifier",
+      "n_estimators": 200,
+      "max_depth": 12,
+      "class_weight": "balanced",
+      "random_state": 42,
+      "n_jobs": -1,
+      "criterion": "gini",
+      "min_samples_split": 2,
+      "min_samples_leaf": 1,
+      "max_features": "sqrt",
+      "bootstrap": true,
+      "features": "EXTERNAL_F2_LEAK_FREE_ALL",
+      "calibration": "none"
+    },
+    "M6": {
+      "class": "LogisticRegression",
+      "penalty": "l2",
+      "class_weight": "balanced",
+      "max_iter": 1000,
+      "solver": "lbfgs",
+      "random_state": 42,
+      "fit_intercept": true,
+      "C_grid": [
+        0.01,
+        0.1,
+        1.0,
+        10.0
+      ],
+      "C_selection": "C2019_AUPRC_for_C2021_stage__C2022_AUPRC_locked_thereafter",
+      "scaler": "train_year_mean_std_only",
+      "features": "EXTERNAL_F2_LEAK_FREE_ALL",
+      "calibration": "none"
+    },
+    "forbidden": [
+      "gradient_boosting",
+      "deep_learning",
+      "llm",
+      "extra_families"
+    ]
+  },
+  "feature_dictionary_sha256": "8294c7ed7e3c6cd39bfcdcae7ab9974599da0b6e27cdfc5369e535378e72c00c",
+  "sklearn_pin": "1.9.0",
+  "document_hashes": {
+    "docs/EXPERIMENT_2_SCOPE.md": {
+      "sha256": "573c48e1a5f4c77c5522a43a4afbf091ce8911c683c30cf71b78daa704a1c9d4",
+      "bytes": 45030
+    },
+    "docs/EXPERIMENT_2_PROTOCOL.yaml": {
+      "sha256": "5a83cc6de01778dd62d34e647209f14e8e2962c566e02e7739541689e5ff41db",
+      "bytes": 16115
+    },
+    "docs/EXPERIMENT_2_PROTOCOL_AMENDMENT_01.md": {
+      "sha256": "b6c124b54f2ec65900cddf675311432b856a4852bc7f0ab5d16976c908a514b4",
+      "bytes": 6529
+    },
+    "docs/EXPERIMENT_2_PROTOCOL_AMENDMENT_01.yaml": {
+      "sha256": "b5e359c97ad2a77d3656346b3e8efd7b88c0e9e198ef07f6c9f5cb03dc2582ac",
+      "bytes": 4333
+    },
+    "docs/EXPERIMENT_2_LABEL_INTEGRITY_AUDIT.md": {
+      "sha256": "a0e3a2ba2038e8345c9bcb27f96330cc9ed8e583e0f99ef3d5f7f058c447a9b3",
+      "bytes": 19114
+    },
+    "docs/EXPERIMENT_2_PRE_RUN_FREEZE.md": {
+      "sha256": "8e8c0ede6c951fa2c1e250609412cf3a07145ba2511e6dbee5bbb9780b6f937e",
+      "bytes": 30726
+    },
+    "docs/RELIABILITY_AUDIT_RESEARCH_PROTOCOL.md": {
+      "sha256": "4114baf270322190707c68476d04596bf890ab8a7c560a73a35d10599252274b",
+      "bytes": 53895
+    },
+    "docs/EXPERIMENT_0_RESULT.md": {
+      "sha256": "2c1928cf3eae1ae5db4acd69feeea84f2d221e8b20f9fdcfaecc9442ecd762c1",
+      "bytes": 8970
+    },
+    "docs/EXPERIMENT_1_RESULT.md": {
+      "sha256": "5a14bbb652f26452ed1ad66a2d053fae21a672ea1068e1e7c929e63d8a42fd5a",
+      "bytes": 8939
+    }
+  },
+  "sixteen_readiness_checks_all_yes": true
+}

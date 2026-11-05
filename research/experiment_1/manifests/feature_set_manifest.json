@@ -1,0 +1,124 @@
+{
+  "F0": {
+    "columns": [
+      "inpatient_claim_count",
+      "outpatient_claim_count",
+      "total_claims",
+      "unique_beneficiaries",
+      "unique_attending_physicians",
+      "unique_operating_physicians",
+      "unique_other_physicians",
+      "total_inpatient_reimbursed",
+      "total_outpatient_reimbursed",
+      "total_reimbursed",
+      "total_ip_deductible",
+      "total_op_deductible",
+      "total_deductible_amount"
+    ],
+    "n": 13,
+    "sha256": "bd04787731f9665fa7d0f8c07b6c0577041c5c93fae86845644ed140d695d3c3"
+  },
+  "F1": {
+    "columns": [
+      "inpatient_ratio",
+      "claim_frequency_per_beneficiary",
+      "avg_ip_reimbursed_per_claim",
+      "avg_op_reimbursed_per_claim",
+      "avg_reimbursed_per_claim",
+      "reimbursement_per_beneficiary",
+      "inpatient_reimbursement_share",
+      "avg_chronic_conditions",
+      "avg_admission_duration",
+      "max_admission_duration",
+      "diagnosis_code_diversity",
+      "procedure_code_diversity"
+    ],
+    "n": 12,
+    "sha256": "3256b2ef810ccffa09d774b1f9145389d3951fb9865115db46976b5451f2fee5"
+  },
+  "F2": {
+    "columns": [
+      "inpatient_claim_count",
+      "outpatient_claim_count",
+      "total_claims",
+      "unique_beneficiaries",
+      "unique_attending_physicians",
+      "unique_operating_physicians",
+      "unique_other_physicians",
+      "total_inpatient_reimbursed",
+      "total_outpatient_reimbursed",
+      "total_reimbursed",
+      "total_ip_deductible",
+      "total_op_deductible",
+      "total_deductible_amount",
+      "inpatient_ratio",
+      "claim_frequency_per_beneficiary",
+      "avg_ip_reimbursed_per_claim",
+      "avg_op_reimbursed_per_claim",
+      "avg_reimbursed_per_claim",
+      "reimbursement_per_beneficiary",
+      "inpatient_reimbursement_share",
+      "avg_chronic_conditions",
+      "avg_admission_duration",
+      "max_admission_duration",
+      "diagnosis_code_diversity",
+      "procedure_code_diversity"
+    ],
+    "n": 25,
+    "sha256": "ac30283e29d2a15c59ab35b363e3f33e336a59d4a7c9c65d6c0aa9a47fa510e7"
+  },
+  "F3": {
+    "columns": [
+      "inpatient_claim_count",
+      "outpatient_claim_count",
+      "total_claims",
+      "inpatient_ratio",
+      "unique_beneficiaries",
+      "claim_frequency_per_beneficiary",
+      "unique_attending_physicians",
+      "unique_operating_physicians",
+      "unique_other_physicians",
+      "total_inpatient_reimbursed",
+      "avg_ip_reimbursed_per_claim",
+      "total_outpatient_reimbursed",
+      "avg_op_reimbursed_per_claim",
+      "total_ip_deductible",
+      "total_op_deductible",
+      "total_reimbursed",
+      "total_deductible_amount",
+      "inpatient_reimbursement_share",
+      "avg_chronic_conditions",
+      "avg_admission_duration",
+      "max_admission_duration",
+      "diagnosis_code_diversity",
+      "procedure_code_diversity",
+      "provider_volume_percentile",
+      "avg_reimbursed_per_claim",
+      "reimbursement_outlier_score",
+      "reimbursement_per_beneficiary",
+      "beneficiary_sharing_rate",
+      "avg_co_provider_count",
+      "physician_sharing_rate",
+      "provider_clustering_coefficient",
+      "provider_pagerank"
+    ],
+    "n": 32,
+    "sha256": "d4a8d5a5e94f07df05b18d79558e43296da78e13f229b7ea8cabd1b531f4feeb"
+  },
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "hashes": {
+      "F0": "bd04787731f9665fa7d0f8c07b6c0577041c5c93fae86845644ed140d695d3c3",
+      "F1": "3256b2ef810ccffa09d774b1f9145389d3951fb9865115db46976b5451f2fee5",
+      "F2": "ac30283e29d2a15c59ab35b363e3f33e336a59d4a7c9c65d6c0aa9a47fa510e7",
+      "F3": "d4a8d5a5e94f07df05b18d79558e43296da78e13f229b7ea8cabd1b531f4feeb"
+    },
+    "counts": {
+      "F0": 13,
+      "F1": 12,
+      "F2": 25,
+      "F3": 32
+    }
+  }
+}
