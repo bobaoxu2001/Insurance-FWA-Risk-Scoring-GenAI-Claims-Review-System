@@ -24,4 +24,4 @@ jobs:
           python -m py_compile src/*.py app.py config.py
       - name: Run tests
         run: |
-          pytest -q
+          python -m pytest --import-mode=importlib -q
