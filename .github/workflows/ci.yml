@@ -6,11 +6,16 @@ on:
   pull_request:
     branches: [master, main]
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -26,4 +31,12 @@ jobs:
         env:
           FWA_SOURCE_CHECKOUT: "1"
         run: |
-          python -m pytest --import-mode=importlib -q -rs
+          python -m pytest --import-mode=importlib -q -rs --junitxml="$RUNNER_TEMP/tests.xml"
+          python - <<'PYTHON'
+          import os
+          from pathlib import Path
+          from xml.etree import ElementTree
+          report = ElementTree.parse(Path(os.environ["RUNNER_TEMP"]) / "tests.xml")
+          if report.findall(".//skipped"):
+              raise SystemExit("Source checkout must run the full suite")
+          PYTHON

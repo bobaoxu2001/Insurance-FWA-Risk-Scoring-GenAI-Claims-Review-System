@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -16,6 +17,7 @@ EXP = Path(__file__).resolve().parents[1]
 REPO = EXP.parents[1]
 sys.path.insert(0, str(EXP))
 
+import cohorts  # noqa: E402
 from bootstrap import stratified_bootstrap  # noqa: E402
 from cohorts import (  # noqa: E402
     EXPECTED_COUNTS,
@@ -32,14 +34,50 @@ from models import C_GRID, MODEL_SPEC, make_logistic, make_rf  # noqa: E402
 from preprocess import TrainOnlyPreprocessor  # noqa: E402
 
 
-# A GitHub source checkout intentionally contains neither set of row-level data.
-# Partial data, incorrect checksums and ordinary local runs must still fail.
-requires_local_inputs = pytest.mark.skipif(
-    os.getenv("FWA_SOURCE_CHECKOUT") == "1"
-    and not (EXP / "raw").exists()
-    and not (EXP / "derived").exists(),
-    reason="Experiment 2 raw and derived files are excluded from Git",
-)
+def manifest(name):
+    return json.loads((EXP / "manifests" / f"{name}.json").read_text())
+
+
+@pytest.fixture(scope="session")
+def source_checkout():
+    # Local and partial workspaces must use the original files. Explicitly
+    # requesting the source profile never overrides any existing raw inputs.
+    return (
+        os.getenv("FWA_SOURCE_CHECKOUT") == "1"
+        and not (EXP / "raw").exists()
+        and not (EXP / "derived").exists()
+    )
+
+
+@pytest.fixture
+def label_inputs(source_checkout, monkeypatch, tmp_path):
+    if not source_checkout:
+        yield
+        return
+    # Recover the exact original bytes from the existing pre-run record.
+    # Keep every label in the runner's temporary directory and out of logs.
+    with tempfile.TemporaryDirectory(dir=tmp_path) as directory:
+        monkeypatch.setattr(cohorts, "LABEL_DIR", Path(directory))
+        records = manifest("pre_execution_manifest")["cohorts"]
+        for year in EXPECTED_COUNTS:
+            values = records[f"C{year}"]["positives"]
+            positive_path(year).write_bytes(("\n".join(values) + "\n").encode())
+        yield
+
+
+def fixture_population(year, monkeypatch):
+    """Exercise the real cohort builder at full size without exporting PUF records."""
+    counts = EXPECTED_COUNTS[year]
+    # The negative and excluded IDs are visibly synthetic. Real positives
+    # still go through load_positives and the original frozen SHA-256 check.
+    provider_file = cohorts.LABEL_DIR / f"providers-{year}.txt"
+    with provider_file.open("w") as stream:
+        stream.write(positive_path(year).read_text())
+        stream.writelines(f"fixture-{i}\n" for i in range(counts["n_puf"] - counts["n_positive"]))
+    cohorts.washout_path(year).write_text(
+        "".join(f"fixture-{i}\n" for i in range(counts["n_dropped"]))
+    )
+    monkeypatch.setitem(cohorts.PUF_NPI_FILES, year, provider_file)
 
 
 def test_feature_counts_and_union():
@@ -58,27 +96,45 @@ def test_feature_dictionary_hash():
     assert v["dictionary_sha256"] == "8294c7ed7e3c6cd39bfcdcae7ab9974599da0b6e27cdfc5369e535378e72c00c"
 
 
-@requires_local_inputs
-def test_label_hashes_and_counts():
+def test_label_hashes_and_counts(label_inputs):
+    tables = manifest("final_label_manifest")["positive_label_tables"]
+    pre_run = manifest("pre_execution_manifest")["cohorts"]
     for year, digest in EXPECTED_LABEL_SHA256.items():
         info = sha256_file(positive_path(year))
         assert info["sha256"] == digest
         n = sum(1 for ln in positive_path(year).read_text().splitlines() if ln.strip())
         assert n == EXPECTED_COUNTS[year]["n_positive"]
+        record = tables[f"C{year}"]
+        assert (record["sha256"], record["n"], record["bytes"]) == (digest, n, info["bytes"])
+        assert pre_run[f"C{year}"]["positive_npi_sha256"] == digest
 
 
-@requires_local_inputs
-def test_cohort_membership_and_no_survivor_event_source():
-    for year in (2018, 2019, 2020, 2021, 2022, 2023, 2024):
+def test_cohort_membership_and_no_survivor_event_source(label_inputs, source_checkout, monkeypatch):
+    labels = manifest("final_label_manifest")
+    pre_run = manifest("pre_execution_manifest")["cohorts"]
+    recorded = {c["feature_year"]: c for c in labels["cohorts"]}
+    assert labels["binding_construction"] == "monthly_exclusion_event_history"
+    for year in range(2018, 2025):
+        if source_checkout:
+            fixture_population(year, monkeypatch)
         info = build_cohort(year)
-        assert_no_survivor_event_source(info)
-        assert info["event_source"] == "monthly_exclusion_event_history"
-        assert info["survivor_leie_excldate_filter_used_as_event_census"] is False
-        assert info["n_positive"] == EXPECTED_COUNTS[year]["n_positive"]
-        assert info["n_eligible"] == EXPECTED_COUNTS[year]["n_eligible"]
-        assert set(info["positives"]).isdisjoint(set())  # sanity
-        # positives subset of eligible
-        assert set(info["positives"]).issubset(set(info["eligible_npis"]))
+        actual = pre_run[f"C{year}"]
+        for cohort in (info, actual):
+            assert_no_survivor_event_source(cohort)
+            assert cohort["event_source"] == "monthly_exclusion_event_history"
+            assert cohort["survivor_leie_excldate_filter_used_as_event_census"] is False
+            for key, count in EXPECTED_COUNTS[year].items():
+                assert cohort[key] == recorded[year][key] == count
+        members_valid = set(info["positives"]).issubset(set(info["eligible_npis"]))
+        assert members_valid, f"C{year} positives must be eligible"
+        assert info["positive_npi_sha256"] == EXPECTED_LABEL_SHA256[year]
+        assert actual["puf_npi_sha256"] == labels["puf_npi_extracts"][str(year)]["sha256"]
+        if not source_checkout:
+            for key in ("eligible_npi_sha256", "puf_npi_sha256"):
+                assert info[key] == actual[key]
+            washout = labels["washout_tables"][f"C{year}"]
+            assert sha256_file(cohorts.washout_path(year))["sha256"] == washout["sha256"]
+        del cohort, info
 
 
 def test_temporal_order_stages():
@@ -182,10 +238,21 @@ def test_gate_c_branches():
     assert retention_label(0.70, 3.0, [2.1, 4.0], [0.66, 0.74]) == "PARTIAL"
 
 
-@requires_local_inputs
-def test_source_hash_current_leie():
-    leie = sha256_file(EXP / "raw" / "oig" / "oig_leie_updated.csv")
-    assert leie["sha256"] == "9aee29ee97e21ae1f6f0b1c4349ef48bbd651ddb2409d3128b068c171f72acb6"
+def test_source_hash_current_leie(source_checkout):
+    # This monthly file rolls over. A fresh web download cannot reproduce the
+    # original frozen month. Check its three frozen records on every run.
+    source = manifest("label_integrity_source_manifest")["current_leie_snapshot_not_used_as_event_census"]
+    final = manifest("final_label_manifest")["current_leie"]
+    recorded = manifest("pre_execution_manifest")["raw_hashes"]["current_leie"]
+    assert source["role"] == final["role"] == "washout_and_comparison_only"
+    assert source["path"] == final["path"] == recorded["path"]
+    assert recorded["bytes"] == 15468470
+    digest = "9aee29ee97e21ae1f6f0b1c4349ef48bbd651ddb2409d3128b068c171f72acb6"
+    assert source["sha256"] == final["sha256"] == recorded["sha256"] == digest
+    if not source_checkout:
+        leie = sha256_file(EXP / "raw" / "oig" / "oig_leie_updated.csv")
+        assert leie["sha256"] == digest
+        assert leie["bytes"] == recorded["bytes"]
 
 
 def test_source_hashes_experiment_0_1_and_scope():
@@ -208,15 +275,32 @@ def test_lock_file_must_not_contain_c2024_metrics_if_present():
     assert obj.get("validation_cohort") == "C2022"
 
 
-@requires_local_inputs
-def test_official_and_wayback_hash_files_exist():
-    off = json.loads((EXP / "derived/label_audit/official_supplement_hashes.json").read_text())
-    assert len(off) == 26
-    wb = json.loads((EXP / "derived/label_audit/wayback_excl_download_meta.json").read_text())
-    assert len(wb) == 84
-    for rec in off:
-        p = EXP / "raw/oig_supplements" / rec["file"]
-        assert sha256_file(p)["sha256"] == rec["sha256"]
+def test_official_and_wayback_hash_files_exist(source_checkout):
+    path = Path(__file__).with_name("supplement_digests.json")
+    assert sha256_file(path)["sha256"] == "8b11c5608655e472741123ba364b38ab79166a2293a57883ed20f7991ee56039"
+    inventory = json.loads(path.read_text())
+    official = {f"25{month:02d}" for month in range(1, 13)} | {"2601"}
+    assert set(inventory["official"]) == {
+        f"{month}{kind}.csv" for month in official for kind in ("excl", "rein")
+    }
+    assert set(inventory["wayback"]) == {
+        f"{year}{month:02d}excl.csv" for year in range(2018, 2025) for month in range(1, 13)
+    }
+    sources = manifest("final_label_manifest")["event_sources"]
+    for key, source, expected in [
+        ("official", "official_supplements_2025_2026", 26),
+        ("wayback", "wayback_excl_2018_2024", 84),
+    ]:
+        entry = sources[source]
+        assert entry["hashes_verified_this_freeze"] is True
+        assert entry["n_files"] == len(inventory[key]) == expected
+        assert len(set(inventory[key].values())) == expected
+        if not source_checkout:
+            metadata = json.loads((REPO / entry["hash_file"]).read_text())
+            assert len(metadata) == expected
+            assert {row["file"]: row["sha256"] for row in metadata} == inventory[key]
+            for name, digest in inventory[key].items():
+                assert sha256_file(REPO / entry["directory"] / name)["sha256"] == digest
 
 
 def test_final_test_seal_follows_lock_and_omits_c2024_from_selection():

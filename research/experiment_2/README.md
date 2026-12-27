@@ -25,3 +25,27 @@ C2024 is not scored until `manifests/model_selection_lock.json` is written.
 - Treat LEIE as fraud ground truth.
 - Random-split the PUF as the primary estimate.
 - Train new model families after seeing C2024.
+
+## Source checkout checks
+
+Run `FWA_SOURCE_CHECKOUT=1 python -m pytest --import-mode=importlib -q` on a
+clean clone. CI fails on a skipped test. Its Experiment 2 checks use the
+following inputs.
+
+- Rebuild the exact seven positive label files in a temporary directory from
+  the existing pre-execution manifest. Verify their original counts, sizes
+  and SHA-256 digests. Temporary files are removed after each test.
+- Exercise the cohort builder for all seven years at the frozen sizes. In
+  this mode only, generated `fixture-` IDs supply the remaining population
+  and washouts. These test inputs must never be used for empirical estimates.
+- Cross-check the fixed LEIE digest, byte count and role across the three
+  frozen records. Verify the inventory digest and month coverage of all 26
+  official and 84 archived files in `tests/supplement_digests.json`.
+  This inventory contains only filenames and checksums.
+
+For the original file checks run without `FWA_SOURCE_CHECKOUT` in the research
+workspace. The suite uses the original population and washout IDs, verifies
+the eligible and PUF set hashes, and hashes the actual LEIE and all 110
+monthly files. If either raw or derived inputs are present, these checks
+are mandatory even with the environment variable set. A partial snapshot
+fails. The source profile cannot establish byte integrity of absent files.
