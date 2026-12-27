@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -31,6 +32,16 @@ from models import C_GRID, MODEL_SPEC, make_logistic, make_rf  # noqa: E402
 from preprocess import TrainOnlyPreprocessor  # noqa: E402
 
 
+# A GitHub source checkout intentionally contains neither set of row-level data.
+# Partial data, incorrect checksums and ordinary local runs must still fail.
+requires_local_inputs = pytest.mark.skipif(
+    os.getenv("FWA_SOURCE_CHECKOUT") == "1"
+    and not (EXP / "raw").exists()
+    and not (EXP / "derived").exists(),
+    reason="Experiment 2 raw and derived files are excluded from Git",
+)
+
+
 def test_feature_counts_and_union():
     v = validate_feature_freeze()
     assert v["ok"], v["errors"]
@@ -47,6 +58,7 @@ def test_feature_dictionary_hash():
     assert v["dictionary_sha256"] == "8294c7ed7e3c6cd39bfcdcae7ab9974599da0b6e27cdfc5369e535378e72c00c"
 
 
+@requires_local_inputs
 def test_label_hashes_and_counts():
     for year, digest in EXPECTED_LABEL_SHA256.items():
         info = sha256_file(positive_path(year))
@@ -55,6 +67,7 @@ def test_label_hashes_and_counts():
         assert n == EXPECTED_COUNTS[year]["n_positive"]
 
 
+@requires_local_inputs
 def test_cohort_membership_and_no_survivor_event_source():
     for year in (2018, 2019, 2020, 2021, 2022, 2023, 2024):
         info = build_cohort(year)
@@ -169,9 +182,13 @@ def test_gate_c_branches():
     assert retention_label(0.70, 3.0, [2.1, 4.0], [0.66, 0.74]) == "PARTIAL"
 
 
-def test_source_hashes_current_leie_and_experiment_0_1():
+@requires_local_inputs
+def test_source_hash_current_leie():
     leie = sha256_file(EXP / "raw" / "oig" / "oig_leie_updated.csv")
     assert leie["sha256"] == "9aee29ee97e21ae1f6f0b1c4349ef48bbd651ddb2409d3128b068c171f72acb6"
+
+
+def test_source_hashes_experiment_0_1_and_scope():
     e0 = sha256_file(REPO / "research/experiment_0/results/experiment_0_results.json")
     assert e0["exists"]
     e1 = sha256_file(REPO / "research/experiment_1/results/experiment_1_results.json")
@@ -191,6 +208,7 @@ def test_lock_file_must_not_contain_c2024_metrics_if_present():
     assert obj.get("validation_cohort") == "C2022"
 
 
+@requires_local_inputs
 def test_official_and_wayback_hash_files_exist():
     off = json.loads((EXP / "derived/label_audit/official_supplement_hashes.json").read_text())
     assert len(off) == 26

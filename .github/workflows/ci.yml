@@ -22,6 +22,8 @@ jobs:
       - name: Compile-check sources
         run: |
           python -m py_compile src/*.py app.py config.py
-      - name: Run tests
+      - name: Run tests on versioned inputs
+        env:
+          FWA_SOURCE_CHECKOUT: "1"
         run: |
-          python -m pytest --import-mode=importlib -q
+          python -m pytest --import-mode=importlib -q -rs
