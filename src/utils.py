@@ -62,6 +62,8 @@ def get_risk_level(score):
     except (ValueError, TypeError):
         return "Unknown"
 
+    if not 0 <= score <= 1:
+        return "Unknown"
     if score >= config.HIGH_RISK_THRESHOLD:
         return "High"
     elif score >= 0.3:

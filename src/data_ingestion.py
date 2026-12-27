@@ -19,7 +19,6 @@ Expected files in data/raw/ (exact names may vary — timestamp suffix):
 import os
 import sys
 
-import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -39,7 +38,7 @@ def find_kaggle_files(raw_dir: str) -> dict:
     if not os.path.isdir(raw_dir):
         return {}
 
-    files = os.listdir(raw_dir)
+    files = sorted(os.listdir(raw_dir))
     found = {}
 
     for fname in files:
@@ -107,31 +106,30 @@ def load_outpatient(filepath: str) -> pd.DataFrame:
     return df
 
 
+def normalize_provider_labels(frame: pd.DataFrame) -> pd.DataFrame:
+    """Require one unambiguous binary outcome for each provider."""
+    names = {name: name.strip().lower() for name in frame.columns}
+    canonical = {"provider": "Provider", "potentialfraud": "PotentialFraud"}
+    df = frame.rename(columns={key: canonical.get(name, key.strip()) for key, name in names.items()})
+    if df.empty or not df.columns.is_unique or not set(canonical.values()).issubset(df):
+        raise ValueError("Expected a non-empty table with Provider and PotentialFraud")
+    ids = df["Provider"].astype("string").str.strip()
+    if ids.isna().any() or ids.eq("").any() or ids.duplicated().any():
+        raise ValueError("Provider identifiers must be present and unique")
+    if not pd.api.types.is_numeric_dtype(df["Provider"]):
+        df["Provider"] = ids
+
+    raw = df["PotentialFraud"].astype("string").str.strip().str.lower()
+    labels = pd.to_numeric(raw.replace({"yes": "1", "no": "0"}), errors="coerce")
+    if not labels.isin([0, 1]).all():
+        raise ValueError("PotentialFraud must contain only Yes, No, 1, or 0")
+    df["PotentialFraud"] = labels.astype(int)
+    return df
+
+
 def load_provider_labels(filepath: str) -> pd.DataFrame:
-    """
-    Load provider label CSV (Provider, PotentialFraud).
-    Converts PotentialFraud 'Yes'/'No' to 1/0.
-    Returns DataFrame with columns: Provider, PotentialFraud (int).
-    """
-    df = pd.read_csv(filepath)
-    # Normalise column names
-    df.columns = [c.strip() for c in df.columns]
-
-    fraud_col = None
-    for c in df.columns:
-        if "fraud" in c.lower():
-            fraud_col = c
-            break
-
-    if fraud_col is None:
-        raise ValueError(f"Could not find a fraud column in {filepath}. Columns: {list(df.columns)}")
-
-    if df[fraud_col].dtype == object:
-        df[fraud_col] = df[fraud_col].str.strip().str.lower().map({"yes": 1, "no": 0})
-
-    df = df.rename(columns={fraud_col: "PotentialFraud"})
-    df["PotentialFraud"] = df["PotentialFraud"].fillna(0).astype(int)
-
+    """Read Kaggle labels without treating unknown outcomes as negatives."""
+    df = normalize_provider_labels(pd.read_csv(filepath))
     print(f"  [labels]      {df.shape}  {filepath}")
     print(f"  Fraud rate in labels: {df['PotentialFraud'].mean():.2%}")
     return df

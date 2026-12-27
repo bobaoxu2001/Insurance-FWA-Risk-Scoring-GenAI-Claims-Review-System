@@ -82,7 +82,7 @@ def join_claims_with_beneficiary(claims: pd.DataFrame, beneficiary: pd.DataFrame
         return claims
     merged = claims.merge(
         beneficiary, left_on=bene_id_claim, right_on=bene_id_bene,
-        how="left", suffixes=("", f"_bene_{suffix}")
+        how="left", suffixes=("", f"_bene_{suffix}"), validate="many_to_one"
     )
     return merged
 
@@ -167,9 +167,6 @@ def _financial_features(ip: pd.DataFrame, op: pd.DataFrame, provider_col_ip: str
         feats["total_op_deductible"] = op.groupby(provider_col_op)[ded_op].sum()
 
     df_fin = pd.DataFrame(feats).fillna(0)
-
-    ip_col = feats.get("total_inpatient_reimbursed", pd.Series(dtype=float))
-    op_col = feats.get("total_outpatient_reimbursed", pd.Series(dtype=float))
 
     if "total_inpatient_reimbursed" in df_fin.columns and "total_outpatient_reimbursed" in df_fin.columns:
         df_fin["total_reimbursed"] = (
@@ -456,7 +453,7 @@ def build_provider_table() -> pd.DataFrame:
 
     provider_df = provider_df.merge(
         labels[[prov_label_col, "PotentialFraud"]],
-        left_on="Provider", right_on=prov_label_col, how="inner"
+        left_on="Provider", right_on=prov_label_col, how="inner", validate="one_to_one"
     )
     if prov_label_col != "Provider":
         provider_df = provider_df.drop(columns=[prov_label_col])

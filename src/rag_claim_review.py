@@ -32,6 +32,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import config
+from src.utils import get_risk_level
 
 
 # ── Shared constants ───────────────────────────────────────────────────────────
@@ -92,11 +93,10 @@ def retrieve_policy_evidence(query, vectorizer, tfidf_matrix, policy_chunks, top
 # ── Risk helpers ───────────────────────────────────────────────────────────────
 
 def _risk_level(score):
-    if score >= config.HIGH_RISK_THRESHOLD:
-        return "HIGH"
-    elif score >= 0.3:
-        return "MEDIUM"
-    return "LOW"
+    level = get_risk_level(score)
+    if level == "Unknown":
+        raise ValueError("Review requires a finite risk score between 0 and 1")
+    return level.upper()
 
 
 def _limitations(mode):
